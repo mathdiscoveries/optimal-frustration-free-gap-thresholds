@@ -2,7 +2,7 @@
   "schema_version": 2,
   "target": "FrustrationFreeGaps",
   "spec_module": "Challenge",
-  "sources_sha256": "fc47f5d624b518a71698662d70b81024a30c4264df2aedc05a89bf0e24af921d",
+  "sources_sha256": "6fbfd1b64017a43e996de22b92ed045595b72710b4cd0a0837243b919404be5c",
   "auditors": [
     {
       "verdict": "PASS",
@@ -632,5 +632,6 @@
       "declaration": "FrustrationFreeGaps.two_projector_weighted_posSemidef",
       "justification": "The premise t > 0 makes 1/t a well-defined real reciprocal before it is cast to ℂ."
     }
-  ]
+  ],
+  "shipped_source_files": 9
 }
