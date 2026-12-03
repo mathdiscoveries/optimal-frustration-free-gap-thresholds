@@ -4165,7 +4165,6 @@
         "name": "FrustrationFreeGaps.Sanity.combDst_aff",
         "statement": "FrustrationFreeGaps.combDst (Sum.inr 0) = (0, true)"
       }
-    ],
-    "bridges": []
+    ]
   }
 }
