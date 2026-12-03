@@ -1,0 +1,175 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Optimal Four-Site and Conflict-Graph Spectral Gap Criteria for Frustration-Free Quantum Spin Hamiltonians"
+  description: >-
+    For frustration-free projection Hamiltonians, Lean 4 and Mathlib prove 32 compared theorems across seven analytical results with zero external compute certificates: a translation-free four-site periodic ring decomposition for m >= 5 (positive semidefinite when projections commute at cyclic distance >= 2), exact equality at m = 5, and a four-qubit wrap-around counterexample; the optimal four-site local gap threshold 1 - 1 / sqrt(2) via a four-term rational sum-of-squares congruence lowering Gosset and Mozgunov's 3 / 10 threshold without translation invariance; open q > 0 rank-one ferromagnetic q-XXZ kink gaps and periodic spin-wave tightness of 1 - 1 / sqrt(2); a weighted two-projector one-square positivity inequality for c in [0, 1] and t > 0; Collatz-Wielandt and spectral-radius conflict-graph gap bounds lowering maximum-degree thresholds on Lieb (3 / 4 vs. 5 / 6), heavy-hex (2 / 3 vs. 3 / 4), and periodic comb ((5 - sqrt(5)) / 4 vs. 3 / 4) lattices; rank-one Gram tightness on finite graphs; and gap certificates for q = 7 / 8 ferromagnetic XXZ kink rings and excited qudit models. Companion archive: https://mathdiscoveries.org/results/optimal-frustration-free-gap-thresholds
+  authors:
+    - "Tyler B. Hughes"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Tyler B. Hughes"
+
+classification:
+  arxiv: ["math-ph", "cond-mat.str-el", "quant-ph"]
+  msc2020: ["82B10", "81V70", "47A63", "81Q10", "05C50"]
+
+sources:
+  - title: "Optimal Four-Site and Conflict-Graph Spectral Gap Criteria for Frustration-Free Quantum Spin Hamiltonians"
+    authors:
+      - "Tyler B. Hughes"
+    id: "https://mathdiscoveries.org/results/optimal-frustration-free-gap-thresholds"
+    type: paper
+    location: "https://mathdiscoveries.org/results/optimal-frustration-free-gap-thresholds"
+    relationship: formalizes
+    author_endorsement: participated
+    note: "Intended companion write-up destination (publication pending; no standalone manuscript PDF is currently published). The Lean package formalizes all 7 of 7 named theorems (32 of 32 claims, 100%) in pure-kernel Lean 4 with zero external compute certificates. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+  - title: "Energy gaps and elementary excitations for certain VBS-quantum antiferromagnets"
+    authors:
+      - "Stefan Knabe"
+    id: "doi:10.1007/BF01019721"
+    type: paper
+    location: "https://doi.org/10.1007/BF01019721"
+    relationship: background
+    author_endorsement: n/a
+    note: "Knabe (1988), Journal of Statistical Physics 52, 627-638; establishes the unweighted periodic 1D finite-size gap threshold 1/(n-1) (1/3 at n = 4)."
+  - title: "The spectral gap of the ferromagnetic XXZ chain"
+    authors:
+      - "Tohru Koma"
+      - "Bruno Nachtergaele"
+    id: "arXiv:cond-mat/9512120"
+    type: paper
+    location: "https://arxiv.org/abs/cond-mat/9512120"
+    relationship: background
+    author_endorsement: n/a
+    note: "Koma and Nachtergaele (1997), Letters in Mathematical Physics 40, 1-16 (arXiv:cond-mat/9512120); establishes the rank-one ferromagnetic q-deformed XXZ kink bond projector onto |01> - q|10> and its open-chain spectral gap."
+  - title: "Local gap threshold for frustration-free spin systems"
+    authors:
+      - "David Gosset"
+      - "Evgeny Mozgunov"
+    id: "arXiv:1512.00088"
+    type: paper
+    location: "https://arxiv.org/abs/1512.00088"
+    relationship: background
+    author_endorsement: n/a
+    note: "Gosset and Mozgunov (2016), Journal of Mathematical Physics 57, 091901 (doi:10.1063/1.4945349); proves the periodic translation-invariant 1D local gap threshold 6/(n(n+1)) (3/10 at n = 4 for m > 8)."
+  - title: "Spectral gaps of frustration-free spin systems with boundary"
+    authors:
+      - "Marius Lemm"
+      - "Evgeny Mozgunov"
+    id: "arXiv:1801.08915"
+    type: paper
+    location: "https://arxiv.org/abs/1801.08915"
+    relationship: background
+    author_endorsement: n/a
+    note: "Lemm and Mozgunov (2019), Journal of Mathematical Physics 60, 051901 (doi:10.1063/1.5089773); extends finite-size spectral gap criteria to open boundary conditions."
+  - title: "Two classes of quantum spin systems that are gapped on any bounded-degree graph"
+    authors:
+      - "Nicholas Hunter-Jones"
+      - "Marius Lemm"
+    id: "arXiv:2509.22438"
+    type: paper
+    location: "https://arxiv.org/abs/2509.22438"
+    relationship: background
+    author_endorsement: n/a
+    note: "Hunter-Jones and Lemm (2025), arXiv:2509.22438; Proposition 3.1 establishes the maximum-degree pairwise gap threshold 1 - 1/(2 k_max - 2) on bounded-degree graphs."
+
+related_formalizations: []
+
+status:
+  scope: "Lean 4 + Mathlib formalization across 11 .lean source files in the package (9 in the FrustrationFreeGaps library plus Challenge.lean and Solution.lean), exposing 32 compared theorems across Challenge.lean / Solution.lean / comparator.json, 132 type-checked public library declarations in FrustrationFreeGaps/Verify.lean (124 with #print axioms reports; the other 8 are type abbreviations), and 106 public Sanity theorems (zero sorry outside Challenge.lean, zero native_decide, standard axioms only; Palomar submission is pending). Proves all 7 of 7 named theorems (32 of 32 claims, 100%) in pure-kernel Lean 4 with zero external compute certificates."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: agent
+      models: []
+      framework: "AI systems"
+      tool_setup: "AI systems."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "cloud and local machines"
+      prompting_notes: "Goal-directed mathematical discovery and Lean 4 formalization."
+  spend_usd: "not tracked"
+  notes: "Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+
+fidelity:
+  divergences: "None across all 7 named theorems (Theorems 1-7, 32 of 32 compared claims); zero external compute certificates and zero open-problem conditionals remain (BARRIERS.md)."
+
+review:
+  status: agent-reviewed
+  reviewers:
+    - "AI review systems"
+  notes: "Across 11 .lean source files in the package, exposes 32 compared theorems across Challenge.lean / Solution.lean / comparator.json, 132 type-checked public library declarations in FrustrationFreeGaps/Verify.lean (124 with #print axioms reports; the other 8 are type abbreviations), and 106 public Sanity theorems (zero sorry outside Challenge.lean, zero native_decide, standard axioms only, zero external compute barriers); Palomar submission and independent registry verification are pending. No human mathematician has yet refereed the proof."
+
+alignment:
+  namespace: "FrustrationFreeGaps"
+  theorems:
+    - name: "periodic_ring_decomposition_eq"
+      informal: "Theorem 1(a): for m >= 5 and orthogonal projections h_i on Fin m, (periodicRingHam h)^2 - sum_i taperedTripleOp(h_i, h_{i+1}, h_{i+2}) equals the ordered sum of h_i * h_j over cyclicDist i j >= 3 without translation invariance."
+    - name: "periodic_ring_decomposition_loewnerGe"
+      informal: "Theorem 1(b): for m >= 5 and orthogonal projections commuting whenever cyclicDist i j >= 2, loewnerGe ((periodicRingHam h)^2) (sum_i taperedTripleOp(h_i, h_{i+1}, h_{i+2}))."
+    - name: "periodic_ring_decomposition_five"
+      informal: "Theorem 1(c): exact operator equality (periodicRingHam h)^2 = sum_i taperedTripleOp(h_i, h_{i+1}, h_{i+2}) for orthogonal projections at m = 5."
+    - name: "periodic_ring_four_wrap_identity"
+      informal: "Theorem 1(d): exact m = 4 wrap-around defect identity (periodicRingHam h)^2 - sum_i taperedTripleOp(h_i, h_{i+1}, h_{i+2}) = -({h_0, h_2} + {h_1, h_3}) for orthogonal projections."
+    - name: "periodic_ring_four_heisenberg_not_loewnerGe"
+      informal: "Theorem 1(e): failure of positive semidefiniteness of (periodicRingHam h)^2 - sum_i taperedTripleOp(h_i, h_{i+1}, h_{i+2}) on the 4-qubit Heisenberg singlet ring."
+    - name: "optimal_four_site_threshold_lt_gosset_mozgunov"
+      informal: "Theorem 2(a): optimalFourSiteThreshold = 1 - 1/sqrt(2) < 3/10 and 3/10 < 1/3."
+    - name: "fourSiteRationalCoeff_le_sharp"
+      informal: "Theorem 2(b): for optimalFourSiteThreshold < eps_4 <= 1, 0 < fourSiteRationalCoeff eps_4 <= fourSiteSharpCoeff eps_4 <= 1/4."
+    - name: "optimal_four_site_local_sharp_bound"
+      informal: "Theorem 2(c): for orthogonal projections h_1, h_2, h_3 with h_1 * h_3 = h_3 * h_1 and HasOperatorGap (h_1 + h_2 + h_3) eps_4 for optimalFourSiteThreshold < eps_4 <= 1, loewnerGe (taperedTripleOp h_1 h_2 h_3) ((fourSiteSharpCoeff eps_4) • (h_1 + h_2 + h_3))."
+    - name: "optimal_four_site_local_rational_bound"
+      informal: "Theorem 2(d): for orthogonal projections h_1, h_2, h_3 with h_1 * h_3 = h_3 * h_1 and HasOperatorGap (h_1 + h_2 + h_3) eps_4 for optimalFourSiteThreshold < eps_4 <= 1, loewnerGe (taperedTripleOp h_1 h_2 h_3) ((fourSiteRationalCoeff eps_4) • (h_1 + h_2 + h_3))."
+    - name: "optimal_four_site_ring_sharp_bound"
+      informal: "Theorem 2(e): for m >= 5, orthogonal projections h_i commuting whenever cyclicDist i j >= 2, optimalFourSiteThreshold < eps_4 <= 1, and HasOperatorGap (h_i + h_{i+1} + h_{i+2}) eps_4 on every cyclic triple, g_sharp = (9 - 3*sqrt(16*(1 - eps_4)^2 + 1))/8 satisfies 0 < g_sharp and HasOperatorGap (periodicRingHam h) g_sharp."
+    - name: "optimal_four_site_ring_rational_bound"
+      informal: "Theorem 2(f): for m >= 5, orthogonal projections h_i commuting whenever cyclicDist i j >= 2, optimalFourSiteThreshold < eps_4 <= 1, and HasOperatorGap (h_i + h_{i+1} + h_{i+2}) eps_4 on every cyclic triple, g_rat = 1/2 - (1 - eps_4)^2 satisfies 0 < g_rat, g_rat <= (9 - 3*sqrt(16*(1 - eps_4)^2 + 1))/8, and HasOperatorGap (periodicRingHam h) g_rat."
+    - name: "pvbsOpenFour_hasExactSpectralGap"
+      informal: "For real q > 0, the open 4-qubit rank-one ferromagnetic q-XXZ kink Hamiltonian pvbsOpenFourHam q has exact spectral gap 1 - sqrt(2)*q/(1 + q^2) above a nontrivial zero ground space."
+    - name: "heisenbergOpenFour_hasExactSpectralGap"
+      informal: "Theorem 3(1): exact open 4-qubit Heisenberg singlet spectral gap optimalFourSiteThreshold = 1 - 1/sqrt(2)."
+    - name: "heisenbergRing_spinWave_eigenstate"
+      informal: "Theorem 3(2a): for m >= 3, the periodic Heisenberg bond family is frustration-free, its nonzero spin-wave vector v = heisenbergSpinWaveVec m is orthogonal to ker(H) and satisfies H v = lam_1 v with lam_1 = 1 - cos(2*pi/m) > 0, and every gamma > lam_1 fails HasOperatorGap H gamma."
+    - name: "heisenberg_four_site_threshold_tight"
+      informal: "Theorem 3(2b): for every gamma > 0, some m >= 5 has HasOperatorGap on every cyclic three-bond Heisenberg window at optimalFourSiteThreshold while HasOperatorGap (heisenbergRingHam m) gamma fails."
+    - name: "two_projector_one_square_identity"
+      informal: "Theorem 4(a): in any unital R-algebra A, for idempotents P, Q (P^2 = P, Q^2 = Q) and arbitrary real c, t, with gap = P*Q + Q*P + c*(P + Q), rHat = (c + 1)*1 + (t - 1)*P, lStar = c*1 + t*P, and lHat = Q*lStar, (t*(c + t)^2)*(P*Q + Q*P) + (c*t^2*(c + t)^2)*P + (c*(c + t)^2)*Q = t^2*(rHat*gap*rHat) + ((1 - t)*(c*t + c + 2*t))*(lStar*Q*lHat)."
+    - name: "two_projector_weighted_posSemidef"
+      informal: "Theorem 4(b): for orthogonal projections P, Q, 0 <= c <= 1, and t > 0 satisfying HasOperatorGap (P + Q) (1 - c), symmAnticomm P Q + c • (t • P + (1/t) • Q) is positive semidefinite."
+    - name: "collatz_wielandt_conflict_gap"
+      informal: "Theorem 5(1): on a finite loopless symmetric conflict graph, let every h(e) be a complex orthogonal projection with distinct non-adjacent pairs commuting, symmetric edge parameters c_{e,e'} in [0, 1] with HasOperatorGap (h(e) + h(e')) (1 - c_{e,e'}) on adjacent pairs, and positive weights w > 0 satisfying A_c w <= rho w; then HasOperatorGap (sum_e h_e) (1 - rho) holds."
+    - name: "collatz_wielandt_spectral_gap"
+      informal: "Theorem 5(2): on a finite loopless symmetric conflict graph, let every h(e) be a complex orthogonal projection with distinct non-adjacent pairs commuting, symmetric edge parameters c_{e,e'} in [0, 1] with HasOperatorGap (h(e) + h(e')) (1 - c_{e,e'}) on adjacent pairs, rho >= 0, and rho I - A_c positive semidefinite; then HasOperatorGap (sum_e h_e) (1 - rho) holds."
+    - name: "lieb_threshold_lt_maxDegree"
+      informal: "Theorem 5(3a-i): 3/4 < maxDegreePairThreshold 4 and maxDegreePairThreshold 4 = 5/6."
+    - name: "heavyHex_threshold_lt_maxDegree"
+      informal: "Theorem 5(3b-i): 2/3 < maxDegreePairThreshold 3 and maxDegreePairThreshold 3 = 3/4."
+    - name: "comb_threshold_lt_maxDegree"
+      informal: "Theorem 5(3c-i): (5 - sqrt(5))/4 < maxDegreePairThreshold 3 and maxDegreePairThreshold 3 = 3/4."
+    - name: "lieb_conflict_gap_bound"
+      informal: "Theorem 5(3a-ii): on the Lx x Ly 2D Lieb torus (Lx, Ly >= 2), orthogonal projections commuting on distinct non-incident bonds with HasOperatorGap (h(b) + h(b')) gamma_2 for gamma_2 in [0, 1] on incident bonds satisfy HasOperatorGap (sum_b h_b) (4*gamma_2 - 3)."
+    - name: "heavyHex_conflict_gap_bound"
+      informal: "Theorem 5(3b-ii): on the Lx x Ly 2D heavy-hex torus (Lx, Ly >= 2), orthogonal projections commuting on distinct non-incident bonds with HasOperatorGap (h(b) + h(b')) gamma_2 for gamma_2 in [0, 1] on incident bonds satisfy HasOperatorGap (sum_b h_b) (3*gamma_2 - 2)."
+    - name: "comb_conflict_gap_bound"
+      informal: "Theorem 5(3c-ii): on the N-cell 1D periodic comb lattice (N >= 3), orthogonal projections commuting on distinct non-incident bonds with HasOperatorGap (h(b) + h(b')) gamma_2 for gamma_2 in [0, 1] on incident bonds satisfy HasOperatorGap (sum_b h_b) (1 - (1 + sqrt(5))*(1 - gamma_2)), and 0 < 1 - (1 + sqrt(5))*(1 - gamma_2) whenever gamma_2 > (5 - sqrt(5))/4."
+    - name: "gram_conflict_graph_tightness"
+      informal: "Theorem 6: for every finite loopless symmetric conflict graph with an edge, largest adjacency eigenvalue mu, and 0 < c < 1/mu, mu >= 1 and some frustration-free family of trace-1 orthogonal projections on Option E with zero non-edge products attains exact pair gap 1 - c on edges and exact global gap 1 - c*mu."
+    - name: "pvbs_seven_eighths_open_four_exact_gap"
+      informal: "Theorem 7(1a): exact open 4-qubit rank-one ferromagnetic q-XXZ kink gap 1 - 56*sqrt(2)/113 at q = 7/8, with optimalFourSiteThreshold < 1 - 56*sqrt(2)/113 < 3/10 < 1/3."
+    - name: "pvbs_seven_eighths_ring_gap_certificate"
+      informal: "Theorem 7(1b): for m >= 5, the q = 7/8 rank-one ferromagnetic q-XXZ kink ring pvbsRingHam m (7/8) is frustration-free, 0 < 225/25538 <= 9*(113 - sqrt(12569))/904, and both constants are operator-gap lower bounds for pvbsRingHam m (7/8)."
+    - name: "entangledExcited_incident_hasExactSpectralGap"
+      informal: "Theorem 7(2-core): for d >= 3 on any finite vertex set and simple loop-free bond family, any two vertex-sharing bonds have exact pairwise spectral gap 1 - 1/(d - 1)."
+    - name: "heavyHex_entangled_d5_gap_certificate"
+      informal: "Theorem 7(2a): on the Lx x Ly 2D heavy-hex torus (Lx, Ly >= 2) at d = 5, the excited qudit bond family is frustration-free, has exact incident pair gap 3/4 = maxDegreePairThreshold 3, and satisfies HasOperatorGap H (1/4)."
+    - name: "comb_entangled_d5_gap_certificate"
+      informal: "Theorem 7(2b): on the N-cell 1D periodic comb lattice (N >= 3) at d = 5, the excited qudit bond family is frustration-free, has exact incident pair gap 3/4 = maxDegreePairThreshold 3, and satisfies 0 < (3 - sqrt(5))/4 and HasOperatorGap H ((3 - sqrt(5))/4)."
+    - name: "lieb_entangled_d6_gap_certificate"
+      informal: "Theorem 7(2c): on the Lx x Ly 2D Lieb torus (Lx, Ly >= 2) at d = 6, the excited qudit bond family is frustration-free, has exact incident pair gap 4/5 < maxDegreePairThreshold 4, and satisfies HasOperatorGap H (1/5)."

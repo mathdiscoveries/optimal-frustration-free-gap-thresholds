@@ -1,0 +1,636 @@
+{
+  "schema_version": 2,
+  "target": "FrustrationFreeGaps",
+  "spec_module": "Challenge",
+  "sources_sha256": "fc47f5d624b518a71698662d70b81024a30c4264df2aedc05a89bf0e24af921d",
+  "auditors": [
+    {
+      "verdict": "PASS",
+      "blocking_reds": 0
+    }
+  ],
+  "scope": "Statement fidelity of C01–C32, the 32 compared pure-kernel theorems covering seven named results. The package inventory records 11 Lean source files. Verify.lean checks 132 public library declarations, with 124 axiom-report requests and eight type abbreviations. The specification has 43 definitions and abbreviations. Of 106 public Sanity theorems, 86 test these definitions in affirmative and negative cases, and 20 witness the premises of all 25 binder-bearing statements. Seven compared statements are closed with zero outer binders. The ledger records zero open problems and zero external compute barriers.",
+  "open_problems": [],
+  "external_hypotheses": [],
+  "claims": [
+    {
+      "claim_id": "C01",
+      "is_main": true,
+      "role": "main",
+      "informal_statement": "For every integer m >= 5, finite index type idx, and family h : Fin m -> Matrix idx idx C of orthogonal projections IsOrthoProj (h i), periodicRingHam h * periodicRingHam h - sum_{i : Fin m} taperedTripleOp (h i) (h (cycStep 1 i)) (h (cycStep 2 i)) equals the sum over all ordered pairs p = (i, j) in Fin m x Fin m with cyclicDist i j >= 3 of h i * h j, requiring zero translation-invariance hypothesis.",
+      "lean_theorem": "FrustrationFreeGaps.periodic_ring_decomposition_eq",
+      "lean_statement_sha256": "97d4f62306daa6e01ac753c234b43abcf9cddfe88d91af67265a1b6ff7dc3ae0",
+      "nonvacuous_witness": "FrustrationFreeGaps.Sanity.periodic_ring_decomposition_eq_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C02",
+      "is_main": true,
+      "role": "main",
+      "informal_statement": "For every integer m >= 5, finite index type idx, and family h : Fin m -> Matrix idx idx C of orthogonal projections satisfying h i * h j = h j * h i whenever cyclicDist i j >= 2, loewnerGe (periodicRingHam h * periodicRingHam h) (sum_{i : Fin m} taperedTripleOp (h i) (h (cycStep 1 i)) (h (cycStep 2 i))) holds.",
+      "lean_theorem": "FrustrationFreeGaps.periodic_ring_decomposition_loewnerGe",
+      "lean_statement_sha256": "255d422c9e18f26ffad70c769fdc630a49e6807d400bc2e355317ae9d02ffc18",
+      "nonvacuous_witness": "FrustrationFreeGaps.Sanity.periodic_ring_decomposition_loewnerGe_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C03",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "At ring length m = 5, for every finite index type idx and family h : Fin 5 -> Matrix idx idx C of orthogonal projections, periodicRingHam h * periodicRingHam h = sum_{i : Fin 5} taperedTripleOp (h i) (h (cycStep 1 i)) (h (cycStep 2 i)) holds as an exact operator identity.",
+      "lean_theorem": "FrustrationFreeGaps.periodic_ring_decomposition_five",
+      "lean_statement_sha256": "440223ad9e8ba44de515d5ea59eab91898c69c1f9a11d344cae9add60b62945d",
+      "nonvacuous_witness": "FrustrationFreeGaps.Sanity.periodic_ring_decomposition_five_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C04",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "At ring length m = 4, for every finite index type idx and family h : Fin 4 -> Matrix idx idx C of orthogonal projections, periodicRingHam h * periodicRingHam h - sum_{i : Fin 4} taperedTripleOp (h i) (h (cycStep 1 i)) (h (cycStep 2 i)) = -(symmAnticomm (h 0) (h 2) + symmAnticomm (h 1) (h 3)).",
+      "lean_theorem": "FrustrationFreeGaps.periodic_ring_four_wrap_identity",
+      "lean_statement_sha256": "a76b257b3bdd3563a7d182d4f9aaf7515cabc1ab388f32b1af79dc3a28883b68",
+      "nonvacuous_witness": "FrustrationFreeGaps.Sanity.periodic_ring_four_wrap_identity_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C05",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "On the 4-qubit Heisenberg singlet ring h i = heisenbergBondProj 4 i (cycStep 1 i), every h i is an orthogonal projection, pairs at cyclicDist i j >= 2 commute, and loewnerGe (periodicRingHam h * periodicRingHam h) (sum_{i : Fin 4} taperedTripleOp (h i) (h (cycStep 1 i)) (h (cycStep 2 i))) fails to hold.",
+      "lean_theorem": "FrustrationFreeGaps.periodic_ring_four_heisenberg_not_loewnerGe",
+      "lean_statement_sha256": "456970ea42b9f421762e471ebb4d46e67c8570383dec639aec9899650794600f",
+      "nonvacuous_witness": "",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C06",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "The four-site local spectral gap threshold optimalFourSiteThreshold = 1 - 1 / sqrt(2) satisfies optimalFourSiteThreshold < 3 / 10 and 3 / 10 < 1 / 3.",
+      "lean_theorem": "FrustrationFreeGaps.optimal_four_site_threshold_lt_gosset_mozgunov",
+      "lean_statement_sha256": "e46a7ec75e6de1c8d31bcd50deeb0c762f936bfb27c250799679ce20284aba03",
+      "nonvacuous_witness": "",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C07",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "For every real eps_4 with optimalFourSiteThreshold < eps_4 and eps_4 <= 1, the multipliers satisfy 0 < fourSiteRationalCoeff eps_4, fourSiteRationalCoeff eps_4 <= fourSiteSharpCoeff eps_4, and fourSiteSharpCoeff eps_4 <= 1 / 4.",
+      "lean_theorem": "FrustrationFreeGaps.fourSiteRationalCoeff_le_sharp",
+      "lean_statement_sha256": "4e46cae6ccab630f9c3479be961e3b9ad5927a02a6efc7208ddfcdd75ec0fd72",
+      "nonvacuous_witness": "FrustrationFreeGaps.Sanity.fourSiteRationalCoeff_le_sharp_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C08",
+      "is_main": true,
+      "role": "main",
+      "informal_statement": "For any three orthogonal projections h_1, h_2, h_3 in Matrix idx idx C with h_1 * h_3 = h_3 * h_1 and any real eps_4 with optimalFourSiteThreshold < eps_4 <= 1 and HasOperatorGap (h_1 + h_2 + h_3) eps_4, the local Loewner inequality loewnerGe (taperedTripleOp h_1 h_2 h_3) ((fourSiteSharpCoeff eps_4 : C) • (h_1 + h_2 + h_3)) holds.",
+      "lean_theorem": "FrustrationFreeGaps.optimal_four_site_local_sharp_bound",
+      "lean_statement_sha256": "c3fbe6f2655479e7d9b7fa0b8abdc4c5c34e87949a253b084bbfde8a959b57ec",
+      "nonvacuous_witness": "FrustrationFreeGaps.Sanity.optimal_four_site_local_bound_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C09",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "For any three orthogonal projections h_1, h_2, h_3 in Matrix idx idx C with h_1 * h_3 = h_3 * h_1 and any real eps_4 with optimalFourSiteThreshold < eps_4 <= 1 and HasOperatorGap (h_1 + h_2 + h_3) eps_4, loewnerGe (taperedTripleOp h_1 h_2 h_3) ((fourSiteRationalCoeff eps_4 : C) • (h_1 + h_2 + h_3)) holds.",
+      "lean_theorem": "FrustrationFreeGaps.optimal_four_site_local_rational_bound",
+      "lean_statement_sha256": "95ecc4cd5ddf8cea6608da84cb87f8ed5f38d84d1a10bca014bd825c155d19be",
+      "nonvacuous_witness": "FrustrationFreeGaps.Sanity.optimal_four_site_local_bound_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C10",
+      "is_main": true,
+      "role": "main",
+      "informal_statement": "For every integer m >= 5, family h : Fin m -> Matrix idx idx C of orthogonal projections commuting whenever cyclicDist i j >= 2, and real eps_4 with optimalFourSiteThreshold < eps_4 <= 1 such that HasOperatorGap (h i + h (cycStep 1 i) + h (cycStep 2 i)) eps_4 holds for every i : Fin m, 0 < (9 - 3 * sqrt(16 * (1 - eps_4)^2 + 1)) / 8 and HasOperatorGap (periodicRingHam h) ((9 - 3 * sqrt(16 * (1 - eps_4)^2 + 1)) / 8) hold.",
+      "lean_theorem": "FrustrationFreeGaps.optimal_four_site_ring_sharp_bound",
+      "lean_statement_sha256": "8b9155a4e155008d33cb94644d4806974dc95391e62afef98d269131e79b45ec",
+      "nonvacuous_witness": "FrustrationFreeGaps.Sanity.optimal_four_site_ring_bound_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C11",
+      "is_main": true,
+      "role": "main",
+      "informal_statement": "Under the hypotheses of C10 (m >= 5, orthogonal projections commuting for cyclicDist i j >= 2, optimalFourSiteThreshold < eps_4 <= 1, and local gap eps_4 on every three consecutive ring bonds), 0 < 1 / 2 - (1 - eps_4)^2, 1 / 2 - (1 - eps_4)^2 <= (9 - 3 * sqrt(16 * (1 - eps_4)^2 + 1)) / 8, and HasOperatorGap (periodicRingHam h) (1 / 2 - (1 - eps_4)^2) hold.",
+      "lean_theorem": "FrustrationFreeGaps.optimal_four_site_ring_rational_bound",
+      "lean_statement_sha256": "548bdf4ae6014da97f1af944c886971a850e2a066e2ccbc8fd6966928f350f75",
+      "nonvacuous_witness": "FrustrationFreeGaps.Sanity.optimal_four_site_ring_bound_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C12",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "For every real deformation parameter q > 0, the open four-qubit rank-one ferromagnetic q-XXZ kink Hamiltonian pvbsOpenFourHam q satisfies HasExactSpectralGap (pvbsOpenFourHam q) (1 - sqrt(2) * q / (1 + q^2)).",
+      "lean_theorem": "FrustrationFreeGaps.pvbsOpenFour_hasExactSpectralGap",
+      "lean_statement_sha256": "b6817be7a2f1c55da2aa97a77a0c0e1b8da433f6df09e160bc489f8971c889f5",
+      "nonvacuous_witness": "FrustrationFreeGaps.Sanity.pos_real_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C13",
+      "is_main": true,
+      "role": "main",
+      "informal_statement": "The open four-qubit Heisenberg singlet Hamiltonian heisenbergOpenFourHam satisfies HasExactSpectralGap heisenbergOpenFourHam optimalFourSiteThreshold, achieving exact spectral gap 1 - 1 / sqrt(2) above a nontrivial zero ground space.",
+      "lean_theorem": "FrustrationFreeGaps.heisenbergOpenFour_hasExactSpectralGap",
+      "lean_statement_sha256": "cc0630c3581a30872835b9fe1d36a6584b323f91a52504bba3a2a98cd6b0e0fd",
+      "nonvacuous_witness": "",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C14",
+      "is_main": true,
+      "role": "main",
+      "informal_statement": "For every integer m >= 3, with H = heisenbergRingHam m and lam1 = 1 - cos(2 * pi / m), the periodic Heisenberg singlet bond family fun i => heisenbergBondProj m i (cycStep 1 i) is frustration-free, 0 < lam1, heisenbergSpinWaveVec m is nonzero and orthogonal to ker(H), H.mulVec (heisenbergSpinWaveVec m) = (lam1 : C) • heisenbergSpinWaveVec m, and for every gamma > lam1, HasOperatorGap H gamma fails.",
+      "lean_theorem": "FrustrationFreeGaps.heisenbergRing_spinWave_eigenstate",
+      "lean_statement_sha256": "df7ba9f3287cd46f06ebeee117d90f1e55ee0a37a220e16d6a7c17d01e18554b",
+      "nonvacuous_witness": "FrustrationFreeGaps.Sanity.ring_ge_three_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C15",
+      "is_main": true,
+      "role": "main",
+      "informal_statement": "For every positive real gamma > 0, there exists an integer m >= 5 (with NeZero m) such that every three consecutive Heisenberg ring bonds satisfy HasOperatorGap (heisenbergBondProj m i (cycStep 1 i) + heisenbergBondProj m (cycStep 1 i) (cycStep 2 i) + heisenbergBondProj m (cycStep 2 i) (cycStep 3 i)) optimalFourSiteThreshold while HasOperatorGap (heisenbergRingHam m) gamma fails.",
+      "lean_theorem": "FrustrationFreeGaps.heisenberg_four_site_threshold_tight",
+      "lean_statement_sha256": "a060cd7b1dfdedcceab4bf89930c3ee20a81e7605fee844e2ea95ba20459b472",
+      "nonvacuous_witness": "FrustrationFreeGaps.Sanity.pos_real_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C16",
+      "is_main": true,
+      "role": "main",
+      "informal_statement": "In any R-algebra A, for any idempotents P, Q in A satisfying P * P = P and Q * Q = Q and any real scalars c, t in R, with gap = P * Q + Q * P + c • (P + Q), rHat = (c + 1) • 1 + (t - 1) • P, lStar = c • 1 + t • P, and lHat = Q * lStar, the polynomial identity (t * (c + t)^2) • (P * Q + Q * P) + (c * t^2 * (c + t)^2) • P + (c * (c + t)^2) • Q = (t^2) • (rHat * gap * rHat) + ((1 - t) * (c * t + c + 2 * t)) • (lStar * Q * lHat) holds.",
+      "lean_theorem": "FrustrationFreeGaps.two_projector_one_square_identity",
+      "lean_statement_sha256": "4def6d86a1974a7823e5c11914b54ad668474d799ec3a466d599053c4bac4ec2",
+      "nonvacuous_witness": "FrustrationFreeGaps.Sanity.two_projector_one_square_identity_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C17",
+      "is_main": true,
+      "role": "main",
+      "informal_statement": "For any orthogonal projections P, Q in Matrix idx idx C and real scalars 0 <= c <= 1 and t > 0 satisfying HasOperatorGap (P + Q) (1 - c), the weighted anticommutator combination symmAnticomm P Q + (c : C) • ((t : C) • P + ((1 / t : R) : C) • Q) is positive semidefinite.",
+      "lean_theorem": "FrustrationFreeGaps.two_projector_weighted_posSemidef",
+      "lean_statement_sha256": "d4364a2103b93a683d7f662eba974b63d63212290991e2b24608a5ea76fe75a6",
+      "nonvacuous_witness": "FrustrationFreeGaps.Sanity.two_projector_weighted_posSemidef_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C18",
+      "is_main": true,
+      "role": "main",
+      "informal_statement": "On any finite irreflexive symmetric conflict graph (E, adj) with orthogonal projections h : E -> Matrix idx idx C commuting on non-adjacent distinct pairs, edge parameters c : E -> E -> R satisfying 0 <= c e e' <= 1, c e e' = c e' e, and HasOperatorGap (h e + h e') (1 - c e e') on adjacent pairs, and positive weights w : E -> R (w e > 0) satisfying ((weightedConflictMatrix adj c).mulVec w) e <= rho * w e for every e : E, the sum H = sum_{e : E} h e satisfies HasOperatorGap (sum_{e : E} h e) (1 - rho).",
+      "lean_theorem": "FrustrationFreeGaps.collatz_wielandt_conflict_gap",
+      "lean_statement_sha256": "83eda87986ab71b199206adcf6f792b71b4e898c891b03f8c10ac59ee74b1ee0",
+      "nonvacuous_witness": "FrustrationFreeGaps.Sanity.collatz_wielandt_conflict_gap_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C19",
+      "is_main": true,
+      "role": "main",
+      "informal_statement": "Under the same graph, projection, commutation, and pairwise gap hypotheses as C18, for any real rho >= 0 such that (rho • 1 - weightedConflictMatrix adj c).PosSemidef holds, the sum H = sum_{e : E} h e satisfies HasOperatorGap (sum_{e : E} h e) (1 - rho).",
+      "lean_theorem": "FrustrationFreeGaps.collatz_wielandt_spectral_gap",
+      "lean_statement_sha256": "ff7f881edea6b07d1948e09a1a0e633ad7f3c06ead5fa878339b9e93982526c2",
+      "nonvacuous_witness": "FrustrationFreeGaps.Sanity.collatz_wielandt_spectral_gap_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C20",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "On maximum-degree-4 graphs (such as the 2D Lieb lattice), 3 / 4 < maxDegreePairThreshold 4 and maxDegreePairThreshold 4 = 5 / 6.",
+      "lean_theorem": "FrustrationFreeGaps.lieb_threshold_lt_maxDegree",
+      "lean_statement_sha256": "39158cb92e8498c7d61f572b4d37df95a5a54989cbecea021bbe8c7779439d1e",
+      "nonvacuous_witness": "",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C21",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "On maximum-degree-3 graphs (such as the 2D heavy-hex lattice), 2 / 3 < maxDegreePairThreshold 3 and maxDegreePairThreshold 3 = 3 / 4.",
+      "lean_theorem": "FrustrationFreeGaps.heavyHex_threshold_lt_maxDegree",
+      "lean_statement_sha256": "6016be2a815d0541cee8535c06e58b7f23a0bd505fb6841565467e4e361e3d70",
+      "nonvacuous_witness": "",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C22",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "On maximum-degree-3 graphs (such as the 1D periodic comb lattice), (5 - sqrt(5)) / 4 < maxDegreePairThreshold 3 and maxDegreePairThreshold 3 = 3 / 4.",
+      "lean_theorem": "FrustrationFreeGaps.comb_threshold_lt_maxDegree",
+      "lean_statement_sha256": "714f1223ea94de23612694a7aa4c5cee0d6f2a62a1250f2be444bf411552d010",
+      "nonvacuous_witness": "",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C23",
+      "is_main": true,
+      "role": "main",
+      "informal_statement": "On the Lx x Ly 2D Lieb torus with Lx >= 2 and Ly >= 2, for any orthogonal projections h : LiebBond Lx Ly -> Matrix idx idx C commuting on non-incident distinct bonds and any 0 <= gamma_2 <= 1 with HasOperatorGap (h b + h b') gamma_2 on all vertex-sharing bond pairs sharesVertex liebSrc liebDst b b', HasOperatorGap (sum_{b : LiebBond Lx Ly} h b) (4 * gamma_2 - 3) holds.",
+      "lean_theorem": "FrustrationFreeGaps.lieb_conflict_gap_bound",
+      "lean_statement_sha256": "540f5089cdec73928113491a5b457a3cef6cdee27c4e1471edd3a923f91674bd",
+      "nonvacuous_witness": "FrustrationFreeGaps.Sanity.lieb_conflict_gap_bound_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C24",
+      "is_main": true,
+      "role": "main",
+      "informal_statement": "On the Lx x Ly 2D heavy-hex torus with Lx >= 2 and Ly >= 2, for any orthogonal projections h : HeavyHexBond Lx Ly -> Matrix idx idx C commuting on non-incident distinct bonds and any 0 <= gamma_2 <= 1 with HasOperatorGap (h b + h b') gamma_2 on all vertex-sharing bond pairs sharesVertex heavyHexSrc heavyHexDst b b', HasOperatorGap (sum_{b : HeavyHexBond Lx Ly} h b) (3 * gamma_2 - 2) holds.",
+      "lean_theorem": "FrustrationFreeGaps.heavyHex_conflict_gap_bound",
+      "lean_statement_sha256": "67c32d0add6967d11ad91f5acd1e7b5e492144b8e9afc9898788679a0129b341",
+      "nonvacuous_witness": "FrustrationFreeGaps.Sanity.heavyHex_conflict_gap_bound_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C25",
+      "is_main": true,
+      "role": "main",
+      "informal_statement": "On the N-cell 1D periodic comb lattice with N >= 3, for any orthogonal projections h : CombBond N -> Matrix idx idx C commuting on non-incident distinct bonds and any 0 <= gamma_2 <= 1 with HasOperatorGap (h b + h b') gamma_2 on all vertex-sharing bond pairs sharesVertex combSrc combDst b b', HasOperatorGap (sum_{b : CombBond N} h b) (1 - (1 + sqrt(5)) * (1 - gamma_2)) holds, and 0 < 1 - (1 + sqrt(5)) * (1 - gamma_2) whenever (5 - sqrt(5)) / 4 < gamma_2.",
+      "lean_theorem": "FrustrationFreeGaps.comb_conflict_gap_bound",
+      "lean_statement_sha256": "5c8dd8be95d406536244b9a31a82918ccb73a55c3a240dd1a3b41da7b6c5c307",
+      "nonvacuous_witness": "FrustrationFreeGaps.Sanity.comb_conflict_gap_bound_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C26",
+      "is_main": true,
+      "role": "main",
+      "informal_statement": "For every finite irreflexive symmetric graph (E, adj) having at least one edge, with largest adjacency eigenvalue IsLargestEigenvalue (graphAdjMatrix adj) mu and any real c satisfying 0 < c < 1 / mu, one has 1 <= mu and there exists a frustration-free family P : E -> Matrix (Option E) (Option E) C of trace-1 orthogonal projections such that P e * P e' = 0 for all distinct non-adjacent pairs, HasExactSpectralGap (P e + P e') (1 - c) for all adjacent pairs, and HasExactSpectralGap (sum_{e : E} P e) (1 - c * mu).",
+      "lean_theorem": "FrustrationFreeGaps.gram_conflict_graph_tightness",
+      "lean_statement_sha256": "72678d5e3abb5d91923b5c2ef5d615d489b1659f45992f752cd0198ae81e3beb",
+      "nonvacuous_witness": "FrustrationFreeGaps.Sanity.gram_conflict_graph_tightness_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C27",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "At q = 7 / 8, the open four-qubit rank-one ferromagnetic q-XXZ kink Hamiltonian pvbsOpenFourHam (7 / 8) satisfies HasExactSpectralGap (pvbsOpenFourHam (7 / 8)) (1 - 56 * sqrt(2) / 113), with optimalFourSiteThreshold < 1 - 56 * sqrt(2) / 113, 1 - 56 * sqrt(2) / 113 < 3 / 10, and 3 / 10 < 1 / 3.",
+      "lean_theorem": "FrustrationFreeGaps.pvbs_seven_eighths_open_four_exact_gap",
+      "lean_statement_sha256": "da0f445996f22f040270576475afa2a58986c32a71683ed5f02c6df29677e22d",
+      "nonvacuous_witness": "",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C28",
+      "is_main": true,
+      "role": "main",
+      "informal_statement": "For every integer m >= 5, the periodic spin-1/2 rank-one ferromagnetic q-XXZ kink ring pvbsRingHam m (7 / 8) at q = 7 / 8 is frustration-free, satisfies 0 < 225 / 25538 <= 9 * (113 - sqrt(12569)) / 904, and satisfies both HasOperatorGap (pvbsRingHam m (7 / 8)) (9 * (113 - sqrt(12569)) / 904) and HasOperatorGap (pvbsRingHam m (7 / 8)) (225 / 25538).",
+      "lean_theorem": "FrustrationFreeGaps.pvbs_seven_eighths_ring_gap_certificate",
+      "lean_statement_sha256": "934b92e5af7595023dd6e2ead8a8e7f8cf0283c58b1d757af44dbfc96bb368da",
+      "nonvacuous_witness": "FrustrationFreeGaps.Sanity.pvbs_seven_eighths_ring_gap_certificate_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C29",
+      "is_main": false,
+      "role": "supporting",
+      "informal_statement": "On any finite vertex set V and simple loop-free bond family src, dst : E -> V, for every local dimension d >= 3 and every pair of vertex-sharing bonds sharesVertex src dst e e', the two-bond Hamiltonian entangledExcitedBondProj d (src e) (dst e) + entangledExcitedBondProj d (src e') (dst e') satisfies HasExactSpectralGap with exact gap 1 - 1 / ((d : R) - 1).",
+      "lean_theorem": "FrustrationFreeGaps.entangledExcited_incident_hasExactSpectralGap",
+      "lean_statement_sha256": "17fa09dad3a430e40942e8bfe48935a8b9688a76258c35b8b5f58f199ac28f1e",
+      "nonvacuous_witness": "FrustrationFreeGaps.Sanity.entangledExcited_incident_hasExactSpectralGap_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C30",
+      "is_main": true,
+      "role": "main",
+      "informal_statement": "On the Lx x Ly 2D heavy-hex torus with Lx >= 2 and Ly >= 2 at local dimension d = 5, the maximally entangled excited bond family h is frustration-free, every incident bond pair has exact spectral gap 3 / 4 = maxDegreePairThreshold 3 (where the maximum-degree pairwise criterion yields 0), and HasOperatorGap (entangledExcitedGraphHam 5 heavyHexSrc heavyHexDst) (1 / 4) holds.",
+      "lean_theorem": "FrustrationFreeGaps.heavyHex_entangled_d5_gap_certificate",
+      "lean_statement_sha256": "22d3306dd984c083eb4c7597131bd543e1e7901336da3ee9b7c3e976c983ba7b",
+      "nonvacuous_witness": "FrustrationFreeGaps.Sanity.torus_two_by_two_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C31",
+      "is_main": true,
+      "role": "main",
+      "informal_statement": "On the N-cell 1D periodic comb lattice with N >= 3 at local dimension d = 5, the maximally entangled excited bond family h is frustration-free, every incident bond pair has exact spectral gap 3 / 4 = maxDegreePairThreshold 3 (where the maximum-degree pairwise criterion yields 0), 0 < (3 - sqrt(5)) / 4, and HasOperatorGap (entangledExcitedGraphHam 5 combSrc combDst) ((3 - sqrt(5)) / 4) holds.",
+      "lean_theorem": "FrustrationFreeGaps.comb_entangled_d5_gap_certificate",
+      "lean_statement_sha256": "a358453f02115207bdda9ceadcacbde460ee54a852fcb49f780eabdd240b2507",
+      "nonvacuous_witness": "FrustrationFreeGaps.Sanity.ring_ge_three_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    },
+    {
+      "claim_id": "C32",
+      "is_main": true,
+      "role": "main",
+      "informal_statement": "On the Lx x Ly 2D Lieb torus with Lx >= 2 and Ly >= 2 at local dimension d = 6, the maximally entangled excited bond family h is frustration-free, every incident bond pair has exact spectral gap 4 / 5 < maxDegreePairThreshold 4 (where the maximum-degree pairwise criterion is negative), and HasOperatorGap (entangledExcitedGraphHam 6 liebSrc liebDst) (1 / 5) holds.",
+      "lean_theorem": "FrustrationFreeGaps.lieb_entangled_d6_gap_certificate",
+      "lean_statement_sha256": "49e4386dfc16bc26d07a7c4432dcb73afc0015cb56a6a79d0a43288fede30be1",
+      "nonvacuous_witness": "FrustrationFreeGaps.Sanity.torus_two_by_two_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true
+    }
+  ],
+  "footgun_signoffs": [
+    {
+      "kind": "division_operator",
+      "declaration": "FrustrationFreeGaps.comb_conflict_gap_bound",
+      "justification": "The strict comb threshold divides the real 5−√5 by 4."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "FrustrationFreeGaps.comb_conflict_gap_bound",
+      "justification": "Both the comb factor 1+√5 and the strict threshold use the positive real radicand 5."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "FrustrationFreeGaps.comb_conflict_gap_bound",
+      "justification": "Both 1−γ₂ and the outer difference in the total gap are real. The comparison also subtracts √5 from a real 5."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "FrustrationFreeGaps.comb_entangled_d5_gap_certificate",
+      "justification": "The real pair parameter 3/4 and the positive total bound (3−√5)/4 both divide by 4."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "FrustrationFreeGaps.comb_entangled_d5_gap_certificate",
+      "justification": "The radical in the numerator of the comb certificate is evaluated at 5 > 0."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "FrustrationFreeGaps.comb_entangled_d5_gap_certificate",
+      "justification": "The numerator 3−√5 is a real difference and is positive since 9 > 5."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "FrustrationFreeGaps.comb_threshold_lt_maxDegree",
+      "justification": "The strict comb comparison and the degree-three threshold value both have real denominator 4."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "FrustrationFreeGaps.comb_threshold_lt_maxDegree",
+      "justification": "The closed strict comparison uses √5 with positive radicand."
+    },
+    {
+      "kind": "modulo_operator",
+      "declaration": "FrustrationFreeGaps.cycStep",
+      "justification": "The remainder (i.val+k) % m is taken under [NeZero m], hence has positive modulus."
+    },
+    {
+      "kind": "modulo_operator",
+      "declaration": "FrustrationFreeGaps.cyclicDist",
+      "justification": "Each of the two remainders has modulus m. Either input in Fin m already entails m > 0. At zero length there are no inputs."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "FrustrationFreeGaps.cyclicDist",
+      "justification": "For i,j : Fin m, j.val < m ≤ i.val+m and i.val < m ≤ j.val+m. Both natural differences therefore equal their integer values before reduction modulo m."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "FrustrationFreeGaps.entangledExcitedBondProj",
+      "justification": "In the claimed models d ≥ 3, so (d : ℂ)−1 is nonzero. At d=1 the positive-label branch is impossible, and at d=0 the endpoints preclude configuration indices."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "FrustrationFreeGaps.entangledExcitedBondProj",
+      "justification": "The dimension is cast to ℂ before subtracting 1 in the entry denominator."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "FrustrationFreeGaps.entangledExcited_incident_hasExactSpectralGap",
+      "justification": "The hypothesis 3 ≤ d gives (d : ℝ)−1 ≥ 2 in the exact incident gap."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "FrustrationFreeGaps.entangledExcited_incident_hasExactSpectralGap",
+      "justification": "Both d−1 after the cast and 1−1/(d−1) are real differences."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "FrustrationFreeGaps.fourSiteRationalCoeff",
+      "justification": "The squared real expression in the numerator is combined with constants before division by 6."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "FrustrationFreeGaps.fourSiteRationalCoeff_le_sharp",
+      "justification": "The explicit upper bound is the real fraction 1/4. The unfolded rational and sharp multipliers divide by 6 and 8."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "FrustrationFreeGaps.fourSiteSharpCoeff",
+      "justification": "The radical is subtracted from 3 before division by the nonzero real 8."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "FrustrationFreeGaps.fourSiteSharpCoeff",
+      "justification": "For every real input ε, 16(1−ε)²+1 ≥ 1. The sharp local coefficient always uses a positive radicand."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "FrustrationFreeGaps.gram_conflict_graph_tightness",
+      "justification": "For an edge uv, the vector supported equally at u,v has adjacency Rayleigh quotient 1. Domination by μI forces μ ≥ 1 even before selecting c. Thus 1/μ is ordinary real division."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "FrustrationFreeGaps.heavyHex_conflict_gap_bound",
+      "justification": "The expression 3γ₂−2 subtracts in ℝ, including when its result is negative."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "FrustrationFreeGaps.heavyHex_entangled_d5_gap_certificate",
+      "justification": "The pair value and generic threshold equality use 3/4, and the total bound uses 1/4, all in ℝ."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "FrustrationFreeGaps.heavyHex_threshold_lt_maxDegree",
+      "justification": "The positive real denominators are 3 and 4 in 2/3 and 3/4 respectively."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "FrustrationFreeGaps.heisenbergRing_spinWave_eigenstate",
+      "justification": "Length m ≥ 3 makes the real denominator in 2π/m positive and also its complex cast in the wave nonzero."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "FrustrationFreeGaps.heisenbergRing_spinWave_eigenstate",
+      "justification": "The spin-wave energy subtracts a real cosine from the real unit."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "FrustrationFreeGaps.heisenbergSpinWaveVec",
+      "justification": "The standalone vector sums over x : Fin m, so any evaluated phase has m > 0 and (m : ℂ) ≠ 0. At zero length the sum is empty. C14 also assumes m ≥ 3."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "FrustrationFreeGaps.lieb_conflict_gap_bound",
+      "justification": "The parameter 4γ₂−3 is real and can be negative within the admitted pair-parameter interval."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "FrustrationFreeGaps.lieb_entangled_d6_gap_certificate",
+      "justification": "The real pair gap 4/5 and total lower bound 1/5 divide by 5 throughout."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "FrustrationFreeGaps.lieb_threshold_lt_maxDegree",
+      "justification": "The real comparisons use denominators 4 and 6 in 3/4 and 5/6."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "FrustrationFreeGaps.maxDegreePairThreshold",
+      "justification": "All compared uses take k=3 or 4, giving real denominator 4 or 6. The unrestricted function has value 1 at k=1 by totalized division and 3/2 at k=0."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "FrustrationFreeGaps.maxDegreePairThreshold",
+      "justification": "The cast precedes the expression 2k−2. Both this denominator and the outer difference are computed in ℝ."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "FrustrationFreeGaps.optimalFourSiteThreshold",
+      "justification": "The denominator √2 is a strictly positive real number."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "FrustrationFreeGaps.optimalFourSiteThreshold",
+      "justification": "The threshold radical takes the positive argument 2 and its value is strictly positive."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "FrustrationFreeGaps.optimal_four_site_ring_rational_bound",
+      "justification": "The rational ring coefficient contains 1/2. The sharp comparison contains a division by 8. Both denominators are positive reals."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "FrustrationFreeGaps.optimal_four_site_ring_rational_bound",
+      "justification": "The sharp coefficient used in the comparison has 16(1−ε)²+1 ≥ 1 by nonnegativity of real squares."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "FrustrationFreeGaps.optimal_four_site_ring_rational_bound",
+      "justification": "The differences 1−ε, 1/2−(1−ε)² and the sharp radical numerator all have real type."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "FrustrationFreeGaps.optimal_four_site_ring_sharp_bound",
+      "justification": "Both occurrences of the sharp ring bound divide the same real numerator by 8."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "FrustrationFreeGaps.optimal_four_site_ring_sharp_bound",
+      "justification": "Both sharp ring coefficients use the same radicand 16(1−ε)²+1 ≥ 1."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "FrustrationFreeGaps.optimal_four_site_ring_sharp_bound",
+      "justification": "In both occurrences, 1−ε and the numerator 9−3√(16(1−ε)²+1) subtract in ℝ."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "FrustrationFreeGaps.optimal_four_site_threshold_lt_gosset_mozgunov",
+      "justification": "The real comparison constants divide by 10 and 3. Unfolding the threshold also divides by √2 > 0."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "FrustrationFreeGaps.periodic_ring_decomposition_eq",
+      "justification": "The residual subtracts two complex matrices. The natural distance used for its filter has its own guarded arithmetic."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "FrustrationFreeGaps.periodic_ring_four_wrap_identity",
+      "justification": "The residual uses complex matrix subtraction and the opposite-pair expression is negated in the same additive group."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "FrustrationFreeGaps.pvbsBondAmp",
+      "justification": "The second Boolean branch returns the unary additive inverse of q in ℝ."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "FrustrationFreeGaps.pvbsBondProj",
+      "justification": "The normalizing denominator is the real squared norm 1+q² ≥ 1. The quotient is cast to ℂ afterward."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "FrustrationFreeGaps.pvbsOpenFour_hasExactSpectralGap",
+      "justification": "The quotient √2 q/(1+q²) uses a real denominator at least 1 for every admissible q."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "FrustrationFreeGaps.pvbsOpenFour_hasExactSpectralGap",
+      "justification": "Only the positive real constant 2 is square-rooted in the open kink gap."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "FrustrationFreeGaps.pvbs_seven_eighths_open_four_exact_gap",
+      "justification": "The real q, exact gap and comparisons use denominators 8, 113, 10 and 3 respectively."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "FrustrationFreeGaps.pvbs_seven_eighths_open_four_exact_gap",
+      "justification": "Every occurrence of √2 in the exact gap and the threshold comparisons has real argument 2 > 0."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "FrustrationFreeGaps.pvbs_seven_eighths_ring_gap_certificate",
+      "justification": "The real denominators in q and the two certified bounds are 8, 25538 and 904, each strictly positive."
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "FrustrationFreeGaps.pvbs_seven_eighths_ring_gap_certificate",
+      "justification": "The integer 12569 is positive as a real, so its real square root in the sharp ring bound is on the ordinary branch."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "FrustrationFreeGaps.pvbs_seven_eighths_ring_gap_certificate",
+      "justification": "The sharp bound subtracts the real square root of 12569 from the real number 113."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "FrustrationFreeGaps.taperedTripleOp",
+      "justification": "The matrix scalars 1/4 and 1/2 divide by the nonzero complex numerals 4 and 2."
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "FrustrationFreeGaps.two_projector_weighted_posSemidef",
+      "justification": "The premise t > 0 makes 1/t a well-defined real reciprocal before it is cast to ℂ."
+    }
+  ]
+}

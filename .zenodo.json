@@ -1,0 +1,34 @@
+{
+  "creators": [
+    {
+      "name": "Hughes, Tyler B.",
+      "orcid": "0000-0001-6221-9014"
+    }
+  ],
+  "title": "Optimal Four-Site and Conflict-Graph Spectral Gap Criteria for Frustration-Free Quantum Spin Hamiltonians",
+  "description": "Pure-kernel Lean 4 + Mathlib formalization (optimal-frustration-free-gap-thresholds: 32 compared theorems across all 7 named analytical results, 0 external compute barriers, 0 sorry outside Challenge.lean, 0 native_decide, standard axioms only). Generated and checked by AI systems. No human mathematician has yet refereed the proof.",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "apache-2.0",
+  "language": "eng",
+  "keywords": [
+    "Lean 4",
+    "formalized mathematics",
+    "quantum spin systems",
+    "frustration-free Hamiltonians",
+    "spectral gap"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://mathdiscoveries.org/results/optimal-frustration-free-gap-thresholds",
+      "relation": "isSupplementTo",
+      "resource_type": "other"
+    },
+    {
+      "identifier": "10.1007/BF01019721",
+      "relation": "references",
+      "resource_type": "publication-article"
+    }
+  ],
+  "notes": "Unrefereed. Pre-submission package metadata; the related_identifiers URL records the intended companion page. Generated and checked by AI systems."
+}

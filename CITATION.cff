@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+type: software
+message: "Pre-submission Palomar package metadata (not yet published on GitHub or submitted to Palomar); repository-code and url record the intended release destinations."
+title: "Optimal Four-Site and Conflict-Graph Spectral Gap Criteria for Frustration-Free Quantum Spin Hamiltonians"
+authors:
+  - family-names: "Hughes"
+    given-names: "Tyler B."
+    orcid: "https://orcid.org/0000-0001-6221-9014"
+version: "0.1.0"
+license: "Apache-2.0"
+repository-code: "https://github.com/mathdiscoveries/optimal-frustration-free-gap-thresholds"
+url: "https://mathdiscoveries.org/results/optimal-frustration-free-gap-thresholds"

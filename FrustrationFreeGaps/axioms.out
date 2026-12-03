@@ -1,0 +1,763 @@
+@FrustrationFreeGaps.IsOrthoProj : {idx : Type} → [Fintype idx] → [DecidableEq idx] → Matrix idx idx ℂ → Prop
+'FrustrationFreeGaps.IsOrthoProj' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FrustrationFreeGaps.symmAnticomm : {idx : Type} →
+  [Fintype idx] → [DecidableEq idx] → Matrix idx idx ℂ → Matrix idx idx ℂ → Matrix idx idx ℂ
+'FrustrationFreeGaps.symmAnticomm' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FrustrationFreeGaps.loewnerGe : {idx : Type} →
+  [Fintype idx] → [DecidableEq idx] → Matrix idx idx ℂ → Matrix idx idx ℂ → Prop
+'FrustrationFreeGaps.loewnerGe' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FrustrationFreeGaps.HasOperatorGap : {idx : Type} → [Fintype idx] → [DecidableEq idx] → Matrix idx idx ℂ → ℝ → Prop
+'FrustrationFreeGaps.HasOperatorGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FrustrationFreeGaps.IsFrustrationFree : {idx E : Type} →
+  [Fintype idx] → [DecidableEq idx] → (E → Matrix idx idx ℂ) → Prop
+'FrustrationFreeGaps.IsFrustrationFree' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FrustrationFreeGaps.HasExactSpectralGap : {idx : Type} →
+  [Fintype idx] → [DecidableEq idx] → Matrix idx idx ℂ → ℝ → Prop
+'FrustrationFreeGaps.HasExactSpectralGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FrustrationFreeGaps.cycStep : {m : ℕ} → [NeZero m] → ℕ → Fin m → Fin m
+'FrustrationFreeGaps.cycStep' depends on axioms: [propext]
+@FrustrationFreeGaps.cyclicDist : {m : ℕ} → Fin m → Fin m → ℕ
+'FrustrationFreeGaps.cyclicDist' does not depend on any axioms
+@FrustrationFreeGaps.taperedTripleOp : {idx : Type} →
+  [Fintype idx] → [DecidableEq idx] → Matrix idx idx ℂ → Matrix idx idx ℂ → Matrix idx idx ℂ → Matrix idx idx ℂ
+'FrustrationFreeGaps.taperedTripleOp' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FrustrationFreeGaps.periodicRingHam : {m : ℕ} →
+  {idx : Type} → [Fintype idx] → [DecidableEq idx] → (Fin m → Matrix idx idx ℂ) → Matrix idx idx ℂ
+'FrustrationFreeGaps.periodicRingHam' depends on axioms: [propext, Classical.choice, Quot.sound]
+FrustrationFreeGaps.optimalFourSiteThreshold : ℝ
+'FrustrationFreeGaps.optimalFourSiteThreshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+FrustrationFreeGaps.fourSiteSharpCoeff : ℝ → ℝ
+'FrustrationFreeGaps.fourSiteSharpCoeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+FrustrationFreeGaps.fourSiteRationalCoeff : ℝ → ℝ
+'FrustrationFreeGaps.fourSiteRationalCoeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+FrustrationFreeGaps.SpinChainState : ℕ → Type
+@FrustrationFreeGaps.pvbsBondAmp : {m : ℕ} → ℝ → Fin m → Fin m → FrustrationFreeGaps.SpinChainState m → ℝ
+'FrustrationFreeGaps.pvbsBondAmp' depends on axioms: [propext, Classical.choice, Quot.sound]
+FrustrationFreeGaps.pvbsBondProj : (m : ℕ) →
+  ℝ → Fin m → Fin m → Matrix (FrustrationFreeGaps.SpinChainState m) (FrustrationFreeGaps.SpinChainState m) ℂ
+'FrustrationFreeGaps.pvbsBondProj' depends on axioms: [propext, Classical.choice, Quot.sound]
+FrustrationFreeGaps.pvbsOpenFourHam : ℝ →
+  Matrix (FrustrationFreeGaps.SpinChainState 4) (FrustrationFreeGaps.SpinChainState 4) ℂ
+'FrustrationFreeGaps.pvbsOpenFourHam' depends on axioms: [propext, Classical.choice, Quot.sound]
+FrustrationFreeGaps.pvbsRingHam : (m : ℕ) →
+  [NeZero m] → ℝ → Matrix (FrustrationFreeGaps.SpinChainState m) (FrustrationFreeGaps.SpinChainState m) ℂ
+'FrustrationFreeGaps.pvbsRingHam' depends on axioms: [propext, Classical.choice, Quot.sound]
+FrustrationFreeGaps.heisenbergBondProj : (m : ℕ) →
+  Fin m → Fin m → Matrix (FrustrationFreeGaps.SpinChainState m) (FrustrationFreeGaps.SpinChainState m) ℂ
+'FrustrationFreeGaps.heisenbergBondProj' depends on axioms: [propext, Classical.choice, Quot.sound]
+FrustrationFreeGaps.heisenbergOpenFourHam : Matrix (FrustrationFreeGaps.SpinChainState 4)
+  (FrustrationFreeGaps.SpinChainState 4) ℂ
+'FrustrationFreeGaps.heisenbergOpenFourHam' depends on axioms: [propext, Classical.choice, Quot.sound]
+FrustrationFreeGaps.heisenbergRingHam : (m : ℕ) →
+  [NeZero m] → Matrix (FrustrationFreeGaps.SpinChainState m) (FrustrationFreeGaps.SpinChainState m) ℂ
+'FrustrationFreeGaps.heisenbergRingHam' depends on axioms: [propext, Classical.choice, Quot.sound]
+FrustrationFreeGaps.singleMagnonState : (m : ℕ) → Fin m → FrustrationFreeGaps.SpinChainState m
+'FrustrationFreeGaps.singleMagnonState' does not depend on any axioms
+FrustrationFreeGaps.heisenbergSpinWaveVec : (m : ℕ) → FrustrationFreeGaps.SpinChainState m → ℂ
+'FrustrationFreeGaps.heisenbergSpinWaveVec' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FrustrationFreeGaps.weightedConflictMatrix : {E : Type} →
+  [DecidableEq E] → (adj : E → E → Prop) → [DecidableRel adj] → (E → E → ℝ) → Matrix E E ℝ
+'FrustrationFreeGaps.weightedConflictMatrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FrustrationFreeGaps.graphAdjMatrix : {E : Type} →
+  [DecidableEq E] → (adj : E → E → Prop) → [DecidableRel adj] → Matrix E E ℝ
+'FrustrationFreeGaps.graphAdjMatrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FrustrationFreeGaps.IsLargestEigenvalue : {E : Type} → [Fintype E] → [DecidableEq E] → Matrix E E ℝ → ℝ → Prop
+'FrustrationFreeGaps.IsLargestEigenvalue' depends on axioms: [propext, Classical.choice, Quot.sound]
+FrustrationFreeGaps.maxDegreePairThreshold : ℕ → ℝ
+'FrustrationFreeGaps.maxDegreePairThreshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FrustrationFreeGaps.sharesVertex : {V E : Type} → (E → V) → (E → V) → E → E → Prop
+'FrustrationFreeGaps.sharesVertex' does not depend on any axioms
+@FrustrationFreeGaps.instDecidableRelSharesVertex : {V E : Type} →
+  [DecidableEq V] → [DecidableEq E] → (src dst : E → V) → DecidableRel (FrustrationFreeGaps.sharesVertex src dst)
+'FrustrationFreeGaps.instDecidableRelSharesVertex' does not depend on any axioms
+FrustrationFreeGaps.CombVertex : ℕ → Type
+FrustrationFreeGaps.CombBond : ℕ → Type
+@FrustrationFreeGaps.combSrc : {N : ℕ} → FrustrationFreeGaps.CombBond N → FrustrationFreeGaps.CombVertex N
+'FrustrationFreeGaps.combSrc' does not depend on any axioms
+@FrustrationFreeGaps.combDst : {N : ℕ} → [NeZero N] → FrustrationFreeGaps.CombBond N → FrustrationFreeGaps.CombVertex N
+'FrustrationFreeGaps.combDst' depends on axioms: [propext]
+@FrustrationFreeGaps.combPerronWeight : {N : ℕ} → FrustrationFreeGaps.CombBond N → ℝ
+'FrustrationFreeGaps.combPerronWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+FrustrationFreeGaps.LiebVertex : ℕ → ℕ → Type
+FrustrationFreeGaps.LiebBond : ℕ → ℕ → Type
+@FrustrationFreeGaps.liebSrc : {Lx Ly : ℕ} →
+  [NeZero Lx] → [NeZero Ly] → FrustrationFreeGaps.LiebBond Lx Ly → FrustrationFreeGaps.LiebVertex Lx Ly
+'FrustrationFreeGaps.liebSrc' depends on axioms: [propext]
+@FrustrationFreeGaps.liebDst : {Lx Ly : ℕ} → FrustrationFreeGaps.LiebBond Lx Ly → FrustrationFreeGaps.LiebVertex Lx Ly
+'FrustrationFreeGaps.liebDst' depends on axioms: [propext]
+FrustrationFreeGaps.HeavyHexVertex : ℕ → ℕ → Type
+FrustrationFreeGaps.HeavyHexBond : ℕ → ℕ → Type
+@FrustrationFreeGaps.heavyHexSrc : {Lx Ly : ℕ} →
+  [NeZero Lx] → [NeZero Ly] → FrustrationFreeGaps.HeavyHexBond Lx Ly → FrustrationFreeGaps.HeavyHexVertex Lx Ly
+'FrustrationFreeGaps.heavyHexSrc' depends on axioms: [propext]
+@FrustrationFreeGaps.heavyHexDst : {Lx Ly : ℕ} →
+  FrustrationFreeGaps.HeavyHexBond Lx Ly → FrustrationFreeGaps.HeavyHexVertex Lx Ly
+'FrustrationFreeGaps.heavyHexDst' depends on axioms: [propext]
+FrustrationFreeGaps.QuditLatticeState : Type → ℕ → Type
+@FrustrationFreeGaps.entangledExcitedBondProj : {V : Type} →
+  [Fintype V] →
+    [DecidableEq V] →
+      (d : ℕ) → V → V → Matrix (FrustrationFreeGaps.QuditLatticeState V d) (FrustrationFreeGaps.QuditLatticeState V d) ℂ
+'FrustrationFreeGaps.entangledExcitedBondProj' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FrustrationFreeGaps.entangledExcitedGraphHam : {V E : Type} →
+  [Fintype V] →
+    [Fintype E] →
+      [DecidableEq V] →
+        (d : ℕ) →
+          (E → V) →
+            (E → V) → Matrix (FrustrationFreeGaps.QuditLatticeState V d) (FrustrationFreeGaps.QuditLatticeState V d) ℂ
+'FrustrationFreeGaps.entangledExcitedGraphHam' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FrustrationFreeGaps.IsOrthoProj.isHermitian : ∀ {idx : Type} [inst : Fintype idx] [inst_1 : DecidableEq idx]
+  {P : Matrix idx idx ℂ}, FrustrationFreeGaps.IsOrthoProj P → P.IsHermitian
+'FrustrationFreeGaps.IsOrthoProj.isHermitian' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FrustrationFreeGaps.IsOrthoProj.mul_self : ∀ {idx : Type} [inst : Fintype idx] [inst_1 : DecidableEq idx]
+  {P : Matrix idx idx ℂ}, FrustrationFreeGaps.IsOrthoProj P → P * P = P
+'FrustrationFreeGaps.IsOrthoProj.mul_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FrustrationFreeGaps.IsOrthoProj.conjTranspose_eq : ∀ {idx : Type} [inst : Fintype idx] [inst_1 : DecidableEq idx]
+  {P : Matrix idx idx ℂ}, FrustrationFreeGaps.IsOrthoProj P → P.conjTranspose = P
+'FrustrationFreeGaps.IsOrthoProj.conjTranspose_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FrustrationFreeGaps.IsOrthoProj.posSemidef : ∀ {idx : Type} [inst : Fintype idx] [inst_1 : DecidableEq idx]
+  {P : Matrix idx idx ℂ}, FrustrationFreeGaps.IsOrthoProj P → P.PosSemidef
+'FrustrationFreeGaps.IsOrthoProj.posSemidef' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FrustrationFreeGaps.IsOrthoProj.posSemidef_mul_of_comm : ∀ {idx : Type} [inst : Fintype idx] [inst_1 : DecidableEq idx]
+  {P Q : Matrix idx idx ℂ},
+  FrustrationFreeGaps.IsOrthoProj P → FrustrationFreeGaps.IsOrthoProj Q → P * Q = Q * P → (P * Q).PosSemidef
+'FrustrationFreeGaps.IsOrthoProj.posSemidef_mul_of_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FrustrationFreeGaps.posSemidef_complex_smul : ∀ {idx : Type} [Fintype idx] [DecidableEq idx] {A : Matrix idx idx ℂ},
+  A.PosSemidef → ∀ {r : ℝ}, 0 ≤ r → (↑r • A).PosSemidef
+'FrustrationFreeGaps.posSemidef_complex_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FrustrationFreeGaps.posSemidef_congruence : ∀ {idx : Type} [inst : Fintype idx] [DecidableEq idx]
+  {G : Matrix idx idx ℂ}, G.PosSemidef → ∀ (R : Matrix idx idx ℂ), (R.conjTranspose * G * R).PosSemidef
+'FrustrationFreeGaps.posSemidef_congruence' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FrustrationFreeGaps.loewnerGe_refl : ∀ {idx : Type} [inst : Fintype idx] [inst_1 : DecidableEq idx]
+  (A : Matrix idx idx ℂ), FrustrationFreeGaps.loewnerGe A A
+'FrustrationFreeGaps.loewnerGe_refl' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FrustrationFreeGaps.loewnerGe_trans : ∀ {idx : Type} [inst : Fintype idx] [inst_1 : DecidableEq idx]
+  {A B C : Matrix idx idx ℂ},
+  FrustrationFreeGaps.loewnerGe A B → FrustrationFreeGaps.loewnerGe B C → FrustrationFreeGaps.loewnerGe A C
+'FrustrationFreeGaps.loewnerGe_trans' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FrustrationFreeGaps.loewnerGe_of_eq : ∀ {idx : Type} [inst : Fintype idx] [inst_1 : DecidableEq idx]
+  {A B : Matrix idx idx ℂ}, A = B → FrustrationFreeGaps.loewnerGe A B
+'FrustrationFreeGaps.loewnerGe_of_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FrustrationFreeGaps.loewnerGe_add : ∀ {idx : Type} [inst : Fintype idx] [inst_1 : DecidableEq idx]
+  {A₁ B₁ A₂ B₂ : Matrix idx idx ℂ},
+  FrustrationFreeGaps.loewnerGe A₁ B₁ →
+    FrustrationFreeGaps.loewnerGe A₂ B₂ → FrustrationFreeGaps.loewnerGe (A₁ + A₂) (B₁ + B₂)
+'FrustrationFreeGaps.loewnerGe_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FrustrationFreeGaps.loewnerGe_sum : ∀ {ι idx : Type} [inst : Fintype idx] [inst_1 : DecidableEq idx] (s : Finset ι)
+  {f g : ι → Matrix idx idx ℂ},
+  (∀ i ∈ s, FrustrationFreeGaps.loewnerGe (f i) (g i)) → FrustrationFreeGaps.loewnerGe (∑ i ∈ s, f i) (∑ i ∈ s, g i)
+'FrustrationFreeGaps.loewnerGe_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FrustrationFreeGaps.loewnerGe_smul_of_le : ∀ {idx : Type} [inst : Fintype idx] [inst_1 : DecidableEq idx]
+  {A : Matrix idx idx ℂ}, A.PosSemidef → ∀ {a b : ℝ}, b ≤ a → FrustrationFreeGaps.loewnerGe (↑a • A) (↑b • A)
+'FrustrationFreeGaps.loewnerGe_smul_of_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FrustrationFreeGaps.hasOperatorGap_mono : ∀ {idx : Type} [inst : Fintype idx] [inst_1 : DecidableEq idx]
+  {H : Matrix idx idx ℂ},
+  H.PosSemidef →
+    ∀ {γ₁ γ₂ : ℝ}, FrustrationFreeGaps.HasOperatorGap H γ₂ → γ₁ ≤ γ₂ → FrustrationFreeGaps.HasOperatorGap H γ₁
+'FrustrationFreeGaps.hasOperatorGap_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FrustrationFreeGaps.symmAnticomm_comm : ∀ {idx : Type} [inst : Fintype idx] [inst_1 : DecidableEq idx]
+  (A B : Matrix idx idx ℂ), FrustrationFreeGaps.symmAnticomm A B = FrustrationFreeGaps.symmAnticomm B A
+'FrustrationFreeGaps.symmAnticomm_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FrustrationFreeGaps.re_star_dotProduct_self_pos : ∀ {idx : Type} [inst : Fintype idx] {ψ : idx → ℂ},
+  ψ ≠ 0 → 0 < (star ψ ⬝ᵥ ψ).re
+'FrustrationFreeGaps.re_star_dotProduct_self_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FrustrationFreeGaps.eigenvalue_ge_of_hasOperatorGap : ∀ {idx : Type} [inst : Fintype idx] [inst_1 : DecidableEq idx]
+  {H : Matrix idx idx ℂ},
+  H.PosSemidef →
+    ∀ {γ μ : ℝ},
+      FrustrationFreeGaps.HasOperatorGap H γ → ∀ {ψ : idx → ℂ}, ψ ≠ 0 → H.mulVec ψ = ↑μ • ψ → μ ≠ 0 → 0 < μ ∧ γ ≤ μ
+'FrustrationFreeGaps.eigenvalue_ge_of_hasOperatorGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FrustrationFreeGaps.not_hasOperatorGap_of_eigenvalue_lt : ∀ {idx : Type} [inst : Fintype idx]
+  [inst_1 : DecidableEq idx] {H : Matrix idx idx ℂ} {γ μ : ℝ} {ψ : idx → ℂ},
+  ψ ≠ 0 → H.mulVec ψ = ↑μ • ψ → 0 < μ → μ < γ → ¬FrustrationFreeGaps.HasOperatorGap H γ
+'FrustrationFreeGaps.not_hasOperatorGap_of_eigenvalue_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FrustrationFreeGaps.orthog_ker_of_eigenvalue_ne_zero : ∀ {idx : Type} [inst : Fintype idx] [DecidableEq idx]
+  {H : Matrix idx idx ℂ},
+  H.IsHermitian →
+    ∀ {μ : ℝ}, μ ≠ 0 → ∀ {ψ : idx → ℂ}, H.mulVec ψ = ↑μ • ψ → ∀ (φ : idx → ℂ), H.mulVec φ = 0 → star φ ⬝ᵥ ψ = 0
+'FrustrationFreeGaps.orthog_ker_of_eigenvalue_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FrustrationFreeGaps.cycStep_zero : ∀ {m : ℕ} [inst : NeZero m] (i : Fin m), FrustrationFreeGaps.cycStep 0 i = i
+'FrustrationFreeGaps.cycStep_zero' depends on axioms: [propext]
+@FrustrationFreeGaps.cycStep_add : ∀ {m : ℕ} [inst : NeZero m] (a b : ℕ) (i : Fin m),
+  FrustrationFreeGaps.cycStep a (FrustrationFreeGaps.cycStep b i) = FrustrationFreeGaps.cycStep (b + a) i
+'FrustrationFreeGaps.cycStep_add' depends on axioms: [propext]
+@FrustrationFreeGaps.cycStep_bijective : ∀ {m : ℕ} [inst : NeZero m] (k : ℕ),
+  Function.Bijective (FrustrationFreeGaps.cycStep k)
+'FrustrationFreeGaps.cycStep_bijective' depends on axioms: [propext, Classical.choice]
+@FrustrationFreeGaps.sum_cycStep : ∀ {m : ℕ} [inst : NeZero m] {M : Type u_1} [inst_1 : AddCommMonoid M] (k : ℕ)
+  (f : Fin m → M), ∑ i, f (FrustrationFreeGaps.cycStep k i) = ∑ i, f i
+'FrustrationFreeGaps.sum_cycStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FrustrationFreeGaps.cyclicDist_symm : ∀ {m : ℕ} (i j : Fin m),
+  FrustrationFreeGaps.cyclicDist i j = FrustrationFreeGaps.cyclicDist j i
+'FrustrationFreeGaps.cyclicDist_symm' depends on axioms: [propext]
+@FrustrationFreeGaps.cyclicDist_eq_zero_iff : ∀ {m : ℕ} (i j : Fin m), FrustrationFreeGaps.cyclicDist i j = 0 ↔ j = i
+'FrustrationFreeGaps.cyclicDist_eq_zero_iff' depends on axioms: [propext, Quot.sound]
+@FrustrationFreeGaps.cyclicDist_eq_one_iff : ∀ {m : ℕ} [inst : NeZero m],
+  3 ≤ m →
+    ∀ (i j : Fin m),
+      FrustrationFreeGaps.cyclicDist i j = 1 ↔ j = FrustrationFreeGaps.cycStep 1 i ∨ i = FrustrationFreeGaps.cycStep 1 j
+'FrustrationFreeGaps.cyclicDist_eq_one_iff' depends on axioms: [propext, Quot.sound]
+@FrustrationFreeGaps.not_both_cycStep_one : ∀ {m : ℕ} [inst : NeZero m],
+  3 ≤ m → ∀ (i j : Fin m), ¬(j = FrustrationFreeGaps.cycStep 1 i ∧ i = FrustrationFreeGaps.cycStep 1 j)
+'FrustrationFreeGaps.not_both_cycStep_one' depends on axioms: [propext, Quot.sound]
+@FrustrationFreeGaps.cyclicDist_eq_two_iff : ∀ {m : ℕ} [inst : NeZero m],
+  5 ≤ m →
+    ∀ (i j : Fin m),
+      FrustrationFreeGaps.cyclicDist i j = 2 ↔ j = FrustrationFreeGaps.cycStep 2 i ∨ i = FrustrationFreeGaps.cycStep 2 j
+'FrustrationFreeGaps.cyclicDist_eq_two_iff' depends on axioms: [propext, Quot.sound]
+@FrustrationFreeGaps.not_both_cycStep_two : ∀ {m : ℕ} [inst : NeZero m],
+  5 ≤ m → ∀ (i j : Fin m), ¬(j = FrustrationFreeGaps.cycStep 2 i ∧ i = FrustrationFreeGaps.cycStep 2 j)
+'FrustrationFreeGaps.not_both_cycStep_two' depends on axioms: [propext, Quot.sound]
+@FrustrationFreeGaps.sum_taperedTripleOp_eq : ∀ {m : ℕ} [inst : NeZero m] {idx : Type} [inst_1 : Fintype idx]
+  [inst_2 : DecidableEq idx] (h : Fin m → Matrix idx idx ℂ),
+  ∑ i,
+      FrustrationFreeGaps.taperedTripleOp (h i) (h (FrustrationFreeGaps.cycStep 1 i))
+        (h (FrustrationFreeGaps.cycStep 2 i)) =
+    ∑ i, h i + ∑ i, FrustrationFreeGaps.symmAnticomm (h i) (h (FrustrationFreeGaps.cycStep 1 i)) +
+      ∑ i, FrustrationFreeGaps.symmAnticomm (h i) (h (FrustrationFreeGaps.cycStep 2 i))
+'FrustrationFreeGaps.sum_taperedTripleOp_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FrustrationFreeGaps.periodic_ring_decomposition_eq : ∀ {m : ℕ} [inst : NeZero m],
+  5 ≤ m →
+    ∀ {idx : Type} [inst_1 : Fintype idx] [inst_2 : DecidableEq idx] (h : Fin m → Matrix idx idx ℂ),
+      (∀ (i : Fin m), FrustrationFreeGaps.IsOrthoProj (h i)) →
+        FrustrationFreeGaps.periodicRingHam h * FrustrationFreeGaps.periodicRingHam h -
+            ∑ i,
+              FrustrationFreeGaps.taperedTripleOp (h i) (h (FrustrationFreeGaps.cycStep 1 i))
+                (h (FrustrationFreeGaps.cycStep 2 i)) =
+          ∑ p with 3 ≤ FrustrationFreeGaps.cyclicDist p.1 p.2, h p.1 * h p.2
+'FrustrationFreeGaps.periodic_ring_decomposition_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FrustrationFreeGaps.periodic_ring_decomposition_loewnerGe : ∀ {m : ℕ} [inst : NeZero m],
+  5 ≤ m →
+    ∀ {idx : Type} [inst_1 : Fintype idx] [inst_2 : DecidableEq idx] (h : Fin m → Matrix idx idx ℂ),
+      (∀ (i : Fin m), FrustrationFreeGaps.IsOrthoProj (h i)) →
+        (∀ (i j : Fin m), 2 ≤ FrustrationFreeGaps.cyclicDist i j → h i * h j = h j * h i) →
+          FrustrationFreeGaps.loewnerGe (FrustrationFreeGaps.periodicRingHam h * FrustrationFreeGaps.periodicRingHam h)
+            (∑ i,
+              FrustrationFreeGaps.taperedTripleOp (h i) (h (FrustrationFreeGaps.cycStep 1 i))
+                (h (FrustrationFreeGaps.cycStep 2 i)))
+'FrustrationFreeGaps.periodic_ring_decomposition_loewnerGe' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FrustrationFreeGaps.periodic_ring_decomposition_five : ∀ {idx : Type} [inst : Fintype idx] [inst_1 : DecidableEq idx]
+  (h : Fin 5 → Matrix idx idx ℂ),
+  (∀ (i : Fin 5), FrustrationFreeGaps.IsOrthoProj (h i)) →
+    FrustrationFreeGaps.periodicRingHam h * FrustrationFreeGaps.periodicRingHam h =
+      ∑ i,
+        FrustrationFreeGaps.taperedTripleOp (h i) (h (FrustrationFreeGaps.cycStep 1 i))
+          (h (FrustrationFreeGaps.cycStep 2 i))
+'FrustrationFreeGaps.periodic_ring_decomposition_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FrustrationFreeGaps.periodic_ring_four_wrap_identity : ∀ {idx : Type} [inst : Fintype idx] [inst_1 : DecidableEq idx]
+  (h : Fin 4 → Matrix idx idx ℂ),
+  (∀ (i : Fin 4), FrustrationFreeGaps.IsOrthoProj (h i)) →
+    FrustrationFreeGaps.periodicRingHam h * FrustrationFreeGaps.periodicRingHam h -
+        ∑ i,
+          FrustrationFreeGaps.taperedTripleOp (h i) (h (FrustrationFreeGaps.cycStep 1 i))
+            (h (FrustrationFreeGaps.cycStep 2 i)) =
+      -(FrustrationFreeGaps.symmAnticomm (h 0) (h 2) + FrustrationFreeGaps.symmAnticomm (h 1) (h 3))
+'FrustrationFreeGaps.periodic_ring_four_wrap_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+FrustrationFreeGaps.optimal_four_site_threshold_lt_gosset_mozgunov : FrustrationFreeGaps.optimalFourSiteThreshold <
+    3 / 10 ∧
+  3 / 10 < 1 / 3
+'FrustrationFreeGaps.optimal_four_site_threshold_lt_gosset_mozgunov' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@FrustrationFreeGaps.fourSiteRationalCoeff_le_sharp : ∀ {ε₄ : ℝ},
+  FrustrationFreeGaps.optimalFourSiteThreshold < ε₄ →
+    ε₄ ≤ 1 →
+      0 < FrustrationFreeGaps.fourSiteRationalCoeff ε₄ ∧
+        FrustrationFreeGaps.fourSiteRationalCoeff ε₄ ≤ FrustrationFreeGaps.fourSiteSharpCoeff ε₄ ∧
+          FrustrationFreeGaps.fourSiteSharpCoeff ε₄ ≤ 1 / 4
+'FrustrationFreeGaps.fourSiteRationalCoeff_le_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FrustrationFreeGaps.comm_proj_idempotents : ∀ {idx : Type} [inst : Fintype idx] [inst_1 : DecidableEq idx]
+  {h₁ h₃ : Matrix idx idx ℂ},
+  FrustrationFreeGaps.IsOrthoProj h₁ →
+    FrustrationFreeGaps.IsOrthoProj h₃ →
+      h₁ * h₃ = h₃ * h₁ →
+        have E₀ := 1 - h₁ - h₃ + h₁ * h₃;
+        have E₁ := h₁ + h₃ - 2 • (h₁ * h₃);
+        have E₂ := h₁ * h₃;
+        E₀.IsHermitian ∧
+          E₁.IsHermitian ∧
+            E₂.IsHermitian ∧
+              E₀ + E₁ + E₂ = 1 ∧
+                h₁ + h₃ = E₁ + 2 • E₂ ∧
+                  (h₁ + h₃) * (h₁ + h₃) = E₁ + 4 • E₂ ∧
+                    FrustrationFreeGaps.symmAnticomm h₁ h₃ = 2 • E₂ ∧
+                      E₀ * E₀ = E₀ ∧
+                        E₁ * E₁ = E₁ ∧
+                          E₂ * E₂ = E₂ ∧
+                            E₀ * E₁ = 0 ∧ E₁ * E₀ = 0 ∧ E₀ * E₂ = 0 ∧ E₂ * E₀ = 0 ∧ E₁ * E₂ = 0 ∧ E₂ * E₁ = 0
+'FrustrationFreeGaps.comm_proj_idempotents' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FrustrationFreeGaps.optimal_four_site_local_sharp_bound : ∀ {idx : Type} [inst : Fintype idx]
+  [inst_1 : DecidableEq idx] (h₁ h₂ h₃ : Matrix idx idx ℂ),
+  FrustrationFreeGaps.IsOrthoProj h₁ →
+    FrustrationFreeGaps.IsOrthoProj h₂ →
+      FrustrationFreeGaps.IsOrthoProj h₃ →
+        h₁ * h₃ = h₃ * h₁ →
+          ∀ {ε₄ : ℝ},
+            FrustrationFreeGaps.optimalFourSiteThreshold < ε₄ →
+              ε₄ ≤ 1 →
+                FrustrationFreeGaps.HasOperatorGap (h₁ + h₂ + h₃) ε₄ →
+                  FrustrationFreeGaps.loewnerGe (FrustrationFreeGaps.taperedTripleOp h₁ h₂ h₃)
+                    (↑(FrustrationFreeGaps.fourSiteSharpCoeff ε₄) • (h₁ + h₂ + h₃))
+'FrustrationFreeGaps.optimal_four_site_local_sharp_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FrustrationFreeGaps.optimal_four_site_local_rational_bound : ∀ {idx : Type} [inst : Fintype idx]
+  [inst_1 : DecidableEq idx] (h₁ h₂ h₃ : Matrix idx idx ℂ),
+  FrustrationFreeGaps.IsOrthoProj h₁ →
+    FrustrationFreeGaps.IsOrthoProj h₂ →
+      FrustrationFreeGaps.IsOrthoProj h₃ →
+        h₁ * h₃ = h₃ * h₁ →
+          ∀ {ε₄ : ℝ},
+            FrustrationFreeGaps.optimalFourSiteThreshold < ε₄ →
+              ε₄ ≤ 1 →
+                FrustrationFreeGaps.HasOperatorGap (h₁ + h₂ + h₃) ε₄ →
+                  FrustrationFreeGaps.loewnerGe (FrustrationFreeGaps.taperedTripleOp h₁ h₂ h₃)
+                    (↑(FrustrationFreeGaps.fourSiteRationalCoeff ε₄) • (h₁ + h₂ + h₃))
+'FrustrationFreeGaps.optimal_four_site_local_rational_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FrustrationFreeGaps.optimal_four_site_ring_sharp_bound : ∀ {m : ℕ} [inst : NeZero m],
+  5 ≤ m →
+    ∀ {idx : Type} [inst_1 : Fintype idx] [inst_2 : DecidableEq idx] (h : Fin m → Matrix idx idx ℂ),
+      (∀ (i : Fin m), FrustrationFreeGaps.IsOrthoProj (h i)) →
+        (∀ (i j : Fin m), 2 ≤ FrustrationFreeGaps.cyclicDist i j → h i * h j = h j * h i) →
+          ∀ {ε₄ : ℝ},
+            FrustrationFreeGaps.optimalFourSiteThreshold < ε₄ →
+              ε₄ ≤ 1 →
+                (∀ (i : Fin m),
+                    FrustrationFreeGaps.HasOperatorGap
+                      (h i + h (FrustrationFreeGaps.cycStep 1 i) + h (FrustrationFreeGaps.cycStep 2 i)) ε₄) →
+                  0 < (9 - 3 * √(16 * (1 - ε₄) ^ 2 + 1)) / 8 ∧
+                    FrustrationFreeGaps.HasOperatorGap (FrustrationFreeGaps.periodicRingHam h)
+                      ((9 - 3 * √(16 * (1 - ε₄) ^ 2 + 1)) / 8)
+'FrustrationFreeGaps.optimal_four_site_ring_sharp_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FrustrationFreeGaps.optimal_four_site_ring_rational_bound : ∀ {m : ℕ} [inst : NeZero m],
+  5 ≤ m →
+    ∀ {idx : Type} [inst_1 : Fintype idx] [inst_2 : DecidableEq idx] (h : Fin m → Matrix idx idx ℂ),
+      (∀ (i : Fin m), FrustrationFreeGaps.IsOrthoProj (h i)) →
+        (∀ (i j : Fin m), 2 ≤ FrustrationFreeGaps.cyclicDist i j → h i * h j = h j * h i) →
+          ∀ {ε₄ : ℝ},
+            FrustrationFreeGaps.optimalFourSiteThreshold < ε₄ →
+              ε₄ ≤ 1 →
+                (∀ (i : Fin m),
+                    FrustrationFreeGaps.HasOperatorGap
+                      (h i + h (FrustrationFreeGaps.cycStep 1 i) + h (FrustrationFreeGaps.cycStep 2 i)) ε₄) →
+                  0 < 1 / 2 - (1 - ε₄) ^ 2 ∧
+                    1 / 2 - (1 - ε₄) ^ 2 ≤ (9 - 3 * √(16 * (1 - ε₄) ^ 2 + 1)) / 8 ∧
+                      FrustrationFreeGaps.HasOperatorGap (FrustrationFreeGaps.periodicRingHam h) (1 / 2 - (1 - ε₄) ^ 2)
+'FrustrationFreeGaps.optimal_four_site_ring_rational_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FrustrationFreeGaps.pvbsKet : {m : ℕ} →
+  ℝ → Fin m → Fin m → FrustrationFreeGaps.SpinChainState m → FrustrationFreeGaps.SpinChainState m → ℂ
+'FrustrationFreeGaps.pvbsKet' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FrustrationFreeGaps.setTwoBits : {m : ℕ} →
+  Fin m → Fin m → Bool → Bool → FrustrationFreeGaps.SpinChainState m → FrustrationFreeGaps.SpinChainState m
+'FrustrationFreeGaps.setTwoBits' does not depend on any axioms
+@FrustrationFreeGaps.pvbsBondProj_mul_apply : ∀ {m : ℕ} (q : ℝ) {i j : Fin m},
+  i ≠ j →
+    ∀ (A : Matrix (FrustrationFreeGaps.SpinChainState m) (FrustrationFreeGaps.SpinChainState m) ℂ)
+      (σ τ : FrustrationFreeGaps.SpinChainState m),
+      (FrustrationFreeGaps.pvbsBondProj m q i j * A) σ τ =
+        ↑(FrustrationFreeGaps.pvbsBondAmp q i j σ / (1 + q ^ 2)) *
+          (A (FrustrationFreeGaps.setTwoBits i j false true σ) τ -
+            ↑q * A (FrustrationFreeGaps.setTwoBits i j true false σ) τ)
+'FrustrationFreeGaps.pvbsBondProj_mul_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FrustrationFreeGaps.mul_pvbsBondProj_apply : ∀ {m : ℕ} (q : ℝ) {i j : Fin m},
+  i ≠ j →
+    ∀ (A : Matrix (FrustrationFreeGaps.SpinChainState m) (FrustrationFreeGaps.SpinChainState m) ℂ)
+      (σ τ : FrustrationFreeGaps.SpinChainState m),
+      (A * FrustrationFreeGaps.pvbsBondProj m q i j) σ τ =
+        ↑(FrustrationFreeGaps.pvbsBondAmp q i j τ / (1 + q ^ 2)) *
+          (A σ (FrustrationFreeGaps.setTwoBits i j false true τ) -
+            ↑q * A σ (FrustrationFreeGaps.setTwoBits i j true false τ))
+'FrustrationFreeGaps.mul_pvbsBondProj_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FrustrationFreeGaps.pvbsBondProj_mulVec_apply : ∀ {m : ℕ} (q : ℝ) {i j : Fin m},
+  i ≠ j →
+    ∀ (ψ : FrustrationFreeGaps.SpinChainState m → ℂ) (σ : FrustrationFreeGaps.SpinChainState m),
+      (FrustrationFreeGaps.pvbsBondProj m q i j).mulVec ψ σ =
+        ↑(FrustrationFreeGaps.pvbsBondAmp q i j σ / (1 + q ^ 2)) *
+          (ψ (FrustrationFreeGaps.setTwoBits i j false true σ) -
+            ↑q * ψ (FrustrationFreeGaps.setTwoBits i j true false σ))
+'FrustrationFreeGaps.pvbsBondProj_mulVec_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FrustrationFreeGaps.pvbsBondProj_isOrthoProj : ∀ {m : ℕ} (q : ℝ) {i j : Fin m},
+  i ≠ j → FrustrationFreeGaps.IsOrthoProj (FrustrationFreeGaps.pvbsBondProj m q i j)
+'FrustrationFreeGaps.pvbsBondProj_isOrthoProj' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FrustrationFreeGaps.pvbsBondProj_comm_of_disjoint : ∀ {m : ℕ} (q₁ q₂ : ℝ) {i₁ j₁ i₂ j₂ : Fin m},
+  i₁ ≠ j₁ →
+    i₂ ≠ j₂ →
+      i₁ ≠ i₂ ∧ i₁ ≠ j₂ ∧ j₁ ≠ i₂ ∧ j₁ ≠ j₂ →
+        FrustrationFreeGaps.pvbsBondProj m q₁ i₁ j₁ * FrustrationFreeGaps.pvbsBondProj m q₂ i₂ j₂ =
+          FrustrationFreeGaps.pvbsBondProj m q₂ i₂ j₂ * FrustrationFreeGaps.pvbsBondProj m q₁ i₁ j₁
+'FrustrationFreeGaps.pvbsBondProj_comm_of_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FrustrationFreeGaps.pvbsBondProj_mulVec_ferro : ∀ {m : ℕ} (q : ℝ) {i j : Fin m},
+  i ≠ j → ∀ (b : Bool), (FrustrationFreeGaps.pvbsBondProj m q i j).mulVec (Pi.single (fun x => b) 1) = 0
+'FrustrationFreeGaps.pvbsBondProj_mulVec_ferro' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FrustrationFreeGaps.pvbsRing_isFrustrationFree : ∀ {m : ℕ} [inst : NeZero m],
+  2 ≤ m →
+    ∀ (q : ℝ),
+      FrustrationFreeGaps.IsFrustrationFree fun i =>
+        FrustrationFreeGaps.pvbsBondProj m q i (FrustrationFreeGaps.cycStep 1 i)
+'FrustrationFreeGaps.pvbsRing_isFrustrationFree' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FrustrationFreeGaps.pvbsRing_comm_of_cyclicDist_ge_two : ∀ {m : ℕ} [inst : NeZero m],
+  4 ≤ m →
+    ∀ (q : ℝ) {i j : Fin m},
+      2 ≤ FrustrationFreeGaps.cyclicDist i j →
+        FrustrationFreeGaps.pvbsBondProj m q i (FrustrationFreeGaps.cycStep 1 i) *
+            FrustrationFreeGaps.pvbsBondProj m q j (FrustrationFreeGaps.cycStep 1 j) =
+          FrustrationFreeGaps.pvbsBondProj m q j (FrustrationFreeGaps.cycStep 1 j) *
+            FrustrationFreeGaps.pvbsBondProj m q i (FrustrationFreeGaps.cycStep 1 i)
+'FrustrationFreeGaps.pvbsRing_comm_of_cyclicDist_ge_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FrustrationFreeGaps.pvbsOpenFour_hasExactSpectralGap : ∀ {q : ℝ},
+  0 < q → FrustrationFreeGaps.HasExactSpectralGap (FrustrationFreeGaps.pvbsOpenFourHam q) (1 - √2 * q / (1 + q ^ 2))
+'FrustrationFreeGaps.pvbsOpenFour_hasExactSpectralGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+FrustrationFreeGaps.periodic_ring_four_heisenberg_not_loewnerGe : have h := fun i =>
+  FrustrationFreeGaps.heisenbergBondProj 4 i (FrustrationFreeGaps.cycStep 1 i);
+(∀ (i : Fin 4), FrustrationFreeGaps.IsOrthoProj (h i)) ∧
+  (∀ (i j : Fin 4), 2 ≤ FrustrationFreeGaps.cyclicDist i j → h i * h j = h j * h i) ∧
+    ¬FrustrationFreeGaps.loewnerGe (FrustrationFreeGaps.periodicRingHam h * FrustrationFreeGaps.periodicRingHam h)
+        (∑ i,
+          FrustrationFreeGaps.taperedTripleOp (h i) (h (FrustrationFreeGaps.cycStep 1 i))
+            (h (FrustrationFreeGaps.cycStep 2 i)))
+'FrustrationFreeGaps.periodic_ring_four_heisenberg_not_loewnerGe' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FrustrationFreeGaps.heisenbergOpenFour_hasExactSpectralGap : FrustrationFreeGaps.HasExactSpectralGap
+  FrustrationFreeGaps.heisenbergOpenFourHam FrustrationFreeGaps.optimalFourSiteThreshold
+'FrustrationFreeGaps.heisenbergOpenFour_hasExactSpectralGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FrustrationFreeGaps.heisenbergRing_spinWave_eigenstate : ∀ {m : ℕ} [inst : NeZero m],
+  3 ≤ m →
+    have H := FrustrationFreeGaps.heisenbergRingHam m;
+    have lam1 := 1 - Real.cos (2 * Real.pi / ↑m);
+    (FrustrationFreeGaps.IsFrustrationFree fun i =>
+        FrustrationFreeGaps.heisenbergBondProj m i (FrustrationFreeGaps.cycStep 1 i)) ∧
+      0 < lam1 ∧
+        FrustrationFreeGaps.heisenbergSpinWaveVec m ≠ 0 ∧
+          (∀ (φ : FrustrationFreeGaps.SpinChainState m → ℂ),
+              H.mulVec φ = 0 → star φ ⬝ᵥ FrustrationFreeGaps.heisenbergSpinWaveVec m = 0) ∧
+            H.mulVec (FrustrationFreeGaps.heisenbergSpinWaveVec m) =
+                ↑lam1 • FrustrationFreeGaps.heisenbergSpinWaveVec m ∧
+              ∀ (γ : ℝ), lam1 < γ → ¬FrustrationFreeGaps.HasOperatorGap H γ
+'FrustrationFreeGaps.heisenbergRing_spinWave_eigenstate' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FrustrationFreeGaps.pvbsRing_three_bond_window_gap : ∀ {m : ℕ} [inst : NeZero m],
+  5 ≤ m →
+    ∀ {q : ℝ},
+      0 < q →
+        ∀ (i : Fin m),
+          FrustrationFreeGaps.HasOperatorGap
+            (FrustrationFreeGaps.pvbsBondProj m q i (FrustrationFreeGaps.cycStep 1 i) +
+                FrustrationFreeGaps.pvbsBondProj m q (FrustrationFreeGaps.cycStep 1 i)
+                  (FrustrationFreeGaps.cycStep 2 i) +
+              FrustrationFreeGaps.pvbsBondProj m q (FrustrationFreeGaps.cycStep 2 i) (FrustrationFreeGaps.cycStep 3 i))
+            (1 - √2 * q / (1 + q ^ 2))
+'FrustrationFreeGaps.pvbsRing_three_bond_window_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FrustrationFreeGaps.heisenberg_four_site_threshold_tight : ∀ {γ : ℝ},
+  0 < γ →
+    ∃ m,
+      ∃ (x : NeZero m),
+        5 ≤ m ∧
+          (∀ (i : Fin m),
+              FrustrationFreeGaps.HasOperatorGap
+                (FrustrationFreeGaps.heisenbergBondProj m i (FrustrationFreeGaps.cycStep 1 i) +
+                    FrustrationFreeGaps.heisenbergBondProj m (FrustrationFreeGaps.cycStep 1 i)
+                      (FrustrationFreeGaps.cycStep 2 i) +
+                  FrustrationFreeGaps.heisenbergBondProj m (FrustrationFreeGaps.cycStep 2 i)
+                    (FrustrationFreeGaps.cycStep 3 i))
+                FrustrationFreeGaps.optimalFourSiteThreshold) ∧
+            ¬FrustrationFreeGaps.HasOperatorGap (FrustrationFreeGaps.heisenbergRingHam m) γ
+'FrustrationFreeGaps.heisenberg_four_site_threshold_tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FrustrationFreeGaps.two_projector_one_square_identity : ∀ {A : Type} [inst : Ring A] [inst_1 : Algebra ℝ A] (P Q : A),
+  P * P = P →
+    Q * Q = Q →
+      ∀ (c t : ℝ),
+        have gap := P * Q + Q * P + c • (P + Q);
+        have rHat := (c + 1) • 1 + (t - 1) • P;
+        have lStar := c • 1 + t • P;
+        have lHat := Q * lStar;
+        (t * (c + t) ^ 2) • (P * Q + Q * P) + (c * t ^ 2 * (c + t) ^ 2) • P + (c * (c + t) ^ 2) • Q =
+          t ^ 2 • (rHat * gap * rHat) + ((1 - t) * (c * t + c + 2 * t)) • (lStar * Q * lHat)
+'FrustrationFreeGaps.two_projector_one_square_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FrustrationFreeGaps.two_projector_weighted_posSemidef : ∀ {idx : Type} [inst : Fintype idx] [inst_1 : DecidableEq idx]
+  {P Q : Matrix idx idx ℂ},
+  FrustrationFreeGaps.IsOrthoProj P →
+    FrustrationFreeGaps.IsOrthoProj Q →
+      ∀ {c t : ℝ},
+        0 ≤ c →
+          c ≤ 1 →
+            0 < t →
+              FrustrationFreeGaps.HasOperatorGap (P + Q) (1 - c) →
+                (FrustrationFreeGaps.symmAnticomm P Q + ↑c • (↑t • P + ↑(1 / t) • Q)).PosSemidef
+'FrustrationFreeGaps.two_projector_weighted_posSemidef' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FrustrationFreeGaps.collatz_wielandt_conflict_gap : ∀ {E idx : Type} [inst : Fintype E] [inst_1 : DecidableEq E]
+  [inst_2 : Fintype idx] [inst_3 : DecidableEq idx] (adj : E → E → Prop) [inst_4 : DecidableRel adj],
+  (∀ (e : E), ¬adj e e) →
+    (∀ (e e' : E), adj e e' → adj e' e) →
+      ∀ (h : E → Matrix idx idx ℂ),
+        (∀ (e : E), FrustrationFreeGaps.IsOrthoProj (h e)) →
+          (∀ (e e' : E), e ≠ e' → ¬adj e e' → h e * h e' = h e' * h e) →
+            ∀ (c : E → E → ℝ),
+              (∀ (e e' : E),
+                  adj e e' →
+                    0 ≤ c e e' ∧
+                      c e e' ≤ 1 ∧ c e e' = c e' e ∧ FrustrationFreeGaps.HasOperatorGap (h e + h e') (1 - c e e')) →
+                ∀ (w : E → ℝ),
+                  (∀ (e : E), 0 < w e) →
+                    ∀ {ρ : ℝ},
+                      (∀ (e : E), (FrustrationFreeGaps.weightedConflictMatrix adj c).mulVec w e ≤ ρ * w e) →
+                        FrustrationFreeGaps.HasOperatorGap (∑ e, h e) (1 - ρ)
+'FrustrationFreeGaps.collatz_wielandt_conflict_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FrustrationFreeGaps.exists_largestEigenvalue_of_isHermitian : ∀ {E : Type} [inst : Fintype E] [inst_1 : DecidableEq E]
+  [Nonempty E] {A : Matrix E E ℝ}, A.IsHermitian → ∃ μ, FrustrationFreeGaps.IsLargestEigenvalue A μ
+'FrustrationFreeGaps.exists_largestEigenvalue_of_isHermitian' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FrustrationFreeGaps.collatz_wielandt_spectral_gap : ∀ {E idx : Type} [inst : Fintype E] [inst_1 : DecidableEq E]
+  [inst_2 : Fintype idx] [inst_3 : DecidableEq idx] (adj : E → E → Prop) [inst_4 : DecidableRel adj],
+  (∀ (e : E), ¬adj e e) →
+    (∀ (e e' : E), adj e e' → adj e' e) →
+      ∀ (h : E → Matrix idx idx ℂ),
+        (∀ (e : E), FrustrationFreeGaps.IsOrthoProj (h e)) →
+          (∀ (e e' : E), e ≠ e' → ¬adj e e' → h e * h e' = h e' * h e) →
+            ∀ (c : E → E → ℝ),
+              (∀ (e e' : E),
+                  adj e e' →
+                    0 ≤ c e e' ∧
+                      c e e' ≤ 1 ∧ c e e' = c e' e ∧ FrustrationFreeGaps.HasOperatorGap (h e + h e') (1 - c e e')) →
+                ∀ {ρ : ℝ},
+                  0 ≤ ρ →
+                    (ρ • 1 - FrustrationFreeGaps.weightedConflictMatrix adj c).PosSemidef →
+                      FrustrationFreeGaps.HasOperatorGap (∑ e, h e) (1 - ρ)
+'FrustrationFreeGaps.collatz_wielandt_spectral_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+FrustrationFreeGaps.lieb_threshold_lt_maxDegree : 3 / 4 < FrustrationFreeGaps.maxDegreePairThreshold 4 ∧
+  FrustrationFreeGaps.maxDegreePairThreshold 4 = 5 / 6
+'FrustrationFreeGaps.lieb_threshold_lt_maxDegree' depends on axioms: [propext, Classical.choice, Quot.sound]
+FrustrationFreeGaps.heavyHex_threshold_lt_maxDegree : 2 / 3 < FrustrationFreeGaps.maxDegreePairThreshold 3 ∧
+  FrustrationFreeGaps.maxDegreePairThreshold 3 = 3 / 4
+'FrustrationFreeGaps.heavyHex_threshold_lt_maxDegree' depends on axioms: [propext, Classical.choice, Quot.sound]
+FrustrationFreeGaps.comb_threshold_lt_maxDegree : (5 - √5) / 4 < FrustrationFreeGaps.maxDegreePairThreshold 3 ∧
+  FrustrationFreeGaps.maxDegreePairThreshold 3 = 3 / 4
+'FrustrationFreeGaps.comb_threshold_lt_maxDegree' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FrustrationFreeGaps.sharesVertex_irrefl : ∀ {V E : Type} (src dst : E → V) (e : E),
+  ¬FrustrationFreeGaps.sharesVertex src dst e e
+'FrustrationFreeGaps.sharesVertex_irrefl' does not depend on any axioms
+@FrustrationFreeGaps.sharesVertex_symm : ∀ {V E : Type} (src dst : E → V) (e e' : E),
+  FrustrationFreeGaps.sharesVertex src dst e e' → FrustrationFreeGaps.sharesVertex src dst e' e
+'FrustrationFreeGaps.sharesVertex_symm' does not depend on any axioms
+@FrustrationFreeGaps.lieb_conflict_degree : ∀ {Lx Ly : ℕ} [inst : NeZero Lx] [inst_1 : NeZero Ly],
+  2 ≤ Lx →
+    2 ≤ Ly →
+      ∀ (b : FrustrationFreeGaps.LiebBond Lx Ly),
+        (Finset.filter (FrustrationFreeGaps.sharesVertex FrustrationFreeGaps.liebSrc FrustrationFreeGaps.liebDst b)
+              Finset.univ).card =
+          4
+'FrustrationFreeGaps.lieb_conflict_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FrustrationFreeGaps.heavyHex_conflict_degree : ∀ {Lx Ly : ℕ} [inst : NeZero Lx] [inst_1 : NeZero Ly],
+  2 ≤ Lx →
+    2 ≤ Ly →
+      ∀ (b : FrustrationFreeGaps.HeavyHexBond Lx Ly),
+        (Finset.filter
+              (FrustrationFreeGaps.sharesVertex FrustrationFreeGaps.heavyHexSrc FrustrationFreeGaps.heavyHexDst b)
+              Finset.univ).card =
+          3
+'FrustrationFreeGaps.heavyHex_conflict_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FrustrationFreeGaps.comb_perron_row_sum : ∀ {N : ℕ} [inst : NeZero N],
+  3 ≤ N →
+    ∀ (b : FrustrationFreeGaps.CombBond N),
+      (FrustrationFreeGaps.graphAdjMatrix
+              (FrustrationFreeGaps.sharesVertex FrustrationFreeGaps.combSrc FrustrationFreeGaps.combDst)).mulVec
+          FrustrationFreeGaps.combPerronWeight b =
+        (1 + √5) * FrustrationFreeGaps.combPerronWeight b
+'FrustrationFreeGaps.comb_perron_row_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FrustrationFreeGaps.lieb_conflict_gap_bound : ∀ {Lx Ly : ℕ} [inst : NeZero Lx] [inst_1 : NeZero Ly],
+  2 ≤ Lx →
+    2 ≤ Ly →
+      ∀ {idx : Type} [inst_2 : Fintype idx] [inst_3 : DecidableEq idx]
+        (h : FrustrationFreeGaps.LiebBond Lx Ly → Matrix idx idx ℂ),
+        (∀ (b : FrustrationFreeGaps.LiebBond Lx Ly), FrustrationFreeGaps.IsOrthoProj (h b)) →
+          (∀ (b b' : FrustrationFreeGaps.LiebBond Lx Ly),
+              b ≠ b' →
+                ¬FrustrationFreeGaps.sharesVertex FrustrationFreeGaps.liebSrc FrustrationFreeGaps.liebDst b b' →
+                  h b * h b' = h b' * h b) →
+            ∀ {γ₂ : ℝ},
+              0 ≤ γ₂ →
+                γ₂ ≤ 1 →
+                  (∀ (b b' : FrustrationFreeGaps.LiebBond Lx Ly),
+                      FrustrationFreeGaps.sharesVertex FrustrationFreeGaps.liebSrc FrustrationFreeGaps.liebDst b b' →
+                        FrustrationFreeGaps.HasOperatorGap (h b + h b') γ₂) →
+                    FrustrationFreeGaps.HasOperatorGap (∑ b, h b) (4 * γ₂ - 3)
+'FrustrationFreeGaps.lieb_conflict_gap_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FrustrationFreeGaps.heavyHex_conflict_gap_bound : ∀ {Lx Ly : ℕ} [inst : NeZero Lx] [inst_1 : NeZero Ly],
+  2 ≤ Lx →
+    2 ≤ Ly →
+      ∀ {idx : Type} [inst_2 : Fintype idx] [inst_3 : DecidableEq idx]
+        (h : FrustrationFreeGaps.HeavyHexBond Lx Ly → Matrix idx idx ℂ),
+        (∀ (b : FrustrationFreeGaps.HeavyHexBond Lx Ly), FrustrationFreeGaps.IsOrthoProj (h b)) →
+          (∀ (b b' : FrustrationFreeGaps.HeavyHexBond Lx Ly),
+              b ≠ b' →
+                ¬FrustrationFreeGaps.sharesVertex FrustrationFreeGaps.heavyHexSrc FrustrationFreeGaps.heavyHexDst b b' →
+                  h b * h b' = h b' * h b) →
+            ∀ {γ₂ : ℝ},
+              0 ≤ γ₂ →
+                γ₂ ≤ 1 →
+                  (∀ (b b' : FrustrationFreeGaps.HeavyHexBond Lx Ly),
+                      FrustrationFreeGaps.sharesVertex FrustrationFreeGaps.heavyHexSrc FrustrationFreeGaps.heavyHexDst b
+                          b' →
+                        FrustrationFreeGaps.HasOperatorGap (h b + h b') γ₂) →
+                    FrustrationFreeGaps.HasOperatorGap (∑ b, h b) (3 * γ₂ - 2)
+'FrustrationFreeGaps.heavyHex_conflict_gap_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FrustrationFreeGaps.comb_conflict_gap_bound : ∀ {N : ℕ} [inst : NeZero N],
+  3 ≤ N →
+    ∀ {idx : Type} [inst_1 : Fintype idx] [inst_2 : DecidableEq idx]
+      (h : FrustrationFreeGaps.CombBond N → Matrix idx idx ℂ),
+      (∀ (b : FrustrationFreeGaps.CombBond N), FrustrationFreeGaps.IsOrthoProj (h b)) →
+        (∀ (b b' : FrustrationFreeGaps.CombBond N),
+            b ≠ b' →
+              ¬FrustrationFreeGaps.sharesVertex FrustrationFreeGaps.combSrc FrustrationFreeGaps.combDst b b' →
+                h b * h b' = h b' * h b) →
+          ∀ {γ₂ : ℝ},
+            0 ≤ γ₂ →
+              γ₂ ≤ 1 →
+                (∀ (b b' : FrustrationFreeGaps.CombBond N),
+                    FrustrationFreeGaps.sharesVertex FrustrationFreeGaps.combSrc FrustrationFreeGaps.combDst b b' →
+                      FrustrationFreeGaps.HasOperatorGap (h b + h b') γ₂) →
+                  FrustrationFreeGaps.HasOperatorGap (∑ b, h b) (1 - (1 + √5) * (1 - γ₂)) ∧
+                    ((5 - √5) / 4 < γ₂ → 0 < 1 - (1 + √5) * (1 - γ₂))
+'FrustrationFreeGaps.comb_conflict_gap_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FrustrationFreeGaps.gram_conflict_graph_tightness : ∀ {E : Type} [inst : Fintype E] [inst_1 : DecidableEq E]
+  (adj : E → E → Prop) [inst_2 : DecidableRel adj],
+  (∀ (e : E), ¬adj e e) →
+    (∀ (e e' : E), adj e e' → adj e' e) →
+      (∃ e₁ e₂, adj e₁ e₂) →
+        ∀ {μ : ℝ},
+          FrustrationFreeGaps.IsLargestEigenvalue (FrustrationFreeGaps.graphAdjMatrix adj) μ →
+            ∀ {c : ℝ},
+              0 < c →
+                c < 1 / μ →
+                  1 ≤ μ ∧
+                    ∃ P,
+                      FrustrationFreeGaps.IsFrustrationFree P ∧
+                        (∀ (e : E), (P e).trace = 1) ∧
+                          (∀ (e e' : E), e ≠ e' → ¬adj e e' → P e * P e' = 0) ∧
+                            (∀ (e e' : E), adj e e' → FrustrationFreeGaps.HasExactSpectralGap (P e + P e') (1 - c)) ∧
+                              FrustrationFreeGaps.HasExactSpectralGap (∑ e, P e) (1 - c * μ)
+'FrustrationFreeGaps.gram_conflict_graph_tightness' depends on axioms: [propext, Classical.choice, Quot.sound]
+FrustrationFreeGaps.pvbs_seven_eighths_open_four_exact_gap : FrustrationFreeGaps.HasExactSpectralGap
+    (FrustrationFreeGaps.pvbsOpenFourHam (7 / 8)) (1 - 56 * √2 / 113) ∧
+  FrustrationFreeGaps.optimalFourSiteThreshold < 1 - 56 * √2 / 113 ∧ 1 - 56 * √2 / 113 < 3 / 10 ∧ 3 / 10 < 1 / 3
+'FrustrationFreeGaps.pvbs_seven_eighths_open_four_exact_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FrustrationFreeGaps.pvbs_seven_eighths_ring_gap_certificate : ∀ {m : ℕ} [inst : NeZero m],
+  5 ≤ m →
+    (FrustrationFreeGaps.IsFrustrationFree fun i =>
+        FrustrationFreeGaps.pvbsBondProj m (7 / 8) i (FrustrationFreeGaps.cycStep 1 i)) ∧
+      0 < 225 / 25538 ∧
+        225 / 25538 ≤ 9 * (113 - √12569) / 904 ∧
+          FrustrationFreeGaps.HasOperatorGap (FrustrationFreeGaps.pvbsRingHam m (7 / 8)) (9 * (113 - √12569) / 904) ∧
+            FrustrationFreeGaps.HasOperatorGap (FrustrationFreeGaps.pvbsRingHam m (7 / 8)) (225 / 25538)
+'FrustrationFreeGaps.pvbs_seven_eighths_ring_gap_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FrustrationFreeGaps.setTwoQudits : {V : Type} →
+  [DecidableEq V] →
+    {d : ℕ} →
+      V → V → Fin d → Fin d → FrustrationFreeGaps.QuditLatticeState V d → FrustrationFreeGaps.QuditLatticeState V d
+'FrustrationFreeGaps.setTwoQudits' does not depend on any axioms
+@FrustrationFreeGaps.entangledExcitedBondProj_symm : ∀ {V : Type} [inst : Fintype V] [inst_1 : DecidableEq V] (d : ℕ)
+  (u v : V), FrustrationFreeGaps.entangledExcitedBondProj d u v = FrustrationFreeGaps.entangledExcitedBondProj d v u
+'FrustrationFreeGaps.entangledExcitedBondProj_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FrustrationFreeGaps.entangledExcitedBondProj_isOrthoProj : ∀ {V : Type} [inst : Fintype V] [inst_1 : DecidableEq V]
+  {d : ℕ},
+  2 ≤ d → ∀ {u v : V}, u ≠ v → FrustrationFreeGaps.IsOrthoProj (FrustrationFreeGaps.entangledExcitedBondProj d u v)
+'FrustrationFreeGaps.entangledExcitedBondProj_isOrthoProj' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FrustrationFreeGaps.entangledExcitedBondProj_comm_of_disjoint : ∀ {V : Type} [inst : Fintype V]
+  [inst_1 : DecidableEq V] (d : ℕ) {u₁ v₁ u₂ v₂ : V},
+  u₁ ≠ v₁ →
+    u₂ ≠ v₂ →
+      u₁ ≠ u₂ ∧ u₁ ≠ v₂ ∧ v₁ ≠ u₂ ∧ v₁ ≠ v₂ →
+        FrustrationFreeGaps.entangledExcitedBondProj d u₁ v₁ * FrustrationFreeGaps.entangledExcitedBondProj d u₂ v₂ =
+          FrustrationFreeGaps.entangledExcitedBondProj d u₂ v₂ * FrustrationFreeGaps.entangledExcitedBondProj d u₁ v₁
+'FrustrationFreeGaps.entangledExcitedBondProj_comm_of_disjoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@FrustrationFreeGaps.entangledExcitedGraph_isFrustrationFree : ∀ {V E : Type} [inst : Fintype V] [Fintype E]
+  [inst_2 : DecidableEq V] {d : ℕ},
+  2 ≤ d →
+    ∀ (src dst : E → V),
+      (∀ (e : E), src e ≠ dst e) →
+        FrustrationFreeGaps.IsFrustrationFree fun e => FrustrationFreeGaps.entangledExcitedBondProj d (src e) (dst e)
+'FrustrationFreeGaps.entangledExcitedGraph_isFrustrationFree' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FrustrationFreeGaps.entangledExcited_vee_hasExactSpectralGap : ∀ {V : Type} [inst : Fintype V] [inst_1 : DecidableEq V]
+  {d : ℕ},
+  3 ≤ d →
+    ∀ {u v w : V},
+      u ≠ v →
+        u ≠ w →
+          v ≠ w →
+            FrustrationFreeGaps.HasExactSpectralGap
+              (FrustrationFreeGaps.entangledExcitedBondProj d u v + FrustrationFreeGaps.entangledExcitedBondProj d u w)
+              (1 - 1 / (↑d - 1))
+'FrustrationFreeGaps.entangledExcited_vee_hasExactSpectralGap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@FrustrationFreeGaps.entangledExcited_incident_hasExactSpectralGap : ∀ {V E : Type} [inst : Fintype V]
+  [inst_1 : DecidableEq V] {d : ℕ},
+  3 ≤ d →
+    ∀ (src dst : E → V),
+      (∀ (e : E), src e ≠ dst e) →
+        (∀ (e e' : E), src e = src e' ∧ dst e = dst e' ∨ src e = dst e' ∧ dst e = src e' → e = e') →
+          ∀ {e e' : E},
+            FrustrationFreeGaps.sharesVertex src dst e e' →
+              FrustrationFreeGaps.HasExactSpectralGap
+                (FrustrationFreeGaps.entangledExcitedBondProj d (src e) (dst e) +
+                  FrustrationFreeGaps.entangledExcitedBondProj d (src e') (dst e'))
+                (1 - 1 / (↑d - 1))
+'FrustrationFreeGaps.entangledExcited_incident_hasExactSpectralGap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@FrustrationFreeGaps.entangledExcited_comm_of_not_sharesVertex : ∀ {V E : Type} [inst : Fintype V]
+  [inst_1 : DecidableEq V] (d : ℕ) (src dst : E → V),
+  (∀ (e : E), src e ≠ dst e) →
+    ∀ {e e' : E},
+      e ≠ e' →
+        ¬FrustrationFreeGaps.sharesVertex src dst e e' →
+          FrustrationFreeGaps.entangledExcitedBondProj d (src e) (dst e) *
+              FrustrationFreeGaps.entangledExcitedBondProj d (src e') (dst e') =
+            FrustrationFreeGaps.entangledExcitedBondProj d (src e') (dst e') *
+              FrustrationFreeGaps.entangledExcitedBondProj d (src e) (dst e)
+'FrustrationFreeGaps.entangledExcited_comm_of_not_sharesVertex' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@FrustrationFreeGaps.heavyHex_entangled_d5_gap_certificate : ∀ {Lx Ly : ℕ} [inst : NeZero Lx] [inst_1 : NeZero Ly],
+  2 ≤ Lx →
+    2 ≤ Ly →
+      have h := fun b =>
+        FrustrationFreeGaps.entangledExcitedBondProj 5 (FrustrationFreeGaps.heavyHexSrc b)
+          (FrustrationFreeGaps.heavyHexDst b);
+      FrustrationFreeGaps.IsFrustrationFree h ∧
+        (∀ (b b' : FrustrationFreeGaps.HeavyHexBond Lx Ly),
+            FrustrationFreeGaps.sharesVertex FrustrationFreeGaps.heavyHexSrc FrustrationFreeGaps.heavyHexDst b b' →
+              FrustrationFreeGaps.HasExactSpectralGap (h b + h b') (3 / 4)) ∧
+          3 / 4 = FrustrationFreeGaps.maxDegreePairThreshold 3 ∧
+            FrustrationFreeGaps.HasOperatorGap
+              (FrustrationFreeGaps.entangledExcitedGraphHam 5 FrustrationFreeGaps.heavyHexSrc
+                FrustrationFreeGaps.heavyHexDst)
+              (1 / 4)
+'FrustrationFreeGaps.heavyHex_entangled_d5_gap_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FrustrationFreeGaps.comb_entangled_d5_gap_certificate : ∀ {N : ℕ} [inst : NeZero N],
+  3 ≤ N →
+    have h := fun b =>
+      FrustrationFreeGaps.entangledExcitedBondProj 5 (FrustrationFreeGaps.combSrc b) (FrustrationFreeGaps.combDst b);
+    FrustrationFreeGaps.IsFrustrationFree h ∧
+      (∀ (b b' : FrustrationFreeGaps.CombBond N),
+          FrustrationFreeGaps.sharesVertex FrustrationFreeGaps.combSrc FrustrationFreeGaps.combDst b b' →
+            FrustrationFreeGaps.HasExactSpectralGap (h b + h b') (3 / 4)) ∧
+        3 / 4 = FrustrationFreeGaps.maxDegreePairThreshold 3 ∧
+          0 < (3 - √5) / 4 ∧
+            FrustrationFreeGaps.HasOperatorGap
+              (FrustrationFreeGaps.entangledExcitedGraphHam 5 FrustrationFreeGaps.combSrc FrustrationFreeGaps.combDst)
+              ((3 - √5) / 4)
+'FrustrationFreeGaps.comb_entangled_d5_gap_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+@FrustrationFreeGaps.lieb_entangled_d6_gap_certificate : ∀ {Lx Ly : ℕ} [inst : NeZero Lx] [inst_1 : NeZero Ly],
+  2 ≤ Lx →
+    2 ≤ Ly →
+      have h := fun b =>
+        FrustrationFreeGaps.entangledExcitedBondProj 6 (FrustrationFreeGaps.liebSrc b) (FrustrationFreeGaps.liebDst b);
+      FrustrationFreeGaps.IsFrustrationFree h ∧
+        (∀ (b b' : FrustrationFreeGaps.LiebBond Lx Ly),
+            FrustrationFreeGaps.sharesVertex FrustrationFreeGaps.liebSrc FrustrationFreeGaps.liebDst b b' →
+              FrustrationFreeGaps.HasExactSpectralGap (h b + h b') (4 / 5)) ∧
+          4 / 5 < FrustrationFreeGaps.maxDegreePairThreshold 4 ∧
+            FrustrationFreeGaps.HasOperatorGap
+              (FrustrationFreeGaps.entangledExcitedGraphHam 6 FrustrationFreeGaps.liebSrc FrustrationFreeGaps.liebDst)
+              (1 / 5)
+'FrustrationFreeGaps.lieb_entangled_d6_gap_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
