@@ -4,7 +4,7 @@ Generated and checked by AI systems. No human mathematician has yet refereed the
 
 ## Summary
 
-All **7 of 7 named analytical theorems** (Theorems 1–7) and all **32 of 32 claims (`C01`–`C32`, `100%`)** of `optimal-frustration-free-gap-thresholds` are proved completely in pure-kernel Lean 4 (`v4.35.0` + Mathlib `v4.35.0`, `11` `.lean` source files in the package, zero `sorry` in the proved library while `Challenge.lean` carries `32` specification placeholders, zero `native_decide`, standard axioms `{propext, Classical.choice, Quot.sound}` only), exposed across **32 compared theorems** in `Challenge.lean` / `Solution.lean` / `comparator.json` (Palomar submission is pending):
+All **7 of 7 named analytical result groups** (Theorems 1–7) and all **32 of 32 compared declarations (`C01`–`C32`, `100%` — comprising `28` operator, spectral-gap, and witness theorems plus `4` closed scalar threshold-comparison lemmas `C06`, `C20`–`C22`)** of `optimal-frustration-free-gap-thresholds` are proved completely in pure-kernel Lean 4 (`v4.35.0` + Mathlib `v4.35.0`, `11` `.lean` source files in the package, zero `sorry` in the proved library while `Challenge.lean` carries `32` specification placeholders, zero `native_decide`, standard axioms `{propext, Classical.choice, Quot.sound}` only), exposed across **32 compared declarations** in `Challenge.lean` / `Solution.lean` / `comparator.json` (Palomar submission is pending):
 
 - **Complete in pure-kernel Lean 4 with zero external compute certificates (`7 of 7`, `100%`):** Theorems 1, 2, 3, 4, 5, 6, and 7.
 - **Split (`0 of 7`):** None.

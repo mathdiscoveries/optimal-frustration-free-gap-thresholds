@@ -5,8 +5,8 @@
       "orcid": "0000-0001-6221-9014"
     }
   ],
-  "title": "Optimal Four-Site and Conflict-Graph Spectral Gap Criteria for Frustration-Free Quantum Spin Hamiltonians",
-  "description": "Pure-kernel Lean 4 + Mathlib formalization (optimal-frustration-free-gap-thresholds: 32 compared theorems across all 7 named analytical results, 0 external compute barriers, 0 sorry outside Challenge.lean, 0 native_decide, standard axioms only). Generated and checked by AI systems. No human mathematician has yet refereed the proof.",
+  "title": "Optimal Four-Site Spectral Gap Threshold and Kassabov Conflict-Graph Criteria for Frustration-Free Quantum Spin Hamiltonians",
+  "description": "Pure-kernel Lean 4 + Mathlib formalization (optimal-frustration-free-gap-thresholds: 32 compared declarations — 28 operator/witness theorems across 7 result groups plus 4 scalar threshold comparisons; carrying Kassabov 2011 over to spin conflict graphs alongside the optimal 4-site threshold 1 - 1/sqrt(2); 0 external compute barriers, 0 sorry outside Challenge.lean, 0 native_decide, standard axioms only). Generated and checked by AI systems. No human mathematician has yet refereed the proof.",
   "upload_type": "software",
   "access_right": "open",
   "license": "apache-2.0",
