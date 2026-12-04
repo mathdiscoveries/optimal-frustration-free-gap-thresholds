@@ -19,9 +19,9 @@ sources:
   - title: "Optimal Four-Site and Conflict-Graph Spectral Gap Criteria for Frustration-Free Quantum Spin Hamiltonians"
     authors:
       - "Tyler B. Hughes"
-    id: "https://mathdiscoveries.org/results/optimal-frustration-free-gap-thresholds"
+    id: "https://doi.org/10.5281/zenodo.24825280"
     type: paper
-    location: "https://mathdiscoveries.org/results/optimal-frustration-free-gap-thresholds"
+    location: "https://doi.org/10.5281/zenodo.24825280"
     relationship: formalizes
     author_endorsement: participated
     note: "Companion preprint (https://mathdiscoveries.org/results/optimal-frustration-free-gap-thresholds). The Lean package formalizes all 7 of 7 named theorems (32 of 32 claims, 100%) in pure-kernel Lean 4 with zero external compute certificates. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
