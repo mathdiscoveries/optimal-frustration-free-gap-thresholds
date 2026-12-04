@@ -3,8 +3,8 @@
 Lean 4 + Mathlib formalization packaged for future submission to the Palomar Registry (`32` compared theorems across `Challenge.lean` / `Solution.lean` / `comparator.json`, `132` type-checked public library declarations in `FrustrationFreeGaps/Verify.lean` with `124` `#print axioms` reports and `8` type abbreviations, `106` public theorems in `FrustrationFreeGaps/Sanity.lean`, `11` `.lean` files, zero `sorry` outside `Challenge.lean`, zero `native_decide`, standard axioms `{propext, Classical.choice, Quot.sound}` only, zero external compute barriers; Palomar submission is pending).
 
 - **Author / Maintainer:** Tyler B. Hughes
-- **Intended companion page (pre-submission):** https://mathdiscoveries.org/results/optimal-frustration-free-gap-thresholds
-- **Intended repository (not yet published):** https://github.com/mathdiscoveries/optimal-frustration-free-gap-thresholds
+- **Companion page:** https://mathdiscoveries.org/results/optimal-frustration-free-gap-thresholds
+- **Repository:** https://github.com/mathdiscoveries/optimal-frustration-free-gap-thresholds
 - **License:** Apache-2.0
 
 ## Build and Check

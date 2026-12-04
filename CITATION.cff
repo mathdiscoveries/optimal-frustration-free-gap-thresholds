@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 type: software
-message: "Pre-submission Palomar package metadata (not yet published on GitHub or submitted to Palomar); repository-code and url record the intended release destinations."
+message: "If you use this Lean 4 formalization package, please cite it using the metadata below."
 title: "Optimal Four-Site and Conflict-Graph Spectral Gap Criteria for Frustration-Free Quantum Spin Hamiltonians"
 authors:
   - family-names: "Hughes"

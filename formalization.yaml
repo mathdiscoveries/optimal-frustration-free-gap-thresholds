@@ -24,7 +24,7 @@ sources:
     location: "https://mathdiscoveries.org/results/optimal-frustration-free-gap-thresholds"
     relationship: formalizes
     author_endorsement: participated
-    note: "Intended companion write-up destination (publication pending; no standalone manuscript PDF is currently published). The Lean package formalizes all 7 of 7 named theorems (32 of 32 claims, 100%) in pure-kernel Lean 4 with zero external compute certificates. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+    note: "Companion preprint (https://mathdiscoveries.org/results/optimal-frustration-free-gap-thresholds). The Lean package formalizes all 7 of 7 named theorems (32 of 32 claims, 100%) in pure-kernel Lean 4 with zero external compute certificates. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
   - title: "Energy gaps and elementary excitations for certain VBS-quantum antiferromagnets"
     authors:
       - "Stefan Knabe"
