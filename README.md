@@ -1,6 +1,6 @@
 # Optimal Four-Site and Conflict-Graph Spectral Gap Criteria for Frustration-Free Quantum Spin Hamiltonians
 
-Lean 4 + Mathlib formalization packaged for future submission to the Palomar Registry (`32` compared declarations across `Challenge.lean` / `Solution.lean` / `comparator.json` — comprising `28` operator, spectral-gap, and witness theorems across `7` analytical result groups plus `4` closed scalar threshold-comparison lemmas `C06`, `C20`–`C22`; `132` type-checked public library declarations in `FrustrationFreeGaps/Verify.lean` with `124` `#print axioms` reports and `8` type abbreviations, `106` public theorems in `FrustrationFreeGaps/Sanity.lean`, `11` `.lean` files, zero `sorry` outside `Challenge.lean`, zero `native_decide`, standard axioms `{propext, Classical.choice, Quot.sound}` only, zero external compute barriers; Palomar submission is pending).
+Lean 4 + Mathlib formalization packaged for future submission to the Palomar Registry (`28` compared operator, spectral-gap, and witness theorems across `Challenge.lean` / `Solution.lean` / `comparator.json` covering all `7` analytical result groups; `4` closed scalar threshold-comparison checks remain proved as internal library helper lemmas outside `comparator.json`; `132` type-checked public library declarations in `FrustrationFreeGaps/Verify.lean` with `124` `#print axioms` reports and `8` type abbreviations, `106` public theorems in `FrustrationFreeGaps/Sanity.lean`, `11` `.lean` files, zero `sorry` outside `Challenge.lean`, zero `native_decide`, standard axioms `{propext, Classical.choice, Quot.sound}` only, zero external compute barriers; Palomar submission is pending).
 
 - **Author / Maintainer:** Tyler B. Hughes
 - **Companion page:** https://mathdiscoveries.org/results/optimal-frustration-free-gap-thresholds
@@ -15,7 +15,7 @@ lake build
 
 ## Module Structure
 
-- `Challenge.lean` / `Solution.lean` / `comparator.json` — standalone Palomar Challenge specification (`35` specification definitions, `8` type abbreviations, `1` decidability instance, and `32` compared theorems `C01`–`C32` across Theorems 1–7).
+- `Challenge.lean` / `Solution.lean` / `comparator.json` — standalone Palomar Challenge specification (`35` specification definitions, `8` type abbreviations, `1` decidability instance, and `28` compared operator/spectral/witness theorems across Theorems 1–7).
 - `FrustrationFreeGaps/Defs.lean` — operator, projection, Loewner order, spectral gap, periodic ring, rank-one ferromagnetic `q`-deformed XXZ kink (`pvbs*`), Heisenberg spin-wave, conflict-graph, and lattice definitions.
 - `FrustrationFreeGaps/RingDecomposition.lean` — Theorem 1: translation-free four-site periodic ring decomposition (`m >= 5`), exact equality at `m = 5`, and `m = 4` wrap-around defect identity.
 - `FrustrationFreeGaps/FourSiteOptimal.lean` — Theorem 2: optimal four-site threshold `1 - 1 / sqrt(2)` via four-term rational sum-of-squares congruence, sharp and rational periodic ring gap bounds.

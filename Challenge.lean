@@ -334,10 +334,6 @@ theorem periodic_ring_four_heisenberg_not_loewnerGe :
       ¬ loewnerGe (periodicRingHam h * periodicRingHam h)
           (∑ i : Fin 4, taperedTripleOp (h i) (h (cycStep 1 i)) (h (cycStep 2 i))) := by sorry
 
--- C06: Theorem 2(a) — Optimal Four-Site Threshold Strictly Below Gosset–Mozgunov and Knabe
-theorem optimal_four_site_threshold_lt_gosset_mozgunov :
-    optimalFourSiteThreshold < (3 : ℝ) / 10 ∧ (3 : ℝ) / 10 < 1 / 3 := by sorry
-
 -- C07: Theorem 2(b) — Positivity and Ordering of Rational and Sharp Four-Site Multipliers
 theorem fourSiteRationalCoeff_le_sharp {ε₄ : ℝ}
     (hlo : optimalFourSiteThreshold < ε₄) (hhi : ε₄ ≤ 1) :
@@ -464,18 +460,6 @@ theorem collatz_wielandt_spectral_gap {E idx : Type}
     {ρ : ℝ} (hρ0 : 0 ≤ ρ)
     (hdom : (ρ • (1 : Matrix E E ℝ) - weightedConflictMatrix adj c).PosSemidef) :
     HasOperatorGap (∑ e : E, h e) (1 - ρ) := by sorry
-
--- C20: Theorem 5(3a-i) — 2D Lieb Lattice Threshold Strictly Below Max-Degree Threshold (3/4 < 5/6)
-theorem lieb_threshold_lt_maxDegree :
-    (3 : ℝ) / 4 < maxDegreePairThreshold 4 ∧ maxDegreePairThreshold 4 = 5 / 6 := by sorry
-
--- C21: Theorem 5(3b-i) — 2D Heavy-Hex Threshold Strictly Below Max-Degree Threshold (2/3 < 3/4)
-theorem heavyHex_threshold_lt_maxDegree :
-    (2 : ℝ) / 3 < maxDegreePairThreshold 3 ∧ maxDegreePairThreshold 3 = 3 / 4 := by sorry
-
--- C22: Theorem 5(3c-i) — 1D Periodic Comb Threshold Strictly Below Max-Degree Threshold ((5 - √5)/4 < 3/4)
-theorem comb_threshold_lt_maxDegree :
-    (5 - Real.sqrt 5) / 4 < maxDegreePairThreshold 3 ∧ maxDegreePairThreshold 3 = 3 / 4 := by sorry
 
 -- C23: Theorem 5(3a-ii) — 2D Lieb Lattice Conflict-Graph Spectral Gap Bound
 theorem lieb_conflict_gap_bound {Lx Ly : ℕ} [NeZero Lx] [NeZero Ly]

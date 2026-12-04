@@ -1,6 +1,6 @@
 # `FrustrationFreeGaps` Library Overview
 
-Pure-kernel Lean 4 (`v4.35.0` + Mathlib `v4.35.0`) library proving all 7 named analytical theorems (`32/32` compared theorems `C01`–`C32` in `Challenge.lean` / `Solution.lean` / `comparator.json`, `132` type-checked public library declarations in `Verify.lean` with `124` `#print axioms` reports and `8` type abbreviations, `106` public sanity and non-vacuity theorems in `Sanity.lean`, zero `sorry` in the proved library while `Challenge.lean` contains `32` specification placeholders, zero `native_decide`, standard axioms `{propext, Classical.choice, Quot.sound}` only, zero external compute barriers).
+Pure-kernel Lean 4 (`v4.35.0` + Mathlib `v4.35.0`) library proving all 7 named analytical theorems (`28` compared operator/spectral/witness theorems in `Challenge.lean` / `Solution.lean` / `comparator.json`, excluding `4` closed scalar threshold-comparison helper lemmas that remain proved in the library; `132` type-checked public library declarations in `Verify.lean` with `124` `#print axioms` reports and `8` type abbreviations, `106` public sanity and non-vacuity theorems in `Sanity.lean`, zero `sorry` in the proved library while `Challenge.lean` contains `28` specification placeholders, zero `native_decide`, standard axioms `{propext, Classical.choice, Quot.sound}` only, zero external compute barriers).
 
 Generated and checked by AI systems. No human mathematician has yet refereed the proof.
 
@@ -11,7 +11,7 @@ Generated and checked by AI systems. No human mathematician has yet refereed the
 - `FourSiteOptimal.lean` — Theorem 2 (four-term rational SOS congruence and sharp/rational periodic ring bounds above `1 - 1 / sqrt(2)`).
 - `HeisenbergTightness.lean` — Theorem 3 (exact open 4-qubit `q > 0` rank-one ferromagnetic `q`-XXZ kink and Heisenberg gaps and periodic spin-wave tightness) and Theorem 1(e) (`m = 4` Heisenberg failure).
 - `TwoProjectorAndGraph.lean` — Theorems 4–6 (weighted two-projector one-square identity, Collatz–Wielandt and spectral-radius conflict-graph criteria, Lieb / heavy-hex / comb lattice bounds, and Cholesky Gram tightness on finite conflict graphs).
-- `PhysicalModels.lean` — Theorem 7 (`q = 7/8` rank-one ferromagnetic `q`-XXZ kink ring certificate and `d = 5, 6` maximally entangled excited lattice models).
+- `PhysicalModels.lean` — Theorem 7 (`q = 7/8` rank-one ferromagnetic `q`-XXZ kink ring certificate and `d = 5, 6` maximally entangled excited-qudit witness constructions).
 - `Sanity.lean` — affirmative/negative definition tests and non-vacuity witnesses.
 - `Verify.lean` — type-checks `132` public library declarations from six library modules and requests `#print axioms` reports for `124` of them (the other `8` are type abbreviations).
-- `audit.md`, `fidelity.json`, `backtranslation.json`, `first-reading.md`, `receipt.json`, `axioms.out` — two-phase disjoint blind statement-fidelity audit and kernel verification artifacts.
+- `fidelity.json`, `receipt.json`, `axioms.out` — statement-fidelity and kernel verification records (companion archive at `https://mathdiscoveries.org/results/optimal-frustration-free-gap-thresholds`).
