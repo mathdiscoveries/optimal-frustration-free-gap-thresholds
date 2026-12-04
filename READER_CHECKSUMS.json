@@ -14,9 +14,9 @@
       "path": "FrustrationFreeGaps/receipt.json",
       "source_sha256": "38c9d6631ba8329de3991fdc8d5628877fd63bba02d9b96e483d3651de30ea0e",
       "source_lines": 4193,
-      "reader_sha256": "a472a77e5640f779deed0899003bec2ec65b05b0c9018ad468f93c764bf912f3",
-      "reader_lines": 4170,
-      "summary": "12 internal workflow fields removed"
+      "reader_sha256": "3e4a06a37eca96b6da23b405340b6a593a4015695837912837cf72874fc70f1e",
+      "reader_lines": 4168,
+      "summary": "14 internal workflow fields removed"
     },
     {
       "path": "README.md",
