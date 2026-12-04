@@ -4,7 +4,7 @@ version: "v0.4"
 project:
   name: "Optimal Four-Site and Conflict-Graph Spectral Gap Criteria for Frustration-Free Quantum Spin Hamiltonians"
   description: >-
-    For frustration-free projection Hamiltonians, Lean 4 and Mathlib prove 32 compared theorems across seven analytical results with zero external compute certificates: a translation-free four-site periodic ring decomposition for m >= 5 (positive semidefinite when projections commute at cyclic distance >= 2), exact equality at m = 5, and a four-qubit wrap-around counterexample; the optimal four-site local gap threshold 1 - 1 / sqrt(2) via a four-term rational sum-of-squares congruence lowering Gosset and Mozgunov's 3 / 10 threshold without translation invariance; open q > 0 rank-one ferromagnetic q-XXZ kink gaps and periodic spin-wave tightness of 1 - 1 / sqrt(2); a weighted two-projector one-square positivity inequality for c in [0, 1] and t > 0; Collatz-Wielandt and spectral-radius conflict-graph gap bounds lowering maximum-degree thresholds on Lieb (3 / 4 vs. 5 / 6), heavy-hex (2 / 3 vs. 3 / 4), and periodic comb ((5 - sqrt(5)) / 4 vs. 3 / 4) lattices; rank-one Gram tightness on finite graphs; and gap certificates for q = 7 / 8 ferromagnetic XXZ kink rings and excited qudit models. Companion archive: https://mathdiscoveries.org/results/optimal-frustration-free-gap-thresholds
+    For frustration-free projection Hamiltonians, Lean 4 and Mathlib prove 32 compared theorems across seven analytical results with zero external compute certificates: a translation-free four-site periodic ring decomposition for m >= 5 (positive semidefinite when projections commute at cyclic distance >= 2), exact equality at m = 5, and a four-qubit wrap-around counterexample; the optimal four-site local gap threshold 1 - 1/sqrt(2) via a four-term rational sum-of-squares congruence lowering Gosset and Mozgunov's 3/10 threshold without translation invariance; open q > 0 rank-one ferromagnetic q-XXZ kink gaps and periodic spin-wave tightness of 1 - 1/sqrt(2); a weighted two-projector one-square positivity inequality for c in [0, 1] and t > 0; Collatz-Wielandt and spectral-radius conflict-graph gap bounds and rank-one Gram tightness on finite graphs (adapting Kassabov (2011) Theorems 1.2, 5.1, and Remark 5.2), lowering maximum-degree thresholds on Lieb (3/4 vs. 5/6), heavy-hex (2/3 vs. 3/4), and periodic comb ((5 - sqrt(5))/4 vs. 3/4) lattices; and gap certificates for q = 7/8 ferromagnetic XXZ kink rings and excited qudit witnesses. Companion archive: https://mathdiscoveries.org/results/optimal-frustration-free-gap-thresholds
   authors:
     - "Tyler B. Hughes"
   license: "Apache-2.0"
@@ -25,6 +25,15 @@ sources:
     relationship: formalizes
     author_endorsement: participated
     note: "Companion preprint (https://mathdiscoveries.org/results/optimal-frustration-free-gap-thresholds). The Lean package formalizes all 7 of 7 named theorems (32 of 32 claims, 100%) in pure-kernel Lean 4 with zero external compute certificates. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+  - title: "Subspace arrangements and property T"
+    authors:
+      - "Martin Kassabov"
+    id: "doi:10.4171/ggd/134"
+    type: paper
+    location: "https://doi.org/10.4171/ggd/134"
+    relationship: adapts
+    author_endorsement: n/a
+    note: "Kassabov (2011), Groups, Geometry, and Dynamics 5, 445-477 (arXiv:0911.1983v2); primary antecedent for Theorems 4-6: Theorems 1.2 and 5.1 establish the Hilbert-space Friedrichs-angle / spectral-radius intersection bound when A > 0, and Remark 5.2 gives the negative-inner-product unit-normal Gram tight construction adapted into frustration-free quantum spin conflict graphs."
   - title: "Energy gaps and elementary excitations for certain VBS-quantum antiferromagnets"
     authors:
       - "Stefan Knabe"
@@ -53,7 +62,7 @@ sources:
     location: "https://arxiv.org/abs/1512.00088"
     relationship: background
     author_endorsement: n/a
-    note: "Gosset and Mozgunov (2016), Journal of Mathematical Physics 57, 091901 (doi:10.1063/1.4945349); proves the periodic translation-invariant 1D local gap threshold 6/(n(n+1)) (3/10 at n = 4 for m > 8)."
+    note: "Gosset and Mozgunov (2016), Journal of Mathematical Physics 57, 091901 (doi:10.1063/1.4962337); proves the periodic translation-invariant 1D local gap threshold 6/(n(n+1)) (3/10 at n = 4 for m > 8)."
   - title: "Spectral gaps of frustration-free spin systems with boundary"
     authors:
       - "Marius Lemm"

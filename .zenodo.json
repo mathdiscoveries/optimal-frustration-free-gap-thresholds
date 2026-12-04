@@ -30,6 +30,11 @@
       "resource_type": "other"
     },
     {
+      "identifier": "10.4171/ggd/134",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
       "identifier": "10.1007/BF01019721",
       "relation": "references",
       "resource_type": "publication-article"
