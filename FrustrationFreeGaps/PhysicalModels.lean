@@ -20,20 +20,20 @@ Generated and checked by AI systems. No human mathematician has yet refereed the
 
 Establishes:
 1. **Theorem 7(1) (`pvbs_seven_eighths_open_four_exact_gap`, `pvbs_seven_eighths_ring_gap_certificate`):**
-   At `q = 7 / 8`, the 4-site open rank-one ferromagnetic `q`-XXZ kink cluster (Koma–Nachtergaele 1997)
-   has exact spectral gap
-   `1 - 56√2 / 113 ∈ (1 - 1/√2, 3/10)` — strictly below both Knabe's `1/3` and Gosset–Mozgunov's
-   `3/10` thresholds — while Theorem 2 certifies frustration-freeness and uniform spectral gap
-   `9(113 - √12569) / 904 ≥ 225 / 25538 > 0` for every ring length `m ≥ 5`.
+   At `q = 7 / 8`, the 4-site open ferromagnetic `q`-XXZ kink cluster with rank-one two-site interactions (Koma–Nachtergaele 1997)
+   has exact spectral gap `1 - 56√2 / 113 ∈ (1 - 1/√2, 3/10)` — strictly below both Knabe's `1/3` and
+   Gosset–Mozgunov's `3/10` thresholds. For every ring length `m ≥ 5`, the product vacuum `|0⟩^⊗m`
+   (`pvbsRing_isFrustrationFree`) certifies frustration-freeness independently, while Theorem 2 certifies
+   the uniform operator-gap bounds `H^2 ⪰ g H` with `g = 9(113 - √12569) / 904 ≥ 225 / 25538 > 0`.
 2. **Theorem 7(2) (`entangledExcitedBondProj_isOrthoProj`, `entangledExcitedBondProj_comm_of_disjoint`,
    `entangledExcitedGraph_isFrustrationFree`, `entangledExcited_incident_hasExactSpectralGap`,
    `heavyHex_entangled_d5_gap_certificate`, `comb_entangled_d5_gap_certificate`,
    `lieb_entangled_d6_gap_certificate`):**
-   Maximally entangled excited-subspace qudit models `H_G^(d)` (`d ≥ 3`) have exact incident-edge
-   pairwise gap `1 - 1 / (d - 1)` and certified positive global spectral gaps on the 2D heavy-hex
-   (`d = 5`, gap `≥ 1/4`), 1D periodic comb (`d = 5`, gap `≥ (3 - √5)/4`), and 2D Lieb
-   (`d = 6`, gap `≥ 1/5`) lattices at parameters where maximum-degree criteria give zero or
-   negative bounds.
+   Maximally entangled excited-subspace qudit witness constructions `H_G^(d)` (`d ≥ 3`) are certified
+   frustration-free via `|0⟩^⊗V` (`entangledExcitedGraph_isFrustrationFree`), have exact incident-edge
+   pairwise gap `1 - 1 / (d - 1)`, and via Theorem 5 satisfy positive global operator-gap bounds on 2D heavy-hex
+   (`d = 5`, `≥ 1/4`), 1D periodic comb (`d = 5`, `≥ (3 - √5)/4`), and 2D Lieb (`d = 6`, `≥ 1/5`) lattices
+   at parameters where maximum-degree criteria give zero or negative bounds.
 -/
 
 public section
@@ -43,7 +43,7 @@ open scoped ComplexOrder
 
 namespace FrustrationFreeGaps
 
-/-! ## 1. Theorem 7(1): Spin-1/2 Rank-One Ferromagnetic `q`-XXZ Kink Ring at `q = 7 / 8` -/
+/-! ## 1. Theorem 7(1): Spin-1/2 Ferromagnetic `q`-XXZ Kink Ring (Rank-One Bonds) at `q = 7 / 8` -/
 
 /-- **Theorem 7(1a) (Exact 4-Site Open Gap at `q = 7 / 8` Below `3 / 10` and `1 / 3`):**
 At `q = 7 / 8`, `pvbsOpenFourHam (7 / 8)` has exact spectral gap `1 - 56√2 / 113`, which strictly
@@ -76,9 +76,9 @@ theorem pvbs_seven_eighths_open_four_exact_gap :
   exact ⟨hexact, hgt_opt, hlt_gm, by norm_num⟩
 
 /-- **Theorem 7(1b) (Uniform Periodic Ring Spectral Gap Certificate at `q = 7 / 8` for All `m ≥ 5`):**
-For every ring length `m ≥ 5`, the spin-1/2 `q = 7 / 8` rank-one ferromagnetic `q`-XXZ kink periodic
-ring (`pvbsRingHam m (7 / 8)`) is frustration-free and satisfies both the sharp gap bound
-`9(113 - √12569) / 904` and the rational gap bound `225 / 25538 > 0`. -/
+For every ring length `m ≥ 5`, the spin-1/2 `q = 7 / 8` ferromagnetic `q`-XXZ kink periodic ring with rank-one two-site interactions
+(`pvbsRingHam m (7 / 8)`) is frustration-free (via `|0⟩^⊗m`) and satisfies both the sharp operator-gap bound
+`9(113 - √12569) / 904` and the rational operator-gap bound `225 / 25538 > 0`. -/
 theorem pvbs_seven_eighths_ring_gap_certificate {m : ℕ} [NeZero m] (hm5 : 5 ≤ m) :
     IsFrustrationFree (fun i : Fin m => pvbsBondProj m (7 / 8) i (cycStep 1 i)) ∧
       0 < (225 : ℝ) / 25538 ∧

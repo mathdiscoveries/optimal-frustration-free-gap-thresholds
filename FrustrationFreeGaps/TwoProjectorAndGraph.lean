@@ -17,19 +17,19 @@ Generated and checked by AI systems. No human mathematician has yet refereed the
 
 Establishes:
 1. **Theorem 4 (`two_projector_one_square_identity`, `two_projector_weighted_posSemidef`):**
-   Exact one-square `*-ring` identity and Loewner positivity `{P, Q} + c(t P + t⁻¹ Q) ⪰ 0`
-   for orthogonal projections `P, Q` with `(P + Q)^2 ⪰ (1 - c)(P + Q)` (`c ∈ [0, 1]`, `t > 0`).
+   Exact polynomial idempotent identity over any `ℝ`-algebra (factor `lStar * Q * lHat`; specializing to
+   `lHatᴴ * lHat` for orthogonal projections) and Loewner positivity `{P, Q} + c(t P + t⁻¹ Q) ⪰ 0` (`c ∈ [0, 1]`, `t > 0`).
 2. **Theorem 5 (`collatz_wielandt_conflict_gap`, `collatz_wielandt_spectral_gap`,
    `lieb_conflict_gap_bound`, `heavyHex_conflict_gap_bound`, `comb_conflict_gap_bound`):**
-   Weighted Collatz–Wielandt conflict-graph spectral gap bound, Perron–Frobenius / largest-eigenvalue
-   spectral optimum `1 - λ_max(A_c(Γ))`, and strict threshold improvements over maximum-degree
-   criteria on the 2D Lieb (`3/4 < 5/6`), 2D heavy-hex (`2/3 < 3/4`), and 1D periodic comb
-   (`(5 - √5)/4 < 3/4`) lattices.
+   Weighted Collatz–Wielandt operator lower bound `H^2 ⪰ (1 - ρ) H` for positive row weights `w > 0`,
+   row-weight-optimal spectral-radius operator lower bound `H^2 ⪰ (1 - ρ) H` for any `ρ ≥ 0` with
+   `ρ I - A_c(Γ) ⪰ 0` (in particular `ρ = λ_max(A_c(Γ))`, positive when `< 1`), and strict threshold
+   improvements over max-degree criteria on 2D Lieb (`3/4 < 5/6`), heavy-hex (`2/3 < 3/4`), and comb (`(5 - √5)/4 < 3/4`).
 3. **Theorem 6 (`gram_conflict_graph_tightness`):**
-   Universal Cholesky–Gram rank-1 projector construction on `ℂ ⊕ ℂ^{|E|}` (`Option E`) achieving
-   frustration-freeness, exact conflict-graph commutativity, exact pairwise gap `1 - c` on every
-   edge, and exact global spectral gap `1 - c λ_max(Γ)` on every finite simple graph with at least
-   one edge.
+   On every finite simple graph with at least one edge (`μ = λ_max(Γ) ≥ 1`) and every `c` in the strict
+   interval `0 < c < 1 / μ`, universal Cholesky–Gram rank-1 projector construction on `ℂ ⊕ ℂ^{|E|}`
+   (`Option E`) achieving frustration-freeness, exact conflict-graph commutativity, exact pairwise gap
+   `1 - c` on every edge, and exact positive global spectral gap `1 - c μ > 0`.
 -/
 
 public section
@@ -39,11 +39,11 @@ open scoped ComplexOrder
 
 namespace FrustrationFreeGaps
 
-/-! ## 1. Theorem 4: Weighted Two-Projector One-Square `*-Ring` Identity -/
+/-! ## 1. Theorem 4: Weighted Two-Projector Algebra Identity and Operator Positivity -/
 
-/-- **Theorem 4a (Exact Two-Projector One-Square Algebra Identity):**
-Over any `ℝ`-algebra `A`, for idempotents `P^2 = P` and `Q^2 = Q` and scalars `c, t ∈ ℝ`,
-`t(c+t)^2 {P, Q} + c t^2(c+t)^2 P + c(c+t)^2 Q = t^2 R̂ (PQ + QP + c(P+Q)) R̂ + (1-t)(ct+c+2t) L̂* L̂`. -/
+/-- **Theorem 4a (Exact Two-Projector Algebra Identity):** Over any `ℝ`-algebra `A`, for idempotents `P^2 = P`, `Q^2 = Q`,
+scalars `c, t ∈ ℝ`, `rHat = (c+1)1 + (t-1)P`, `lStar = c·1 + t P`, `lHat = Q * lStar`: `t(c+t)^2 (PQ+QP) + c t^2(c+t)^2 P + c(c+t)^2 Q =`
+`t^2 (rHat * gap * rHat) + (1-t)(ct+c+2t) (lStar * Q * lHat)`; for orthogonal projections (`two_projector_weighted_posSemidef`), `lStar * Q * lHat = lHatᴴ * lHat`. -/
 theorem two_projector_one_square_identity {A : Type} [Ring A] [Algebra ℝ A]
     (P Q : A) (hP : P * P = P) (hQ : Q * Q = Q) (c t : ℝ) :
     let gap := P * Q + Q * P + c • (P + Q)
@@ -386,10 +386,10 @@ theorem exists_largestEigenvalue_of_isHermitian {E : Type} [Fintype E] [Decidabl
     have hle0 : i₀ ≤ eqv.symm e := Fin.zero_le _
     exact sub_nonneg.mpr (hA.eigenvalues₀_antitone hle0)
 
-/-- **Theorem 5(2) (Perron–Frobenius / Spectral-Optimum Conflict-Graph Gap Criterion):**
+/-- **Theorem 5(2) (Row-Weight-Optimal Spectral Conflict-Graph Operator-Gap Criterion):**
 Under the hypotheses of Theorem 5(1), for any `ρ ≥ 0` such that `(ρ I - A_c(Γ)).PosSemidef`
-(in particular for the largest eigenvalue `IsLargestEigenvalue (weightedConflictMatrix adj c) ρ`),
-`HasOperatorGap (∑_e h_e) (1 - ρ)`. -/
+(optimizing positive row weights down to `ρ = λ_max(A_c(Γ))`; positive when `ρ < 1`),
+`HasOperatorGap (∑_e h_e) (1 - ρ)` holds. -/
 theorem collatz_wielandt_spectral_gap {E idx : Type}
     [Fintype E] [DecidableEq E] [Fintype idx] [DecidableEq idx]
     (adj : E → E → Prop) [DecidableRel adj]

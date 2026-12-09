@@ -18,7 +18,7 @@ set_option relaxedAutoImplicit false
 # Palomar Challenge: Optimal Four-Site and Conflict-Graph Spectral Gap Criteria for Frustration-Free Quantum Spin Hamiltonians
 
 The Challenge exposes 35 specification definitions, eight type abbreviations, one decidability
-instance, and 32 compared theorems across seven named results, with zero tactic blocks inside
+instance, and 28 compared theorems across seven named results, with zero tactic blocks inside
 definitions.
 
 Generated and checked by AI systems. No human mathematician has yet refereed the proof.
@@ -104,7 +104,7 @@ noncomputable def fourSiteSharpCoeff (ε₄ : ℝ) : ℝ :=
 noncomputable def fourSiteRationalCoeff (ε₄ : ℝ) : ℝ :=
   (1 - 2 * (1 - ε₄) ^ 2) / 6
 
-/-! ## 3. Spin-1/2 Rank-One Ferromagnetic q-XXZ Kink and Heisenberg Singlet Chains (Theorems 3 & 7) -/
+/-! ## 3. Spin-1/2 Ferromagnetic q-XXZ Kink (Rank-One Bonds) and Heisenberg Singlet Chains (Theorems 3 & 7) -/
 
 /-- Computational basis configurations `(Fin m → Bool)` of an `m`-qubit spin-1/2 system `(ℂ^2)^⊗m`. -/
 abbrev SpinChainState (m : ℕ) : Type := Fin m → Bool
@@ -125,13 +125,13 @@ noncomputable def pvbsBondProj (m : ℕ) (q : ℝ) (i j : Fin m) :
       (((pvbsBondAmp q i j σ * pvbsBondAmp q i j τ) / (1 + q ^ 2) : ℝ) : ℂ)
     else 0
 
-/-- Open 4-site rank-one ferromagnetic `q`-XXZ kink Hamiltonian
+/-- Open 4-site ferromagnetic `q`-XXZ kink Hamiltonian (rank-one two-site interactions)
 `H_4(q) = h_{0,1}(q) + h_{1,2}(q) + h_{2,3}(q)` on `(ℂ^2)^⊗4`. -/
 noncomputable def pvbsOpenFourHam (q : ℝ) :
     Matrix (SpinChainState 4) (SpinChainState 4) ℂ :=
   pvbsBondProj 4 q 0 1 + pvbsBondProj 4 q 1 2 + pvbsBondProj 4 q 2 3
 
-/-- Periodic `m`-site rank-one ferromagnetic `q`-XXZ kink ring Hamiltonian
+/-- Periodic `m`-site ferromagnetic `q`-XXZ kink ring Hamiltonian (rank-one two-site interactions)
 `H_m^∘(q) = ∑_{i ∈ Fin m} h_{i, i+1}(q)`. -/
 noncomputable def pvbsRingHam (m : ℕ) [NeZero m] (q : ℝ) :
     Matrix (SpinChainState m) (SpinChainState m) ℂ :=
@@ -288,7 +288,7 @@ noncomputable def entangledExcitedGraphHam {V E : Type} [Fintype V] [Fintype E] 
     Matrix (QuditLatticeState V d) (QuditLatticeState V d) ℂ :=
   ∑ e : E, entangledExcitedBondProj d (src e) (dst e)
 
-/-! ## 5. Compared Theorems (`C01`–`C32`, Theorems 1–7) -/
+/-! ## 5. Compared Theorems (28 compared operator/spectral/witness theorems across Theorems 1–7) -/
 
 -- C01: Theorem 1(a) — Exact Translation-Free Periodic Ring Decomposition (m ≥ 5)
 theorem periodic_ring_decomposition_eq {m : ℕ} [NeZero m] (hm5 : 5 ≤ m)
@@ -384,7 +384,7 @@ theorem optimal_four_site_ring_rational_bound {m : ℕ} [NeZero m] (hm5 : 5 ≤ 
       1 / 2 - (1 - ε₄) ^ 2 ≤ (9 - 3 * Real.sqrt (16 * (1 - ε₄) ^ 2 + 1)) / 8 ∧
       HasOperatorGap (periodicRingHam h) (1 / 2 - (1 - ε₄) ^ 2) := by sorry
 
--- C12: Exact Open Four-Site Rank-One Ferromagnetic q-XXZ Kink Spectral Gap for All q > 0
+-- C12: Exact Open Four-Site Ferromagnetic q-XXZ Kink Spectral Gap (Rank-One Bonds) for All q > 0
 theorem pvbsOpenFour_hasExactSpectralGap {q : ℝ} (hq : 0 < q) :
     HasExactSpectralGap (pvbsOpenFourHam q) (1 - Real.sqrt 2 * q / (1 + q ^ 2)) := by sorry
 

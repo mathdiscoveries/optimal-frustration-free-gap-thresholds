@@ -1,29 +1,29 @@
 {
   "schema": "reader-checksums-v1",
-  "note": "Digests printed in the paper or companion dossier identify the audited source files prior to reader export. Each entry maps a modified reader file to its source digest and exact shipped bytes.",
+  "note": "Digests printed in the paper or companion dossier identify the audited source files as of that document's build. Each entry maps a shipped file to its source digest and exact shipped bytes; `dossier_sha256`, when present, is the digest the dossier printed for a Lean file whose comments changed afterwards with its code unchanged.",
   "files": [
     {
       "path": "FrustrationFreeGaps/fidelity.json",
-      "source_sha256": "5cb388ec47670f9eb11d70b07e66f49bcfedd08fa9ebfa1bf319a0d74e158cd5",
-      "source_lines": 682,
-      "reader_sha256": "9b7441bd6711675773af2d7d8c025821bafddf8244cd47aa4875d6b08b009f4e",
-      "reader_lines": 637,
-      "summary": "12 internal workflow fields removed; 1 shipped source digest/count field recomputed"
+      "source_sha256": "820227a37c673e0a116cfa9ef040ac36cc4c048a48e939d6bf96e2fbf450449b",
+      "source_lines": 581,
+      "reader_sha256": "e3c1ac11dd6f055c09bc6f5de19faede73bf48b6068e3395308080b4b4aa56b9",
+      "reader_lines": 561,
+      "summary": "standalone reader metadata export"
     },
     {
       "path": "FrustrationFreeGaps/receipt.json",
-      "source_sha256": "38c9d6631ba8329de3991fdc8d5628877fd63bba02d9b96e483d3651de30ea0e",
-      "source_lines": 4193,
-      "reader_sha256": "3e4a06a37eca96b6da23b405340b6a593a4015695837912837cf72874fc70f1e",
-      "reader_lines": 4168,
-      "summary": "14 internal workflow fields removed"
+      "source_sha256": "120299aa0e7f92594f78256b9d111034a26199eb51879fa87385f5c482bce59a",
+      "source_lines": 4048,
+      "reader_sha256": "9559d78bcf811922d752589d81b045981c952c977dcaeade1c914db326204500",
+      "reader_lines": 4018,
+      "summary": "standalone reader metadata export"
     },
     {
       "path": "README.md",
-      "source_sha256": "add29c3706bb0c6fca4947d6ac216e1f4d716fe28f27c92bc2ebfa1089ca36db",
-      "source_lines": 39,
-      "reader_sha256": "da92b764de4ae28f42e878e78373a0df12de3c3c7265ddb3f967e74aeb0f2ebd",
-      "reader_lines": 41,
+      "source_sha256": "5c5953ad639bb051719ae3c3bf57e7121f694582211b221f2ffb4b6a5a2416c7",
+      "source_lines": 54,
+      "reader_sha256": "ce068d68253dff3bde30a3499c1d115908f40101b281f1c27ed2d7b61656b9b3",
+      "reader_lines": 56,
       "summary": "reader checksum note added"
     }
   ]

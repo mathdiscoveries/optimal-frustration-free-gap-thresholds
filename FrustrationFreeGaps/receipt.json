@@ -6,7 +6,7 @@
   "spec_footguns": [
     {
       "file": "Challenge.lean",
-      "line": 517,
+      "line": 501,
       "kind": "division_operator",
       "declaration": "FrustrationFreeGaps.comb_conflict_gap_bound",
       "snippet": "((5 - Real.sqrt 5) / 4 < γ₂ → 0 < 1 - (1 + Real.sqrt 5) * (1 - γ₂))",
@@ -21,7 +21,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 516,
+      "line": 500,
       "kind": "junk_value_api",
       "declaration": "FrustrationFreeGaps.comb_conflict_gap_bound",
       "api": "Real.sqrt",
@@ -36,7 +36,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 516,
+      "line": 500,
       "kind": "nat_truncating_sub",
       "declaration": "FrustrationFreeGaps.comb_conflict_gap_bound",
       "snippet": "HasOperatorGap (∑ b : CombBond N, h b) (1 - (1 + Real.sqrt 5) * (1 - γ₂)) ∧",
@@ -47,7 +47,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 580,
+      "line": 564,
       "kind": "division_operator",
       "declaration": "FrustrationFreeGaps.comb_entangled_d5_gap_certificate",
       "snippet": "HasExactSpectralGap (h b + h b') (3 / 4)) ∧",
@@ -62,7 +62,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 582,
+      "line": 566,
       "kind": "junk_value_api",
       "declaration": "FrustrationFreeGaps.comb_entangled_d5_gap_certificate",
       "api": "Real.sqrt",
@@ -77,43 +77,13 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 582,
+      "line": 566,
       "kind": "nat_truncating_sub",
       "declaration": "FrustrationFreeGaps.comb_entangled_d5_gap_certificate",
       "snippet": "0 < (3 - Real.sqrt 5) / 4 ∧",
       "details": [],
       "sources": [
         "static"
-      ]
-    },
-    {
-      "file": "Challenge.lean",
-      "line": 478,
-      "kind": "division_operator",
-      "declaration": "FrustrationFreeGaps.comb_threshold_lt_maxDegree",
-      "snippet": "(5 - Real.sqrt 5) / 4 < maxDegreePairThreshold 3 ∧ maxDegreePairThreshold 3 = 3 / 4",
-      "details": [
-        "HDiv.hDiv",
-        "HDiv.hDiv at Real"
-      ],
-      "sources": [
-        "static",
-        "kernel"
-      ]
-    },
-    {
-      "file": "Challenge.lean",
-      "line": 478,
-      "kind": "junk_value_api",
-      "declaration": "FrustrationFreeGaps.comb_threshold_lt_maxDegree",
-      "api": "Real.sqrt",
-      "snippet": "(5 - Real.sqrt 5) / 4 < maxDegreePairThreshold 3 ∧ maxDegreePairThreshold 3 = 3 / 4",
-      "details": [
-        "Real.sqrt"
-      ],
-      "sources": [
-        "static",
-        "kernel"
       ]
     },
     {
@@ -186,7 +156,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 560,
+      "line": 544,
       "kind": "division_operator",
       "declaration": "FrustrationFreeGaps.entangledExcited_incident_hasExactSpectralGap",
       "snippet": "(1 - 1 / ((d : ℝ) - 1))",
@@ -201,7 +171,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 560,
+      "line": 544,
       "kind": "nat_truncating_sub",
       "declaration": "FrustrationFreeGaps.entangledExcited_incident_hasExactSpectralGap",
       "snippet": "(1 - 1 / ((d : ℝ) - 1))",
@@ -227,7 +197,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 346,
+      "line": 342,
       "kind": "division_operator",
       "declaration": "FrustrationFreeGaps.fourSiteRationalCoeff_le_sharp",
       "snippet": "fourSiteSharpCoeff ε₄ ≤ 1 / 4",
@@ -272,7 +242,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 526,
+      "line": 510,
       "kind": "division_operator",
       "declaration": "FrustrationFreeGaps.gram_conflict_graph_tightness",
       "snippet": "{c : ℝ} (hc0 : 0 < c) (hc_lt : c < 1 / μ) :",
@@ -287,7 +257,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 504,
+      "line": 488,
       "kind": "nat_truncating_sub",
       "declaration": "FrustrationFreeGaps.heavyHex_conflict_gap_bound",
       "snippet": "HasOperatorGap (∑ b : HeavyHexBond Lx Ly, h b) (3 * γ₂ - 2)",
@@ -298,7 +268,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 569,
+      "line": 553,
       "kind": "division_operator",
       "declaration": "FrustrationFreeGaps.heavyHex_entangled_d5_gap_certificate",
       "snippet": "HasExactSpectralGap (h b + h b') (3 / 4)) ∧",
@@ -313,22 +283,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 474,
-      "kind": "division_operator",
-      "declaration": "FrustrationFreeGaps.heavyHex_threshold_lt_maxDegree",
-      "snippet": "(2 : ℝ) / 3 < maxDegreePairThreshold 3 ∧ maxDegreePairThreshold 3 = 3 / 4",
-      "details": [
-        "HDiv.hDiv",
-        "HDiv.hDiv at Real"
-      ],
-      "sources": [
-        "static",
-        "kernel"
-      ]
-    },
-    {
-      "file": "Challenge.lean",
-      "line": 402,
+      "line": 398,
       "kind": "division_operator",
       "declaration": "FrustrationFreeGaps.heisenbergRing_spinWave_eigenstate",
       "snippet": "let lam1 : ℝ := 1 - Real.cos (2 * Real.pi / (m : ℝ))",
@@ -343,7 +298,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 402,
+      "line": 398,
       "kind": "nat_truncating_sub",
       "declaration": "FrustrationFreeGaps.heisenbergRing_spinWave_eigenstate",
       "snippet": "let lam1 : ℝ := 1 - Real.cos (2 * Real.pi / (m : ℝ))",
@@ -369,7 +324,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 491,
+      "line": 475,
       "kind": "nat_truncating_sub",
       "declaration": "FrustrationFreeGaps.lieb_conflict_gap_bound",
       "snippet": "HasOperatorGap (∑ b : LiebBond Lx Ly, h b) (4 * γ₂ - 3)",
@@ -380,7 +335,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 593,
+      "line": 577,
       "kind": "division_operator",
       "declaration": "FrustrationFreeGaps.lieb_entangled_d6_gap_certificate",
       "snippet": "HasExactSpectralGap (h b + h b') (4 / 5)) ∧",
@@ -395,21 +350,6 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 470,
-      "kind": "division_operator",
-      "declaration": "FrustrationFreeGaps.lieb_threshold_lt_maxDegree",
-      "snippet": "(3 : ℝ) / 4 < maxDegreePairThreshold 4 ∧ maxDegreePairThreshold 4 = 5 / 6",
-      "details": [
-        "HDiv.hDiv",
-        "HDiv.hDiv at Real"
-      ],
-      "sources": [
-        "static",
-        "kernel"
-      ]
-    },
-    {
-      "file": "Challenge.lean",
       "line": 188,
       "kind": "division_operator",
       "declaration": "FrustrationFreeGaps.maxDegreePairThreshold",
@@ -466,7 +406,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 387,
+      "line": 383,
       "kind": "division_operator",
       "declaration": "FrustrationFreeGaps.optimal_four_site_ring_rational_bound",
       "snippet": "0 < 1 / 2 - (1 - ε₄) ^ 2 ∧",
@@ -481,7 +421,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 388,
+      "line": 384,
       "kind": "junk_value_api",
       "declaration": "FrustrationFreeGaps.optimal_four_site_ring_rational_bound",
       "api": "Real.sqrt",
@@ -496,7 +436,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 387,
+      "line": 383,
       "kind": "nat_truncating_sub",
       "declaration": "FrustrationFreeGaps.optimal_four_site_ring_rational_bound",
       "snippet": "0 < 1 / 2 - (1 - ε₄) ^ 2 ∧",
@@ -507,7 +447,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 376,
+      "line": 372,
       "kind": "division_operator",
       "declaration": "FrustrationFreeGaps.optimal_four_site_ring_sharp_bound",
       "snippet": "0 < (9 - 3 * Real.sqrt (16 * (1 - ε₄) ^ 2 + 1)) / 8 ∧",
@@ -522,7 +462,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 376,
+      "line": 372,
       "kind": "junk_value_api",
       "declaration": "FrustrationFreeGaps.optimal_four_site_ring_sharp_bound",
       "api": "Real.sqrt",
@@ -537,28 +477,13 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 376,
+      "line": 372,
       "kind": "nat_truncating_sub",
       "declaration": "FrustrationFreeGaps.optimal_four_site_ring_sharp_bound",
       "snippet": "0 < (9 - 3 * Real.sqrt (16 * (1 - ε₄) ^ 2 + 1)) / 8 ∧",
       "details": [],
       "sources": [
         "static"
-      ]
-    },
-    {
-      "file": "Challenge.lean",
-      "line": 339,
-      "kind": "division_operator",
-      "declaration": "FrustrationFreeGaps.optimal_four_site_threshold_lt_gosset_mozgunov",
-      "snippet": "optimalFourSiteThreshold < (3 : ℝ) / 10 ∧ (3 : ℝ) / 10 < 1 / 3",
-      "details": [
-        "HDiv.hDiv",
-        "HDiv.hDiv at Real"
-      ],
-      "sources": [
-        "static",
-        "kernel"
       ]
     },
     {
@@ -611,7 +536,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 393,
+      "line": 389,
       "kind": "division_operator",
       "declaration": "FrustrationFreeGaps.pvbsOpenFour_hasExactSpectralGap",
       "snippet": "HasExactSpectralGap (pvbsOpenFourHam q) (1 - Real.sqrt 2 * q / (1 + q ^ 2))",
@@ -626,7 +551,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 393,
+      "line": 389,
       "kind": "junk_value_api",
       "declaration": "FrustrationFreeGaps.pvbsOpenFour_hasExactSpectralGap",
       "api": "Real.sqrt",
@@ -641,7 +566,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 537,
+      "line": 521,
       "kind": "division_operator",
       "declaration": "FrustrationFreeGaps.pvbs_seven_eighths_open_four_exact_gap",
       "snippet": "HasExactSpectralGap (pvbsOpenFourHam (7 / 8)) (1 - 56 * Real.sqrt 2 / 113) ∧",
@@ -656,7 +581,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 537,
+      "line": 521,
       "kind": "junk_value_api",
       "declaration": "FrustrationFreeGaps.pvbs_seven_eighths_open_four_exact_gap",
       "api": "Real.sqrt",
@@ -671,7 +596,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 544,
+      "line": 528,
       "kind": "division_operator",
       "declaration": "FrustrationFreeGaps.pvbs_seven_eighths_ring_gap_certificate",
       "snippet": "IsFrustrationFree (fun i : Fin m => pvbsBondProj m (7 / 8) i (cycStep 1 i)) ∧",
@@ -686,7 +611,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 546,
+      "line": 530,
       "kind": "junk_value_api",
       "declaration": "FrustrationFreeGaps.pvbs_seven_eighths_ring_gap_certificate",
       "api": "Real.sqrt",
@@ -701,7 +626,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 546,
+      "line": 530,
       "kind": "nat_truncating_sub",
       "declaration": "FrustrationFreeGaps.pvbs_seven_eighths_ring_gap_certificate",
       "snippet": "(225 : ℝ) / 25538 ≤ 9 * (113 - Real.sqrt 12569) / 904 ∧",
@@ -727,7 +652,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 436,
+      "line": 432,
       "kind": "division_operator",
       "declaration": "FrustrationFreeGaps.two_projector_weighted_posSemidef",
       "snippet": "(symmAnticomm P Q + (c : ℂ) • ((t : ℂ) • P + ((1 / t : ℝ) : ℂ) • Q)).PosSemidef",
@@ -747,43 +672,42 @@
     "schema_version": 2,
     "strict": true,
     "kernel_bound": true,
-    "total_claims": 32,
-    "exact_lean_claims": 32,
+    "total_claims": 28,
+    "exact_lean_claims": 28,
     "lean_coverage_pct": 100.0,
     "counts_by_fidelity": {
-      "exact": 32,
+      "exact": 28,
       "weaker": 0,
       "different": 0,
       "unformalized": 0
     },
-    "auditors_count": 1,
     "errors": []
   },
   "target": "FrustrationFreeGaps",
   "spec_file": "Challenge.lean",
   "sanity_file": "FrustrationFreeGaps/Sanity.lean",
   "source_files": 9,
-  "sources_sha256": "6fbfd1b64017a43e996de22b92ed045595b72710b4cd0a0837243b919404be5c",
+  "sources_sha256": "e2aad6fc1c2806bf534cffcf19263ce370018583c0b712e613071c3c8b441891",
   "per_file_sha256": {
     "FrustrationFreeGaps.lean": "4ddc6fb0eac747bacfda04faaa9ffeef5dd43bfb08f1cd8543ec7072afda2fab",
-    "FrustrationFreeGaps/Defs.lean": "861072ce40798cb41e1c4d261aea6e52edd94a4d16be779e99766109647c2e29",
+    "FrustrationFreeGaps/Defs.lean": "2c201b4aaaa34514116387b96d175d5e931883f101160fc9054d181db2b19ee6",
     "FrustrationFreeGaps/FourSiteOptimal.lean": "f005adad73db8d97ca411beb2838af11ec58b16f264bc0629b09c85e69ef30c4",
-    "FrustrationFreeGaps/HeisenbergTightness.lean": "1234eabbc70969d991b15398c62ddbefdfacc3677fe8826b6165d7c5cd8be77b",
-    "FrustrationFreeGaps/PhysicalModels.lean": "0e7c47060f7b7a00971712eda5efb1c8b578ed6a325b7198a30b6514cb795b9a",
+    "FrustrationFreeGaps/HeisenbergTightness.lean": "4470fa8ed78b385c4ac9b753496c97875056737fafd6ffd5ab5d1ba6054505e8",
+    "FrustrationFreeGaps/PhysicalModels.lean": "5179fa46fa0ee9557085005cf77905706d25a8d961d7861dcbf441fee749697b",
     "FrustrationFreeGaps/RingDecomposition.lean": "f19d0f17ffbf32cc9673e3342cb7d3c806ce7df7ff1899db0802c0b1836f08a2",
     "FrustrationFreeGaps/Sanity.lean": "762328c2854c21fbd33782c7f0072371023b085d697b2dea43af289b9af5046d",
-    "FrustrationFreeGaps/TwoProjectorAndGraph.lean": "921546838cc8c781d0ab45bec691cf2bacab20a1392d4733fa6398de7ef51816",
+    "FrustrationFreeGaps/TwoProjectorAndGraph.lean": "2b92bf424b504a59e01eb621fe625602b26680f1f9320a35f58c7106281f2133",
     "FrustrationFreeGaps/Verify.lean": "61b19e7eb00bf28f1057f266efb9b2f16c7f4e52e8ab6f1dc2227e74ea04fb52"
   },
   "inputs_sha256": {
     "FrustrationFreeGaps/Verify.lean": "61b19e7eb00bf28f1057f266efb9b2f16c7f4e52e8ab6f1dc2227e74ea04fb52",
     "FrustrationFreeGaps.lean": "4ddc6fb0eac747bacfda04faaa9ffeef5dd43bfb08f1cd8543ec7072afda2fab",
-    "FrustrationFreeGaps/Defs.lean": "861072ce40798cb41e1c4d261aea6e52edd94a4d16be779e99766109647c2e29",
+    "FrustrationFreeGaps/Defs.lean": "2c201b4aaaa34514116387b96d175d5e931883f101160fc9054d181db2b19ee6",
     "FrustrationFreeGaps/FourSiteOptimal.lean": "f005adad73db8d97ca411beb2838af11ec58b16f264bc0629b09c85e69ef30c4",
-    "FrustrationFreeGaps/HeisenbergTightness.lean": "1234eabbc70969d991b15398c62ddbefdfacc3677fe8826b6165d7c5cd8be77b",
-    "FrustrationFreeGaps/PhysicalModels.lean": "0e7c47060f7b7a00971712eda5efb1c8b578ed6a325b7198a30b6514cb795b9a",
+    "FrustrationFreeGaps/HeisenbergTightness.lean": "4470fa8ed78b385c4ac9b753496c97875056737fafd6ffd5ab5d1ba6054505e8",
+    "FrustrationFreeGaps/PhysicalModels.lean": "5179fa46fa0ee9557085005cf77905706d25a8d961d7861dcbf441fee749697b",
     "FrustrationFreeGaps/RingDecomposition.lean": "f19d0f17ffbf32cc9673e3342cb7d3c806ce7df7ff1899db0802c0b1836f08a2",
-    "FrustrationFreeGaps/TwoProjectorAndGraph.lean": "921546838cc8c781d0ab45bec691cf2bacab20a1392d4733fa6398de7ef51816",
+    "FrustrationFreeGaps/TwoProjectorAndGraph.lean": "2b92bf424b504a59e01eb621fe625602b26680f1f9320a35f58c7106281f2133",
     "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
     "lake-manifest.json": "37a033f45f4230e9c6d04d573f0a8fd6e2c611cf9d849faa3179e5db32e3a1be"
   },
@@ -1812,7 +1736,7 @@
       "FrustrationFreeGaps.SpinChainState (FrustrationFreeGaps.Defs)"
     ],
     "custom_definition_count": 8,
-    "spec_comparator_checked": 86,
+    "spec_comparator_checked": 82,
     "spec_mismatches": []
   },
   "kernel_fidelity": {
@@ -1825,7 +1749,6 @@
       "FrustrationFreeGaps.periodic_ring_decomposition_five": "∀ {idx : Type} [inst : Fintype idx] [inst_1 : DecidableEq idx] (h : Fin 5 → Matrix idx idx ℂ), (∀ (i : Fin 5), FrustrationFreeGaps.IsOrthoProj (h i)) → FrustrationFreeGaps.periodicRingHam h * FrustrationFreeGaps.periodicRingHam h = ∑ i : Fin 5, FrustrationFreeGaps.taperedTripleOp (h i) (h (FrustrationFreeGaps.cycStep 1 i)) (h (FrustrationFreeGaps.cycStep 2 i))",
       "FrustrationFreeGaps.periodic_ring_four_wrap_identity": "∀ {idx : Type} [inst : Fintype idx] [inst_1 : DecidableEq idx] (h : Fin 4 → Matrix idx idx ℂ), (∀ (i : Fin 4), FrustrationFreeGaps.IsOrthoProj (h i)) → FrustrationFreeGaps.periodicRingHam h * FrustrationFreeGaps.periodicRingHam h - ∑ i : Fin 4, FrustrationFreeGaps.taperedTripleOp (h i) (h (FrustrationFreeGaps.cycStep 1 i)) (h (FrustrationFreeGaps.cycStep 2 i)) = -(FrustrationFreeGaps.symmAnticomm (h 0) (h 2) + FrustrationFreeGaps.symmAnticomm (h 1) (h 3))",
       "FrustrationFreeGaps.periodic_ring_four_heisenberg_not_loewnerGe": "have h := fun (i : Fin 4) => FrustrationFreeGaps.heisenbergBondProj 4 i (FrustrationFreeGaps.cycStep 1 i);\n(∀ (i : Fin 4), FrustrationFreeGaps.IsOrthoProj (h i)) ∧ (∀ (i j : Fin 4), 2 ≤ FrustrationFreeGaps.cyclicDist i j → h i * h j = h j * h i) ∧ ¬FrustrationFreeGaps.loewnerGe (FrustrationFreeGaps.periodicRingHam h * FrustrationFreeGaps.periodicRingHam h) (∑ i : Fin 4, FrustrationFreeGaps.taperedTripleOp (h i) (h (FrustrationFreeGaps.cycStep 1 i)) (h (FrustrationFreeGaps.cycStep 2 i)))",
-      "FrustrationFreeGaps.optimal_four_site_threshold_lt_gosset_mozgunov": "FrustrationFreeGaps.optimalFourSiteThreshold < 3 / 10 ∧ 3 / 10 < 1 / 3",
       "FrustrationFreeGaps.fourSiteRationalCoeff_le_sharp": "∀ {ε₄ : ℝ}, FrustrationFreeGaps.optimalFourSiteThreshold < ε₄ → ε₄ ≤ 1 → 0 < FrustrationFreeGaps.fourSiteRationalCoeff ε₄ ∧ FrustrationFreeGaps.fourSiteRationalCoeff ε₄ ≤ FrustrationFreeGaps.fourSiteSharpCoeff ε₄ ∧ FrustrationFreeGaps.fourSiteSharpCoeff ε₄ ≤ 1 / 4",
       "FrustrationFreeGaps.optimal_four_site_local_sharp_bound": "∀ {idx : Type} [inst : Fintype idx] [inst_1 : DecidableEq idx] (h₁ h₂ h₃ : Matrix idx idx ℂ), FrustrationFreeGaps.IsOrthoProj h₁ → FrustrationFreeGaps.IsOrthoProj h₂ → FrustrationFreeGaps.IsOrthoProj h₃ → h₁ * h₃ = h₃ * h₁ → ∀ {ε₄ : ℝ}, FrustrationFreeGaps.optimalFourSiteThreshold < ε₄ → ε₄ ≤ 1 → FrustrationFreeGaps.HasOperatorGap (h₁ + h₂ + h₃) ε₄ → FrustrationFreeGaps.loewnerGe (FrustrationFreeGaps.taperedTripleOp h₁ h₂ h₃) (↑(FrustrationFreeGaps.fourSiteSharpCoeff ε₄) • (h₁ + h₂ + h₃))",
       "FrustrationFreeGaps.optimal_four_site_local_rational_bound": "∀ {idx : Type} [inst : Fintype idx] [inst_1 : DecidableEq idx] (h₁ h₂ h₃ : Matrix idx idx ℂ), FrustrationFreeGaps.IsOrthoProj h₁ → FrustrationFreeGaps.IsOrthoProj h₂ → FrustrationFreeGaps.IsOrthoProj h₃ → h₁ * h₃ = h₃ * h₁ → ∀ {ε₄ : ℝ}, FrustrationFreeGaps.optimalFourSiteThreshold < ε₄ → ε₄ ≤ 1 → FrustrationFreeGaps.HasOperatorGap (h₁ + h₂ + h₃) ε₄ → FrustrationFreeGaps.loewnerGe (FrustrationFreeGaps.taperedTripleOp h₁ h₂ h₃) (↑(FrustrationFreeGaps.fourSiteRationalCoeff ε₄) • (h₁ + h₂ + h₃))",
@@ -1839,9 +1762,6 @@
       "FrustrationFreeGaps.two_projector_weighted_posSemidef": "∀ {idx : Type} [inst : Fintype idx] [inst_1 : DecidableEq idx] {P Q : Matrix idx idx ℂ}, FrustrationFreeGaps.IsOrthoProj P → FrustrationFreeGaps.IsOrthoProj Q → ∀ {c t : ℝ}, 0 ≤ c → c ≤ 1 → 0 < t → FrustrationFreeGaps.HasOperatorGap (P + Q) (1 - c) → (FrustrationFreeGaps.symmAnticomm P Q + ↑c • (↑t • P + ↑(1 / t) • Q)).PosSemidef",
       "FrustrationFreeGaps.collatz_wielandt_conflict_gap": "∀ {E idx : Type} [inst : Fintype E] [inst_1 : DecidableEq E] [inst_2 : Fintype idx] [inst_3 : DecidableEq idx] (adj : E → E → Prop) [inst_4 : DecidableRel adj], (∀ (e : E), ¬adj e e) → (∀ (e e' : E), adj e e' → adj e' e) → ∀ (h : E → Matrix idx idx ℂ), (∀ (e : E), FrustrationFreeGaps.IsOrthoProj (h e)) → (∀ (e e' : E), e ≠ e' → ¬adj e e' → h e * h e' = h e' * h e) → ∀ (c : E → E → ℝ), (∀ (e e' : E), adj e e' → 0 ≤ c e e' ∧ c e e' ≤ 1 ∧ c e e' = c e' e ∧ FrustrationFreeGaps.HasOperatorGap (h e + h e') (1 - c e e')) → ∀ (w : E → ℝ), (∀ (e : E), 0 < w e) → ∀ {ρ : ℝ}, (∀ (e : E), (FrustrationFreeGaps.weightedConflictMatrix adj c).mulVec w e ≤ ρ * w e) → FrustrationFreeGaps.HasOperatorGap (∑ e : E, h e) (1 - ρ)",
       "FrustrationFreeGaps.collatz_wielandt_spectral_gap": "∀ {E idx : Type} [inst : Fintype E] [inst_1 : DecidableEq E] [inst_2 : Fintype idx] [inst_3 : DecidableEq idx] (adj : E → E → Prop) [inst_4 : DecidableRel adj], (∀ (e : E), ¬adj e e) → (∀ (e e' : E), adj e e' → adj e' e) → ∀ (h : E → Matrix idx idx ℂ), (∀ (e : E), FrustrationFreeGaps.IsOrthoProj (h e)) → (∀ (e e' : E), e ≠ e' → ¬adj e e' → h e * h e' = h e' * h e) → ∀ (c : E → E → ℝ), (∀ (e e' : E), adj e e' → 0 ≤ c e e' ∧ c e e' ≤ 1 ∧ c e e' = c e' e ∧ FrustrationFreeGaps.HasOperatorGap (h e + h e') (1 - c e e')) → ∀ {ρ : ℝ}, 0 ≤ ρ → (ρ • 1 - FrustrationFreeGaps.weightedConflictMatrix adj c).PosSemidef → FrustrationFreeGaps.HasOperatorGap (∑ e : E, h e) (1 - ρ)",
-      "FrustrationFreeGaps.lieb_threshold_lt_maxDegree": "3 / 4 < FrustrationFreeGaps.maxDegreePairThreshold 4 ∧ FrustrationFreeGaps.maxDegreePairThreshold 4 = 5 / 6",
-      "FrustrationFreeGaps.heavyHex_threshold_lt_maxDegree": "2 / 3 < FrustrationFreeGaps.maxDegreePairThreshold 3 ∧ FrustrationFreeGaps.maxDegreePairThreshold 3 = 3 / 4",
-      "FrustrationFreeGaps.comb_threshold_lt_maxDegree": "(5 - √5) / 4 < FrustrationFreeGaps.maxDegreePairThreshold 3 ∧ FrustrationFreeGaps.maxDegreePairThreshold 3 = 3 / 4",
       "FrustrationFreeGaps.lieb_conflict_gap_bound": "∀ {Lx Ly : ℕ} [inst : NeZero Lx] [inst_1 : NeZero Ly], 2 ≤ Lx → 2 ≤ Ly → ∀ {idx : Type} [inst_2 : Fintype idx] [inst_3 : DecidableEq idx] (h : FrustrationFreeGaps.LiebBond Lx Ly → Matrix idx idx ℂ), (∀ (b : FrustrationFreeGaps.LiebBond Lx Ly), FrustrationFreeGaps.IsOrthoProj (h b)) → (∀ (b b' : FrustrationFreeGaps.LiebBond Lx Ly), b ≠ b' → ¬FrustrationFreeGaps.sharesVertex FrustrationFreeGaps.liebSrc FrustrationFreeGaps.liebDst b b' → h b * h b' = h b' * h b) → ∀ {γ₂ : ℝ}, 0 ≤ γ₂ → γ₂ ≤ 1 → (∀ (b b' : FrustrationFreeGaps.LiebBond Lx Ly), FrustrationFreeGaps.sharesVertex FrustrationFreeGaps.liebSrc FrustrationFreeGaps.liebDst b b' → FrustrationFreeGaps.HasOperatorGap (h b + h b') γ₂) → FrustrationFreeGaps.HasOperatorGap (∑ b : FrustrationFreeGaps.LiebBond Lx Ly, h b) (4 * γ₂ - 3)",
       "FrustrationFreeGaps.heavyHex_conflict_gap_bound": "∀ {Lx Ly : ℕ} [inst : NeZero Lx] [inst_1 : NeZero Ly], 2 ≤ Lx → 2 ≤ Ly → ∀ {idx : Type} [inst_2 : Fintype idx] [inst_3 : DecidableEq idx] (h : FrustrationFreeGaps.HeavyHexBond Lx Ly → Matrix idx idx ℂ), (∀ (b : FrustrationFreeGaps.HeavyHexBond Lx Ly), FrustrationFreeGaps.IsOrthoProj (h b)) → (∀ (b b' : FrustrationFreeGaps.HeavyHexBond Lx Ly), b ≠ b' → ¬FrustrationFreeGaps.sharesVertex FrustrationFreeGaps.heavyHexSrc FrustrationFreeGaps.heavyHexDst b b' → h b * h b' = h b' * h b) → ∀ {γ₂ : ℝ}, 0 ≤ γ₂ → γ₂ ≤ 1 → (∀ (b b' : FrustrationFreeGaps.HeavyHexBond Lx Ly), FrustrationFreeGaps.sharesVertex FrustrationFreeGaps.heavyHexSrc FrustrationFreeGaps.heavyHexDst b b' → FrustrationFreeGaps.HasOperatorGap (h b + h b') γ₂) → FrustrationFreeGaps.HasOperatorGap (∑ b : FrustrationFreeGaps.HeavyHexBond Lx Ly, h b) (3 * γ₂ - 2)",
       "FrustrationFreeGaps.comb_conflict_gap_bound": "∀ {N : ℕ} [inst : NeZero N], 3 ≤ N → ∀ {idx : Type} [inst_1 : Fintype idx] [inst_2 : DecidableEq idx] (h : FrustrationFreeGaps.CombBond N → Matrix idx idx ℂ), (∀ (b : FrustrationFreeGaps.CombBond N), FrustrationFreeGaps.IsOrthoProj (h b)) → (∀ (b b' : FrustrationFreeGaps.CombBond N), b ≠ b' → ¬FrustrationFreeGaps.sharesVertex FrustrationFreeGaps.combSrc FrustrationFreeGaps.combDst b b' → h b * h b' = h b' * h b) → ∀ {γ₂ : ℝ}, 0 ≤ γ₂ → γ₂ ≤ 1 → (∀ (b b' : FrustrationFreeGaps.CombBond N), FrustrationFreeGaps.sharesVertex FrustrationFreeGaps.combSrc FrustrationFreeGaps.combDst b b' → FrustrationFreeGaps.HasOperatorGap (h b + h b') γ₂) → FrustrationFreeGaps.HasOperatorGap (∑ b : FrustrationFreeGaps.CombBond N, h b) (1 - (1 + √5) * (1 - γ₂)) ∧ ((5 - √5) / 4 < γ₂ → 0 < 1 - (1 + √5) * (1 - γ₂))",
@@ -1859,7 +1779,6 @@
       "FrustrationFreeGaps.periodic_ring_decomposition_five": "440223ad9e8ba44de515d5ea59eab91898c69c1f9a11d344cae9add60b62945d",
       "FrustrationFreeGaps.periodic_ring_four_wrap_identity": "a76b257b3bdd3563a7d182d4f9aaf7515cabc1ab388f32b1af79dc3a28883b68",
       "FrustrationFreeGaps.periodic_ring_four_heisenberg_not_loewnerGe": "456970ea42b9f421762e471ebb4d46e67c8570383dec639aec9899650794600f",
-      "FrustrationFreeGaps.optimal_four_site_threshold_lt_gosset_mozgunov": "e46a7ec75e6de1c8d31bcd50deeb0c762f936bfb27c250799679ce20284aba03",
       "FrustrationFreeGaps.fourSiteRationalCoeff_le_sharp": "4e46cae6ccab630f9c3479be961e3b9ad5927a02a6efc7208ddfcdd75ec0fd72",
       "FrustrationFreeGaps.optimal_four_site_local_sharp_bound": "c3fbe6f2655479e7d9b7fa0b8abdc4c5c34e87949a253b084bbfde8a959b57ec",
       "FrustrationFreeGaps.optimal_four_site_local_rational_bound": "95ecc4cd5ddf8cea6608da84cb87f8ed5f38d84d1a10bca014bd825c155d19be",
@@ -1873,9 +1792,6 @@
       "FrustrationFreeGaps.two_projector_weighted_posSemidef": "d4364a2103b93a683d7f662eba974b63d63212290991e2b24608a5ea76fe75a6",
       "FrustrationFreeGaps.collatz_wielandt_conflict_gap": "83eda87986ab71b199206adcf6f792b71b4e898c891b03f8c10ac59ee74b1ee0",
       "FrustrationFreeGaps.collatz_wielandt_spectral_gap": "ff7f881edea6b07d1948e09a1a0e633ad7f3c06ead5fa878339b9e93982526c2",
-      "FrustrationFreeGaps.lieb_threshold_lt_maxDegree": "39158cb92e8498c7d61f572b4d37df95a5a54989cbecea021bbe8c7779439d1e",
-      "FrustrationFreeGaps.heavyHex_threshold_lt_maxDegree": "6016be2a815d0541cee8535c06e58b7f23a0bd505fb6841565467e4e361e3d70",
-      "FrustrationFreeGaps.comb_threshold_lt_maxDegree": "714f1223ea94de23612694a7aa4c5cee0d6f2a62a1250f2be444bf411552d010",
       "FrustrationFreeGaps.lieb_conflict_gap_bound": "540f5089cdec73928113491a5b457a3cef6cdee27c4e1471edd3a923f91674bd",
       "FrustrationFreeGaps.heavyHex_conflict_gap_bound": "67c32d0add6967d11ad91f5acd1e7b5e492144b8e9afc9898788679a0129b341",
       "FrustrationFreeGaps.comb_conflict_gap_bound": "5c8dd8be95d406536244b9a31a82918ccb73a55c3a240dd1a3b41da7b6c5c307",
@@ -1893,7 +1809,6 @@
       "FrustrationFreeGaps.periodic_ring_decomposition_five": 5,
       "FrustrationFreeGaps.periodic_ring_four_wrap_identity": 5,
       "FrustrationFreeGaps.periodic_ring_four_heisenberg_not_loewnerGe": 0,
-      "FrustrationFreeGaps.optimal_four_site_threshold_lt_gosset_mozgunov": 0,
       "FrustrationFreeGaps.fourSiteRationalCoeff_le_sharp": 3,
       "FrustrationFreeGaps.optimal_four_site_local_sharp_bound": 14,
       "FrustrationFreeGaps.optimal_four_site_local_rational_bound": 14,
@@ -1907,9 +1822,6 @@
       "FrustrationFreeGaps.two_projector_weighted_posSemidef": 13,
       "FrustrationFreeGaps.collatz_wielandt_conflict_gap": 19,
       "FrustrationFreeGaps.collatz_wielandt_spectral_gap": 18,
-      "FrustrationFreeGaps.lieb_threshold_lt_maxDegree": 0,
-      "FrustrationFreeGaps.heavyHex_threshold_lt_maxDegree": 0,
-      "FrustrationFreeGaps.comb_threshold_lt_maxDegree": 0,
       "FrustrationFreeGaps.lieb_conflict_gap_bound": 16,
       "FrustrationFreeGaps.heavyHex_conflict_gap_bound": 16,
       "FrustrationFreeGaps.comb_conflict_gap_bound": 13,
@@ -1927,7 +1839,6 @@
       "FrustrationFreeGaps.periodic_ring_decomposition_five": "∃ (idx : Type) (inst : Fintype idx) (inst_1 : DecidableEq idx) (h : Fin 5 → Matrix idx idx ℂ) (_ : ∀ (i : Fin 5), FrustrationFreeGaps.IsOrthoProj (h i)), True",
       "FrustrationFreeGaps.periodic_ring_four_wrap_identity": "∃ (idx : Type) (inst : Fintype idx) (inst_1 : DecidableEq idx) (h : Fin 4 → Matrix idx idx ℂ) (_ : ∀ (i : Fin 4), FrustrationFreeGaps.IsOrthoProj (h i)), True",
       "FrustrationFreeGaps.periodic_ring_four_heisenberg_not_loewnerGe": "True",
-      "FrustrationFreeGaps.optimal_four_site_threshold_lt_gosset_mozgunov": "True",
       "FrustrationFreeGaps.fourSiteRationalCoeff_le_sharp": "∃ (ε₄ : ℝ) (_ : FrustrationFreeGaps.optimalFourSiteThreshold < ε₄) (_ : ε₄ ≤ 1), True",
       "FrustrationFreeGaps.optimal_four_site_local_sharp_bound": "∃ (idx : Type) (inst : Fintype idx) (inst_1 : DecidableEq idx) (h₁ : Matrix idx idx ℂ) (h₂ : Matrix idx idx ℂ) (h₃ : Matrix idx idx ℂ) (_ : FrustrationFreeGaps.IsOrthoProj h₁) (_ : FrustrationFreeGaps.IsOrthoProj h₂) (_ : FrustrationFreeGaps.IsOrthoProj h₃) (_ : h₁ * h₃ = h₃ * h₁) (ε₄ : ℝ) (_ : FrustrationFreeGaps.optimalFourSiteThreshold < ε₄) (_ : ε₄ ≤ 1) (_ : FrustrationFreeGaps.HasOperatorGap (h₁ + h₂ + h₃) ε₄), True",
       "FrustrationFreeGaps.optimal_four_site_local_rational_bound": "∃ (idx : Type) (inst : Fintype idx) (inst_1 : DecidableEq idx) (h₁ : Matrix idx idx ℂ) (h₂ : Matrix idx idx ℂ) (h₃ : Matrix idx idx ℂ) (_ : FrustrationFreeGaps.IsOrthoProj h₁) (_ : FrustrationFreeGaps.IsOrthoProj h₂) (_ : FrustrationFreeGaps.IsOrthoProj h₃) (_ : h₁ * h₃ = h₃ * h₁) (ε₄ : ℝ) (_ : FrustrationFreeGaps.optimalFourSiteThreshold < ε₄) (_ : ε₄ ≤ 1) (_ : FrustrationFreeGaps.HasOperatorGap (h₁ + h₂ + h₃) ε₄), True",
@@ -1941,9 +1852,6 @@
       "FrustrationFreeGaps.two_projector_weighted_posSemidef": "∃ (idx : Type) (inst : Fintype idx) (inst_1 : DecidableEq idx) (P : Matrix idx idx ℂ) (Q : Matrix idx idx ℂ) (_ : FrustrationFreeGaps.IsOrthoProj P) (_ : FrustrationFreeGaps.IsOrthoProj Q) (c : ℝ) (t : ℝ) (_ : 0 ≤ c) (_ : c ≤ 1) (_ : 0 < t) (_ : FrustrationFreeGaps.HasOperatorGap (P + Q) (1 - c)), True",
       "FrustrationFreeGaps.collatz_wielandt_conflict_gap": "∃ (E : Type) (idx : Type) (inst : Fintype E) (inst_1 : DecidableEq E) (inst_2 : Fintype idx) (inst_3 : DecidableEq idx) (adj : E → E → Prop) (inst_4 : DecidableRel adj) (_ : ∀ (e : E), ¬adj e e) (_ : ∀ (e e' : E), adj e e' → adj e' e) (h : E → Matrix idx idx ℂ) (_ : ∀ (e : E), FrustrationFreeGaps.IsOrthoProj (h e)) (_ : ∀ (e e' : E), e ≠ e' → ¬adj e e' → h e * h e' = h e' * h e) (c : E → E → ℝ) (_ : ∀ (e e' : E), adj e e' → 0 ≤ c e e' ∧ c e e' ≤ 1 ∧ c e e' = c e' e ∧ FrustrationFreeGaps.HasOperatorGap (h e + h e') (1 - c e e')) (w : E → ℝ) (_ : ∀ (e : E), 0 < w e) (ρ : ℝ) (_ : ∀ (e : E), (FrustrationFreeGaps.weightedConflictMatrix adj c).mulVec w e ≤ ρ * w e), True",
       "FrustrationFreeGaps.collatz_wielandt_spectral_gap": "∃ (E : Type) (idx : Type) (inst : Fintype E) (inst : DecidableEq E) (inst_1 : Fintype idx) (inst_2 : DecidableEq idx) (adj : E → E → Prop) (inst_3 : DecidableRel adj) (_ : ∀ (e : E), ¬adj e e) (_ : ∀ (e e' : E), adj e e' → adj e' e) (h : E → Matrix idx idx ℂ) (_ : ∀ (e : E), FrustrationFreeGaps.IsOrthoProj (h e)) (_ : ∀ (e e' : E), e ≠ e' → ¬adj e e' → h e * h e' = h e' * h e) (c : E → E → ℝ) (_ : ∀ (e e' : E), adj e e' → 0 ≤ c e e' ∧ c e e' ≤ 1 ∧ c e e' = c e' e ∧ FrustrationFreeGaps.HasOperatorGap (h e + h e') (1 - c e e')) (ρ : ℝ) (_ : 0 ≤ ρ) (_ : (ρ • 1 - FrustrationFreeGaps.weightedConflictMatrix adj c).PosSemidef), True",
-      "FrustrationFreeGaps.lieb_threshold_lt_maxDegree": "True",
-      "FrustrationFreeGaps.heavyHex_threshold_lt_maxDegree": "True",
-      "FrustrationFreeGaps.comb_threshold_lt_maxDegree": "True",
       "FrustrationFreeGaps.lieb_conflict_gap_bound": "∃ (Lx : ℕ) (Ly : ℕ) (inst : NeZero Lx) (inst_1 : NeZero Ly) (_ : 2 ≤ Lx) (_ : 2 ≤ Ly) (idx : Type) (inst_2 : Fintype idx) (inst_3 : DecidableEq idx) (h : FrustrationFreeGaps.LiebBond Lx Ly → Matrix idx idx ℂ) (_ : ∀ (b : FrustrationFreeGaps.LiebBond Lx Ly), FrustrationFreeGaps.IsOrthoProj (h b)) (_ : ∀ (b b' : FrustrationFreeGaps.LiebBond Lx Ly), b ≠ b' → ¬FrustrationFreeGaps.sharesVertex FrustrationFreeGaps.liebSrc FrustrationFreeGaps.liebDst b b' → h b * h b' = h b' * h b) (γ₂ : ℝ) (_ : 0 ≤ γ₂) (_ : γ₂ ≤ 1) (_ : ∀ (b b' : FrustrationFreeGaps.LiebBond Lx Ly), FrustrationFreeGaps.sharesVertex FrustrationFreeGaps.liebSrc FrustrationFreeGaps.liebDst b b' → FrustrationFreeGaps.HasOperatorGap (h b + h b') γ₂), True",
       "FrustrationFreeGaps.heavyHex_conflict_gap_bound": "∃ (Lx : ℕ) (Ly : ℕ) (inst : NeZero Lx) (inst_1 : NeZero Ly) (_ : 2 ≤ Lx) (_ : 2 ≤ Ly) (idx : Type) (inst_2 : Fintype idx) (inst_3 : DecidableEq idx) (h : FrustrationFreeGaps.HeavyHexBond Lx Ly → Matrix idx idx ℂ) (_ : ∀ (b : FrustrationFreeGaps.HeavyHexBond Lx Ly), FrustrationFreeGaps.IsOrthoProj (h b)) (_ : ∀ (b b' : FrustrationFreeGaps.HeavyHexBond Lx Ly), b ≠ b' → ¬FrustrationFreeGaps.sharesVertex FrustrationFreeGaps.heavyHexSrc FrustrationFreeGaps.heavyHexDst b b' → h b * h b' = h b' * h b) (γ₂ : ℝ) (_ : 0 ≤ γ₂) (_ : γ₂ ≤ 1) (_ : ∀ (b b' : FrustrationFreeGaps.HeavyHexBond Lx Ly), FrustrationFreeGaps.sharesVertex FrustrationFreeGaps.heavyHexSrc FrustrationFreeGaps.heavyHexDst b b' → FrustrationFreeGaps.HasOperatorGap (h b + h b') γ₂), True",
       "FrustrationFreeGaps.comb_conflict_gap_bound": "∃ (N : ℕ) (inst : NeZero N) (_ : 3 ≤ N) (idx : Type) (inst_1 : Fintype idx) (inst_2 : DecidableEq idx) (h : FrustrationFreeGaps.CombBond N → Matrix idx idx ℂ) (_ : ∀ (b : FrustrationFreeGaps.CombBond N), FrustrationFreeGaps.IsOrthoProj (h b)) (_ : ∀ (b b' : FrustrationFreeGaps.CombBond N), b ≠ b' → ¬FrustrationFreeGaps.sharesVertex FrustrationFreeGaps.combSrc FrustrationFreeGaps.combDst b b' → h b * h b' = h b' * h b) (γ₂ : ℝ) (_ : 0 ≤ γ₂) (_ : γ₂ ≤ 1) (_ : ∀ (b b' : FrustrationFreeGaps.CombBond N), FrustrationFreeGaps.sharesVertex FrustrationFreeGaps.combSrc FrustrationFreeGaps.combDst b b' → FrustrationFreeGaps.HasOperatorGap (h b + h b') γ₂), True",
@@ -1968,7 +1876,6 @@
       "FrustrationFreeGaps.comb_entangled_d5_gap_certificate": [
         "FrustrationFreeGaps.Sanity.ring_ge_three_nonvacuous"
       ],
-      "FrustrationFreeGaps.comb_threshold_lt_maxDegree": [],
       "FrustrationFreeGaps.entangledExcited_incident_hasExactSpectralGap": [
         "FrustrationFreeGaps.Sanity.entangledExcited_incident_hasExactSpectralGap_nonvacuous"
       ],
@@ -1984,7 +1891,6 @@
       "FrustrationFreeGaps.heavyHex_entangled_d5_gap_certificate": [
         "FrustrationFreeGaps.Sanity.torus_two_by_two_nonvacuous"
       ],
-      "FrustrationFreeGaps.heavyHex_threshold_lt_maxDegree": [],
       "FrustrationFreeGaps.heisenbergOpenFour_hasExactSpectralGap": [],
       "FrustrationFreeGaps.heisenbergRing_spinWave_eigenstate": [
         "FrustrationFreeGaps.Sanity.ring_ge_three_nonvacuous"
@@ -1998,7 +1904,6 @@
       "FrustrationFreeGaps.lieb_entangled_d6_gap_certificate": [
         "FrustrationFreeGaps.Sanity.torus_two_by_two_nonvacuous"
       ],
-      "FrustrationFreeGaps.lieb_threshold_lt_maxDegree": [],
       "FrustrationFreeGaps.optimal_four_site_local_rational_bound": [
         "FrustrationFreeGaps.Sanity.optimal_four_site_local_bound_nonvacuous"
       ],
@@ -2011,7 +1916,6 @@
       "FrustrationFreeGaps.optimal_four_site_ring_sharp_bound": [
         "FrustrationFreeGaps.Sanity.optimal_four_site_ring_bound_nonvacuous"
       ],
-      "FrustrationFreeGaps.optimal_four_site_threshold_lt_gosset_mozgunov": [],
       "FrustrationFreeGaps.periodic_ring_decomposition_eq": [
         "FrustrationFreeGaps.Sanity.periodic_ring_decomposition_eq_nonvacuous"
       ],
@@ -2051,9 +1955,9 @@
       "FrustrationFreeGaps.pvbsBondProj",
       "FrustrationFreeGaps.pvbsBondAmp",
       "FrustrationFreeGaps.SpinChainState",
-      "FrustrationFreeGaps.optimalFourSiteThreshold",
       "FrustrationFreeGaps.fourSiteSharpCoeff",
       "FrustrationFreeGaps.fourSiteRationalCoeff",
+      "FrustrationFreeGaps.optimalFourSiteThreshold",
       "FrustrationFreeGaps.HasOperatorGap",
       "FrustrationFreeGaps.pvbsOpenFourHam",
       "FrustrationFreeGaps.HasExactSpectralGap",
@@ -2064,7 +1968,6 @@
       "FrustrationFreeGaps.heisenbergRingHam",
       "FrustrationFreeGaps.pvbsRingHam",
       "FrustrationFreeGaps.weightedConflictMatrix",
-      "FrustrationFreeGaps.maxDegreePairThreshold",
       "FrustrationFreeGaps.liebDst",
       "FrustrationFreeGaps.LiebVertex",
       "FrustrationFreeGaps.LiebBond",
@@ -2082,7 +1985,8 @@
       "FrustrationFreeGaps.IsLargestEigenvalue",
       "FrustrationFreeGaps.entangledExcitedBondProj",
       "FrustrationFreeGaps.QuditLatticeState",
-      "FrustrationFreeGaps.entangledExcitedGraphHam"
+      "FrustrationFreeGaps.entangledExcitedGraphHam",
+      "FrustrationFreeGaps.maxDegreePairThreshold"
     ],
     "footguns": [
       {
@@ -2122,27 +2026,6 @@
         "line": null,
         "kind": "junk_value_api",
         "declaration": "FrustrationFreeGaps.comb_entangled_d5_gap_certificate",
-        "details": [
-          "Real.sqrt"
-        ],
-        "source": "kernel"
-      },
-      {
-        "file": "Challenge",
-        "line": null,
-        "kind": "division_operator",
-        "declaration": "FrustrationFreeGaps.comb_threshold_lt_maxDegree",
-        "details": [
-          "HDiv.hDiv",
-          "HDiv.hDiv at Real"
-        ],
-        "source": "kernel"
-      },
-      {
-        "file": "Challenge",
-        "line": null,
-        "kind": "junk_value_api",
-        "declaration": "FrustrationFreeGaps.comb_threshold_lt_maxDegree",
         "details": [
           "Real.sqrt"
         ],
@@ -2271,17 +2154,6 @@
         "file": "Challenge",
         "line": null,
         "kind": "division_operator",
-        "declaration": "FrustrationFreeGaps.heavyHex_threshold_lt_maxDegree",
-        "details": [
-          "HDiv.hDiv",
-          "HDiv.hDiv at Real"
-        ],
-        "source": "kernel"
-      },
-      {
-        "file": "Challenge",
-        "line": null,
-        "kind": "division_operator",
         "declaration": "FrustrationFreeGaps.heisenbergRing_spinWave_eigenstate",
         "details": [
           "HDiv.hDiv",
@@ -2305,17 +2177,6 @@
         "line": null,
         "kind": "division_operator",
         "declaration": "FrustrationFreeGaps.lieb_entangled_d6_gap_certificate",
-        "details": [
-          "HDiv.hDiv",
-          "HDiv.hDiv at Real"
-        ],
-        "source": "kernel"
-      },
-      {
-        "file": "Challenge",
-        "line": null,
-        "kind": "division_operator",
-        "declaration": "FrustrationFreeGaps.lieb_threshold_lt_maxDegree",
         "details": [
           "HDiv.hDiv",
           "HDiv.hDiv at Real"
@@ -2393,17 +2254,6 @@
         "declaration": "FrustrationFreeGaps.optimal_four_site_ring_sharp_bound",
         "details": [
           "Real.sqrt"
-        ],
-        "source": "kernel"
-      },
-      {
-        "file": "Challenge",
-        "line": null,
-        "kind": "division_operator",
-        "declaration": "FrustrationFreeGaps.optimal_four_site_threshold_lt_gosset_mozgunov",
-        "details": [
-          "HDiv.hDiv",
-          "HDiv.hDiv at Real"
         ],
         "source": "kernel"
       },

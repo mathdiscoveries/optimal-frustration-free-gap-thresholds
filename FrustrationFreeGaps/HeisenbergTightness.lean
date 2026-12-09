@@ -20,7 +20,7 @@ Establishes:
 1. Unified rank-one ferromagnetic `q`-deformed XXZ kink projector properties on `(ℂ^2)^⊗m` (`IsOrthoProj`, disjoint-bond
    commutativity, frustration-freeness, Temperley–Lieb identities, and the 4-square exact open
    4-site spectral gap `1 - √2 q / (1 + q^2)` for all `q > 0`).
-2. **Theorem 1(d) sharpness counterexample (`periodic_ring_four_heisenberg_not_loewnerGe`):**
+2. **Theorem 1(e) sharpness counterexample (`periodic_ring_four_heisenberg_not_loewnerGe`):**
    Explicit failure of `(H_4^∘)^2 ⪰ ∑_{i=0}^3 M(h_i, h_{i+1}, h_{i+2})` on the 4-qubit Heisenberg ring.
 3. **Theorem 3 (`heisenbergOpenFour_hasExactSpectralGap`, `heisenbergRing_spinWave_eigenstate`,
    `heisenberg_four_site_threshold_tight`):**
@@ -301,7 +301,7 @@ theorem pvbsBondProj_mulVec_ferro {m : ℕ} (q : ℝ) {i j : Fin m} (hij : i ≠
     subst h1; cases h2
   simp [Pi.single_eq_of_ne h01, Pi.single_eq_of_ne h10]
 
-/-- Every rank-one `q`-XXZ kink periodic ring (`m ≥ 2`) is frustration-free, with `|0⟩^⊗m` and `|1⟩^⊗m` in its
+/-- Every ferromagnetic `q`-XXZ kink periodic ring with rank-one two-site interactions (`m ≥ 2`) is frustration-free, with `|0⟩^⊗m` and `|1⟩^⊗m` in its
 common ground space. -/
 theorem pvbsRing_isFrustrationFree {m : ℕ} [NeZero m] (hm2 : 2 ≤ m) (q : ℝ) :
     IsFrustrationFree (fun i : Fin m => pvbsBondProj m q i (cycStep 1 i)) := by
@@ -900,7 +900,7 @@ theorem pvbsOpenFour_hasExactSpectralGap {q : ℝ} (hq : 0 < q) :
   have horth1 := orthog_ker_of_eigenvalue_ne_zero hH4_psd.isHermitian (ne_of_gt hγ_pos) heig1
   exact ⟨hH4_psd, hH4_gap, hψ0, ⟨ψ₁, hψ1_ne, horth1, heig1⟩⟩
 
-/-! ## 3. Theorem 1(d) Counterexample at `m = 4` & Theorem 3 Heisenberg Tightness -/
+/-! ## 3. Theorem 1(e) Counterexample at `m = 4` & Theorem 3 Heisenberg Tightness -/
 
 /-- **Theorem 1e (Sharpness of `m ≥ 5` on the 4-Qubit Heisenberg Ring):**
 For the 4-qubit Heisenberg singlet ring `h_i = heisenbergBondProj 4 i (cycStep 1 i)`,
@@ -1333,7 +1333,7 @@ theorem heisenbergRing_spinWave_eigenstate {m : ℕ} [NeZero m] (hm3 : 3 ≤ m) 
   intro γ hlt
   exact not_hasOperatorGap_of_eigenvalue_lt hψ_ne heig hlam_pos hlt
 
-/-- Every contiguous 3-bond window on a rank-one `q`-XXZ kink periodic ring (`m ≥ 5`, `q > 0`) inherits the
+/-- Every contiguous 3-bond window on a ferromagnetic `q`-XXZ kink periodic ring (rank-one two-site interactions, `m ≥ 5`, `q > 0`) inherits the
 4-site open operator gap `1 - √2 q / (1 + q^2)`. -/
 theorem pvbsRing_three_bond_window_gap {m : ℕ} [NeZero m] (hm5 : 5 ≤ m) {q : ℝ} (hq : 0 < q)
     (i : Fin m) :

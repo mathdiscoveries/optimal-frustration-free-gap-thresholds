@@ -103,7 +103,7 @@ noncomputable def fourSiteSharpCoeff (ε₄ : ℝ) : ℝ :=
 noncomputable def fourSiteRationalCoeff (ε₄ : ℝ) : ℝ :=
   (1 - 2 * (1 - ε₄) ^ 2) / 6
 
-/-! ## 3. Spin-1/2 Rank-One Ferromagnetic q-XXZ Kink and Heisenberg Singlet Chains (Theorems 3 & 7) -/
+/-! ## 3. Spin-1/2 Ferromagnetic q-XXZ Kink (Rank-One Bonds) and Heisenberg Singlet Chains (Theorems 3 & 7) -/
 
 /-- Computational basis configurations `(Fin m → Bool)` of an `m`-qubit spin-1/2 system `(ℂ^2)^⊗m`. -/
 abbrev SpinChainState (m : ℕ) : Type := Fin m → Bool
@@ -124,13 +124,13 @@ noncomputable def pvbsBondProj (m : ℕ) (q : ℝ) (i j : Fin m) :
       (((pvbsBondAmp q i j σ * pvbsBondAmp q i j τ) / (1 + q ^ 2) : ℝ) : ℂ)
     else 0
 
-/-- Open 4-site rank-one ferromagnetic `q`-XXZ kink Hamiltonian
+/-- Open 4-site ferromagnetic `q`-XXZ kink Hamiltonian (rank-one two-site interactions)
 `H_4(q) = h_{0,1}(q) + h_{1,2}(q) + h_{2,3}(q)` on `(ℂ^2)^⊗4`. -/
 noncomputable def pvbsOpenFourHam (q : ℝ) :
     Matrix (SpinChainState 4) (SpinChainState 4) ℂ :=
   pvbsBondProj 4 q 0 1 + pvbsBondProj 4 q 1 2 + pvbsBondProj 4 q 2 3
 
-/-- Periodic `m`-site rank-one ferromagnetic `q`-XXZ kink ring Hamiltonian
+/-- Periodic `m`-site ferromagnetic `q`-XXZ kink ring Hamiltonian (rank-one two-site interactions)
 `H_m^∘(q) = ∑_{i ∈ Fin m} h_{i, i+1}(q)`. -/
 noncomputable def pvbsRingHam (m : ℕ) [NeZero m] (q : ℝ) :
     Matrix (SpinChainState m) (SpinChainState m) ℂ :=

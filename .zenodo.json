@@ -5,7 +5,7 @@
       "orcid": "0000-0001-6221-9014"
     }
   ],
-  "title": "Optimal Four-Site Spectral Gap Threshold and Kassabov Conflict-Graph Criteria for Frustration-Free Quantum Spin Hamiltonians",
+  "title": "Optimal Four-Site Spectral Gap Threshold for Frustration-Free Spin Rings and Non-Regular Lattice Bounds",
   "description": "Pure-kernel Lean 4 + Mathlib formalization (optimal-frustration-free-gap-thresholds: 28 compared operator/spectral/witness theorems across 7 analytical result groups; carrying Kassabov 2011 over to spin conflict graphs alongside the optimal 4-site threshold 1 - 1/sqrt(2); 0 external compute barriers, 0 sorry outside Challenge.lean, 0 native_decide, standard axioms only). Generated and checked by AI systems. No human mathematician has yet refereed the proof.",
   "upload_type": "software",
   "access_right": "open",
@@ -36,6 +36,11 @@
     },
     {
       "identifier": "10.1007/BF01019721",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1007/BF02099178",
       "relation": "references",
       "resource_type": "publication-article"
     }

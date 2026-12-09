@@ -2,9 +2,9 @@
 version: "v0.4"
 
 project:
-  name: "Optimal Four-Site and Conflict-Graph Spectral Gap Criteria for Frustration-Free Quantum Spin Hamiltonians"
+  name: "Optimal Four-Site Spectral Gap Threshold for Frustration-Free Spin Rings and Non-Regular Lattice Bounds"
   description: >-
-    For frustration-free projection Hamiltonians, Lean 4 and Mathlib prove 28 compared theorems across seven analytical results with zero external compute certificates: a translation-free four-site periodic ring decomposition for m >= 5 (positive semidefinite when projections commute at cyclic distance >= 2), exact equality at m = 5, and a four-qubit wrap-around counterexample; the optimal four-site local gap threshold 1 - 1/sqrt(2) via a four-term rational sum-of-squares congruence lowering Gosset and Mozgunov's 3/10 threshold without translation invariance; open q > 0 rank-one ferromagnetic q-XXZ kink gaps and periodic spin-wave tightness of 1 - 1/sqrt(2); a weighted two-projector one-square positivity inequality for c in [0, 1] and t > 0; Collatz-Wielandt and spectral-radius conflict-graph gap bounds and rank-one Gram tightness on finite graphs (adapting Kassabov (2011) Theorems 1.2, 5.1, and Remark 5.2), lowering maximum-degree thresholds on Lieb (3/4 vs. 5/6), heavy-hex (2/3 vs. 3/4), and periodic comb ((5 - sqrt(5))/4 vs. 3/4) lattices; and gap certificates for q = 7/8 ferromagnetic XXZ kink rings and excited qudit witnesses. Companion archive: https://mathdiscoveries.org/results/optimal-frustration-free-gap-thresholds
+    For frustration-free projection Hamiltonians, Lean 4 and Mathlib prove 28 compared theorems across seven analytical results with zero external compute certificates: a translation-free four-site periodic ring decomposition for m >= 5 (positive semidefinite when projections commute at cyclic distance >= 2), exact equality at m = 5, and a four-qubit wrap-around counterexample; the optimal four-site local gap threshold 1 - 1/sqrt(2) via a four-term rational sum-of-squares congruence lowering Gosset and Mozgunov's 3/10 threshold without translation invariance; open q > 0 ferromagnetic q-XXZ kink gaps (rank-one two-site interactions) and periodic spin-wave tightness of 1 - 1/sqrt(2); a weighted two-projector one-square positivity inequality for c in [0, 1] and t > 0; Collatz-Wielandt and spectral-radius conflict-graph gap bounds and rank-one Gram tightness on finite graphs (adapting Kassabov (2011) and Feshchenko (2020)), improving maximum-degree thresholds on Lieb, heavy-hex, and periodic comb lattices; and gap certificates for q = 7/8 ferromagnetic XXZ kink rings and excited qudit witnesses. Companion archive: https://mathdiscoveries.org/results/optimal-frustration-free-gap-thresholds
   authors:
     - "Tyler B. Hughes"
   license: "Apache-2.0"
@@ -16,7 +16,7 @@ classification:
   msc2020: ["82B10", "81V70", "47A63", "81Q10", "05C50"]
 
 sources:
-  - title: "Optimal Four-Site and Conflict-Graph Spectral Gap Criteria for Frustration-Free Quantum Spin Hamiltonians"
+  - title: "Optimal Four-Site Spectral Gap Threshold for Frustration-Free Spin Rings and Non-Regular Lattice Bounds"
     authors:
       - "Tyler B. Hughes"
     id: "https://doi.org/10.5281/zenodo.24825280"
@@ -24,7 +24,7 @@ sources:
     location: "https://doi.org/10.5281/zenodo.24825280"
     relationship: formalizes
     author_endorsement: participated
-    note: "Companion preprint (https://mathdiscoveries.org/results/optimal-frustration-free-gap-thresholds). The Lean package formalizes all 7 of 7 named theorems (28 compared operator/spectral/witness theorems, 100%) in pure-kernel Lean 4 with zero external compute certificates. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+    note: "Companion preprint (version 3; https://mathdiscoveries.org/results/optimal-frustration-free-gap-thresholds, Zenodo concept DOI https://doi.org/10.5281/zenodo.24825280). The Lean package formalizes all 7 of 7 named theorems (28 compared operator/spectral/witness theorems: 15 main and 13 supporting, 100%) in pure-kernel Lean 4 with zero external compute certificates. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
   - title: "Subspace arrangements and property T"
     authors:
       - "Martin Kassabov"
@@ -33,7 +33,16 @@ sources:
     location: "https://doi.org/10.4171/ggd/134"
     relationship: adapts
     author_endorsement: n/a
-    note: "Kassabov (2011), Groups, Geometry, and Dynamics 5, 445-477 (arXiv:0911.1983v2); primary antecedent for Theorems 4-6: Theorems 1.2 and 5.1 establish the Hilbert-space Friedrichs-angle / spectral-radius intersection bound when A > 0, and Remark 5.2 gives the negative-inner-product unit-normal Gram tight construction adapted into frustration-free quantum spin conflict graphs."
+    note: "Kassabov (2011), Groups, Geometry, and Dynamics 5, 445-477 (arXiv:0911.1983v2); primary antecedent for Theorems 4-6: Theorems 1.2 and 5.1 establish the Hilbert-space Friedrichs-angle / spectral-radius intersection bound when I - A_c > 0 (where A_c is the zero-diagonal weighted cosine/adjacency matrix), and Remark 5.2 gives the negative-inner-product unit-normal Gram tight construction adapted into frustration-free quantum spin conflict graphs."
+  - title: "When is the sum of closed subspaces of a Hilbert space closed?"
+    authors:
+      - "Ivan Feshchenko"
+    id: "arXiv:2012.08688"
+    type: paper
+    location: "https://arxiv.org/abs/2012.08688"
+    relationship: adapts
+    author_endorsement: n/a
+    note: "Feshchenko (2020), arXiv:2012.08688v1; proof of Theorem 2.3 (Section 3.2, eq. (3.2)) constructs unit normals for the positive-definite Gram matrix I - alpha*E = I - c*A, rank-one orthogonal projections onto those lines, and the eigenvector combination of squared norm 1 - alpha = 1 - c*mu, serving alongside Kassabov (2011) as a direct finite-Gram antecedent for Theorem 6 (gram_conflict_graph_tightness)."
   - title: "Energy gaps and elementary excitations for certain VBS-quantum antiferromagnets"
     authors:
       - "Stefan Knabe"
@@ -42,7 +51,18 @@ sources:
     location: "https://doi.org/10.1007/BF01019721"
     relationship: background
     author_endorsement: n/a
-    note: "Knabe (1988), Journal of Statistical Physics 52, 627-638; establishes the unweighted periodic 1D finite-size gap threshold 1/(n-1) (1/3 at n = 4)."
+    note: "Knabe (1988), Journal of Statistical Physics 52, 627-638; establishes the unweighted periodic 1D finite-size gap threshold 1/(n-1) (1/3 at n = 4). At n = 3 (Delta_m >= 2*eps_3 - 1 for m > 3), combining Knabe with Koma and Nachtergaele (1997) Proposition 2 (eps_3 = 1 - q/(1+q^2) = 57/113 at q = 7/8) already certifies Delta_m >= 1/113 on the periodic q = 7/8 XXZ ring, serving as a direct antecedent for Theorem 7(1b) / pvbs_seven_eighths_ring_gap_certificate (whose contribution is demonstrating the translation-free four-site criterion on this known gapped family)."
+  - title: "Finitely correlated states on quantum spin chains"
+    authors:
+      - "Mark Fannes"
+      - "Bruno Nachtergaele"
+      - "Reinhard F. Werner"
+    id: "doi:10.1007/BF02099178"
+    type: paper
+    location: "https://doi.org/10.1007/BF02099178"
+    relationship: background
+    author_endorsement: n/a
+    note: "Fannes, Nachtergaele, and Werner (1992), Communications in Mathematical Physics 144, 443-490 (doi:10.1007/BF02099178); supplies the unweighted two-projection anticommutator input bound with c = ||PQ - P ^ Q|| (cited as Lemma 6.3 in Hunter-Jones and Lemm 2025, arXiv:2509.22438, eq. (24)). At t = 1, Theorem 4(b) (two_projector_weighted_posSemidef) has identical premise and conclusion; its role is propagating any pair-gap bound (P+Q)^2 >= (1-c)(P+Q) to arbitrary positive weights t > 0."
   - title: "The spectral gap of the ferromagnetic XXZ chain"
     authors:
       - "Tohru Koma"
@@ -62,7 +82,7 @@ sources:
     location: "https://arxiv.org/abs/1512.00088"
     relationship: background
     author_endorsement: n/a
-    note: "Gosset and Mozgunov (2016), Journal of Mathematical Physics 57, 091901 (doi:10.1063/1.4962337); proves the periodic translation-invariant 1D local gap threshold 6/(n(n+1)) (3/10 at n = 4 for m > 8)."
+    note: "Gosset and Mozgunov (2016), Journal of Mathematical Physics 57, 091901 (doi:10.1063/1.4962337); Theorem 3 proves the periodic translation-invariant 1D local gap threshold 6/(n(n+1)) (3/10 at n = 4 for m > 8), and p. 6 immediately following Theorem 3 introduces the gapless Heisenberg singlet-chain obstruction with open-chain gap 1 - cos(pi/n) (1 - 1/sqrt(2) at n = 4), serving as primary antecedent for heisenberg_four_site_threshold_tight."
   - title: "Spectral gaps of frustration-free spin systems with boundary"
     authors:
       - "Marius Lemm"
@@ -82,12 +102,12 @@ sources:
     location: "https://arxiv.org/abs/2509.22438"
     relationship: background
     author_endorsement: n/a
-    note: "Hunter-Jones and Lemm (2025), arXiv:2509.22438; Proposition 3.1 establishes the maximum-degree pairwise gap threshold 1 - 1/(2 k_max - 2) on bounded-degree graphs."
+    note: "Hunter-Jones and Lemm (2025), arXiv:2509.22438; Proposition 3.1 eq. (14) establishes the maximum-degree pairwise gap threshold 1 - 1/(2 k_max - 2) on bounded-degree graphs, while its intermediate per-bond degree step eqs. (15)-(16) yields 1 - (1 - gamma_2)(d_u + d_v - 2) (matching 3*gamma_2 - 2 on heavy-hex and 4*gamma_2 - 3 on Lieb in the physical vertex-incidence setting, distinct from our weighted Collatz-Wielandt comb bound (5 - sqrt(5))/4 and abstract conflict-graph projection theorem)."
 
 related_formalizations: []
 
 status:
-  scope: "Lean 4 + Mathlib formalization across 11 .lean source files in the package (9 in the FrustrationFreeGaps library plus Challenge.lean and Solution.lean), exposing 28 compared operator/spectral/witness theorems across Challenge.lean / Solution.lean / comparator.json (4 closed scalar threshold-comparison checks remain proved as internal library helper lemmas and are excluded from the compared count), 132 type-checked public library declarations in FrustrationFreeGaps/Verify.lean (124 with #print axioms reports; the other 8 are type abbreviations), and 106 public Sanity theorems (zero sorry outside Challenge.lean, zero native_decide, standard axioms only; Palomar submission is pending). Proves all 7 of 7 named theorems (100%) in pure-kernel Lean 4 with zero external compute certificates."
+  scope: "Lean 4 + Mathlib formalization across 11 .lean source files in the package (9 in the FrustrationFreeGaps library plus Challenge.lean and Solution.lean), exposing 28 compared operator/spectral/witness theorems (15 main and 13 supporting) across Challenge.lean / Solution.lean / comparator.json (4 closed scalar threshold-comparison checks remain proved as internal library helper lemmas and are excluded from the compared count), 132 type-checked public library declarations in FrustrationFreeGaps/Verify.lean (124 with #print axioms reports; the other 8 are type abbreviations), and 106 public Sanity theorems plus 1 private helper (zero sorry in Solution.lean and the proved library while Challenge.lean intentionally holds 28 sorry specification stubs, zero native_decide, standard axioms only; packaged for the Palomar Registry). Proves all 7 of 7 named theorems (100%) in pure-kernel Lean 4 with zero external compute certificates."
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Quot.sound", "Classical.choice"]
@@ -97,23 +117,23 @@ automation:
     - method: agent
       models: []
       framework: "AI systems"
-      tool_setup: "AI systems."
+      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with the Lean 4 kernel (lake build, FrustrationFreeGaps/Verify.lean) and Comparator configuration for Palomar submission; individual AI model versions and session logs are unrecorded in this archive."
       cost:
         wall_time: "not tracked"
         spend_usd: "not tracked"
         hardware: "cloud and local machines"
-      prompting_notes: "Goal-directed mathematical discovery and Lean 4 formalization."
+      prompting_notes: "The human author (Tyler B. Hughes) selected the problem scope, built and operated the automated workflow, and curated the published repository; automated AI systems carried out mathematical discovery, proof drafting, Lean 4 formalization, and statement-fidelity checks, while mechanical proof checking is performed by the Lean 4 kernel and the Palomar submission pipeline."
   spend_usd: "not tracked"
-  notes: "Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+  notes: "Generated and checked by AI systems. Role split: the human author (Tyler B. Hughes) defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (lake build and FrustrationFreeGaps/Verify.lean axiom checks) and the Palomar submission pipeline handle mechanical proof checking. Specific AI model names, versions, and prompt transcripts are unrecorded in this repository (models: []). No human mathematician has yet refereed the proof."
 
 fidelity:
-  divergences: "None across all 7 named theorems (Theorems 1-7, 28 compared operator/spectral/witness theorems); 4 closed scalar threshold-comparison checks remain internal library helpers outside comparator.json; zero external compute certificates and zero open-problem conditionals remain (BARRIERS.md)."
+  divergences: "None across all 7 named theorems (Theorems 1-7, 28 compared operator/spectral/witness theorems: 15 main and 13 supporting); 4 closed scalar threshold-comparison checks remain internal library helpers outside comparator.json; zero external compute certificates and zero open-problem conditionals remain (BARRIERS.md)."
 
 review:
   status: agent-reviewed
   reviewers:
-    - "AI review systems"
-  notes: "Across 11 .lean source files in the package, exposes 28 compared operator/spectral/witness theorems across Challenge.lean / Solution.lean / comparator.json (excluding 4 closed scalar arithmetic helpers that remain proved in the library), 132 type-checked public library declarations in FrustrationFreeGaps/Verify.lean (124 with #print axioms reports; the other 8 are type abbreviations), and 106 public Sanity theorems (zero sorry outside Challenge.lean, zero native_decide, standard axioms only, zero external compute barriers); Palomar submission and independent registry verification are pending. No human mathematician has yet refereed the proof."
+    - "AI systems (automated statement-fidelity assessment)"
+  notes: "Checked mechanically via the pinned Lean 4.35 kernel receipt and FrustrationFreeGaps/Verify.lean (124 declarations with #print axioms reports among 132 type-checked public library declarations; 28 compared operator/spectral/witness theorems — 15 main and 13 supporting — across Challenge.lean / Solution.lean / comparator.json; 106 public Sanity theorems comprising 20 non-vacuity witnesses, 43 affirmative tests, and 43 negative tests, plus 1 private helper; zero sorry in Solution.lean and the proved library while Challenge.lean intentionally holds 28 sorry specification stubs, zero native_decide, standard axioms {propext, Classical.choice, Quot.sound} only, zero external compute barriers). Beyond mechanical Lean and axiom checking, an automated statement-fidelity assessment examined the 28 formal theorem statements, definitions, 20 non-vacuity witnesses, domain and quantifier guards, and 48 footgun sign-offs by mapping and comparing them against their informal mathematical statements across 28 of 28 claims; the pinned FrustrationFreeGaps/fidelity.json records the claim-mapping ledger, witness references, and sign-offs (internal auditor session entries and raw verdicts are omitted from the public export). No completed Comparator report is pinned in this repository; mechanical Lean checking and automated editorial review are performed in the Palomar submission pipeline (v1 registered as PALOMAR-2026-12-04-000078). No human mathematician has yet refereed the proof."
 
 alignment:
   namespace: "FrustrationFreeGaps"
@@ -139,7 +159,7 @@ alignment:
     - name: "optimal_four_site_ring_rational_bound"
       informal: "Theorem 2(f): for m >= 5, orthogonal projections h_i commuting whenever cyclicDist i j >= 2, optimalFourSiteThreshold < eps_4 <= 1, and HasOperatorGap (h_i + h_{i+1} + h_{i+2}) eps_4 on every cyclic triple, g_rat = 1/2 - (1 - eps_4)^2 satisfies 0 < g_rat, g_rat <= (9 - 3*sqrt(16*(1 - eps_4)^2 + 1))/8, and HasOperatorGap (periodicRingHam h) g_rat."
     - name: "pvbsOpenFour_hasExactSpectralGap"
-      informal: "For real q > 0, the open 4-qubit rank-one ferromagnetic q-XXZ kink Hamiltonian pvbsOpenFourHam q has exact spectral gap 1 - sqrt(2)*q/(1 + q^2) above a nontrivial zero ground space."
+      informal: "For real q > 0, the open 4-qubit ferromagnetic q-XXZ kink Hamiltonian with rank-one two-site interactions pvbsOpenFourHam q has exact spectral gap 1 - sqrt(2)*q/(1 + q^2) above a nontrivial zero ground space."
     - name: "heisenbergOpenFour_hasExactSpectralGap"
       informal: "Theorem 3(1): exact open 4-qubit Heisenberg singlet spectral gap optimalFourSiteThreshold = 1 - 1/sqrt(2)."
     - name: "heisenbergRing_spinWave_eigenstate"
@@ -163,9 +183,9 @@ alignment:
     - name: "gram_conflict_graph_tightness"
       informal: "Theorem 6: for every finite loopless symmetric conflict graph with an edge, largest adjacency eigenvalue mu, and 0 < c < 1/mu, mu >= 1 and some frustration-free family of trace-1 orthogonal projections on Option E with zero non-edge products attains exact pair gap 1 - c on edges and exact global gap 1 - c*mu."
     - name: "pvbs_seven_eighths_open_four_exact_gap"
-      informal: "Theorem 7(1a): exact open 4-qubit rank-one ferromagnetic q-XXZ kink gap 1 - 56*sqrt(2)/113 at q = 7/8, with optimalFourSiteThreshold < 1 - 56*sqrt(2)/113 < 3/10 < 1/3."
+      informal: "Theorem 7(1a): exact open 4-qubit ferromagnetic q-XXZ kink gap (rank-one two-site interactions) 1 - 56*sqrt(2)/113 at q = 7/8, with optimalFourSiteThreshold < 1 - 56*sqrt(2)/113 < 3/10 < 1/3."
     - name: "pvbs_seven_eighths_ring_gap_certificate"
-      informal: "Theorem 7(1b): for m >= 5, the q = 7/8 rank-one ferromagnetic q-XXZ kink ring pvbsRingHam m (7/8) is frustration-free, 0 < 225/25538 <= 9*(113 - sqrt(12569))/904, and both constants are operator-gap lower bounds for pvbsRingHam m (7/8)."
+      informal: "Theorem 7(1b): for m >= 5, the q = 7/8 ferromagnetic q-XXZ kink ring with rank-one two-site interactions pvbsRingHam m (7/8) is frustration-free, 0 < 225/25538 <= 9*(113 - sqrt(12569))/904, and both constants are operator-gap lower bounds for pvbsRingHam m (7/8)."
     - name: "entangledExcited_incident_hasExactSpectralGap"
       informal: "Theorem 7(2-core): for d >= 3 on any finite vertex set and simple loop-free bond family, any two vertex-sharing bonds have exact pairwise spectral gap 1 - 1/(d - 1)."
     - name: "heavyHex_entangled_d5_gap_certificate"

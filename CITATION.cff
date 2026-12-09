@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 type: software
 message: "If you use this Lean 4 formalization package, please cite it using the metadata below."
-title: "Optimal Four-Site and Conflict-Graph Spectral Gap Criteria for Frustration-Free Quantum Spin Hamiltonians"
+title: "Optimal Four-Site Spectral Gap Threshold for Frustration-Free Spin Rings and Non-Regular Lattice Bounds"
 authors:
   - family-names: "Hughes"
     given-names: "Tyler B."
