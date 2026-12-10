@@ -77,8 +77,8 @@ theorem pvbs_seven_eighths_open_four_exact_gap :
 
 /-- **Theorem 7(1b) (Uniform Periodic Ring Spectral Gap Certificate at `q = 7 / 8` for All `m ≥ 5`):**
 For every ring length `m ≥ 5`, the spin-1/2 `q = 7 / 8` ferromagnetic `q`-XXZ kink periodic ring with rank-one two-site interactions
-(`pvbsRingHam m (7 / 8)`) is frustration-free (via `|0⟩^⊗m`) and satisfies both the sharp operator-gap bound
-`9(113 - √12569) / 904` and the rational operator-gap bound `225 / 25538 > 0`. -/
+(`pvbsRingHam m (7 / 8)`) is frustration-free (via `|0⟩^⊗m`) and satisfies both the explicit radical operator-gap lower bound
+`9(113 - √12569) / 904` and the explicit rational operator-gap lower bound `225 / 25538 > 0`. -/
 theorem pvbs_seven_eighths_ring_gap_certificate {m : ℕ} [NeZero m] (hm5 : 5 ≤ m) :
     IsFrustrationFree (fun i : Fin m => pvbsBondProj m (7 / 8) i (cycStep 1 i)) ∧
       0 < (225 : ℝ) / 25538 ∧

@@ -96,7 +96,8 @@ def periodicRingHam {m : ℕ} {idx : Type} [Fintype idx] [DecidableEq idx]
 noncomputable def optimalFourSiteThreshold : ℝ :=
   1 - 1 / Real.sqrt 2
 
-/-- Sharp four-site local multiplier `c*(ε₄) = (3 - √(16(1 - ε₄)^2 + 1)) / 8`. -/
+/-- Explicit radical four-site local multiplier `c*(ε₄) = (3 - √(16(1 - ε₄)^2 + 1)) / 8`
+from the four-term SOS congruence (identifier retained for API stability). -/
 noncomputable def fourSiteSharpCoeff (ε₄ : ℝ) : ℝ :=
   (3 - Real.sqrt (16 * (1 - ε₄) ^ 2 + 1)) / 8
 
@@ -334,14 +335,14 @@ theorem periodic_ring_four_heisenberg_not_loewnerGe :
       ¬ loewnerGe (periodicRingHam h * periodicRingHam h)
           (∑ i : Fin 4, taperedTripleOp (h i) (h (cycStep 1 i)) (h (cycStep 2 i))) := by sorry
 
--- C07: Theorem 2(b) — Positivity and Ordering of Rational and Sharp Four-Site Multipliers
+-- C07: Theorem 2(b) — Positivity and Ordering of Rational and Radical Four-Site Multipliers
 theorem fourSiteRationalCoeff_le_sharp {ε₄ : ℝ}
     (hlo : optimalFourSiteThreshold < ε₄) (hhi : ε₄ ≤ 1) :
     0 < fourSiteRationalCoeff ε₄ ∧
       fourSiteRationalCoeff ε₄ ≤ fourSiteSharpCoeff ε₄ ∧
       fourSiteSharpCoeff ε₄ ≤ 1 / 4 := by sorry
 
--- C08: Theorem 2(c) — Sharp Local Three-Bond Operator Inequality via SOS Congruence
+-- C08: Theorem 2(c) — Explicit Radical Local Three-Bond Operator Inequality via SOS Congruence
 theorem optimal_four_site_local_sharp_bound
     {idx : Type} [Fintype idx] [DecidableEq idx]
     (h₁ h₂ h₃ : Matrix idx idx ℂ)
@@ -361,7 +362,8 @@ theorem optimal_four_site_local_rational_bound
     (hgap : HasOperatorGap (h₁ + h₂ + h₃) ε₄) :
     loewnerGe (taperedTripleOp h₁ h₂ h₃) ((fourSiteRationalCoeff ε₄ : ℂ) • (h₁ + h₂ + h₃)) := by sorry
 
--- C10: Theorem 2(e) — Sharp Periodic Ring Spectral Gap Bound for All m ≥ 5
+-- C10: Theorem 2(e) — Explicit Radical Periodic Ring Spectral Gap Lower Bound for All m ≥ 5
+-- (explicit lower bound, not globally sharp: e.g. equals 3/4 at ε₄ = 1; threshold 1 - 1/√2 is optimal by Theorem 3)
 theorem optimal_four_site_ring_sharp_bound {m : ℕ} [NeZero m] (hm5 : 5 ≤ m)
     {idx : Type} [Fintype idx] [DecidableEq idx]
     (h : Fin m → Matrix idx idx ℂ)

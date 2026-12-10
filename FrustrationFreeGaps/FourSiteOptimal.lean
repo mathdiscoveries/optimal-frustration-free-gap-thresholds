@@ -222,9 +222,10 @@ theorem comm_proj_idempotents {idx : Type} [Fintype idx] [DecidableEq idx]
     try module
   }
 
-/-- **Theorem 2(1a) (Sharp Local Four-Site Operator Inequality):**
+/-- **Theorem 2(1a) (Explicit Radical Local Four-Site Operator Inequality):**
 For any orthogonal projections `h₁, h₂, h₃ ∈ M_idx(ℂ)` with `h₁ h₃ = h₃ h₁`, if `H₄ = h₁ + h₂ + h₃`
-satisfies `H₄^2 ⪰ ε₄ H₄` with `ε₄ ∈ (1 - 1/√2, 1]`, then `M(h₁, h₂, h₃) ⪰ c*(ε₄) H₄`. -/
+satisfies `H₄^2 ⪰ ε₄ H₄` with `ε₄ ∈ (1 - 1/√2, 1]`, then `M(h₁, h₂, h₃) ⪰ c*(ε₄) H₄`
+(where `c*(ε₄) = fourSiteSharpCoeff ε₄` is the radical multiplier from the four-term SOS congruence). -/
 theorem optimal_four_site_local_sharp_bound
     {idx : Type} [Fintype idx] [DecidableEq idx]
     (h₁ h₂ h₃ : Matrix idx idx ℂ)
@@ -550,11 +551,14 @@ theorem optimal_four_site_local_rational_bound
 
 /-! ## 3. Global Translation-Free Periodic Ring Bounds (`m ≥ 5`) -/
 
-/-- **Theorem 2(2a) (Sharp Global Periodic Ring Spectral Gap Criterion):**
+/-- **Theorem 2(2a) (Explicit Radical Periodic Ring Spectral Gap Lower Bound):**
 For any `m ≥ 5` and any orthogonal projections `h : Fin m → M_idx(ℂ)` commuting at cyclic distance
 `d_m(i, j) ≥ 2` (without translation invariance), if every 3-bond window `h_i + h_{i+1} + h_{i+2}`
 satisfies `HasOperatorGap _ ε₄` with `ε₄ ∈ (1 - 1/√2, 1]`, then
-`HasOperatorGap (periodicRingHam h) ((9 - 3√(16(1 - ε₄)^2 + 1)) / 8)` and the gap bound is strictly positive. -/
+`HasOperatorGap (periodicRingHam h) ((9 - 3√(16(1 - ε₄)^2 + 1)) / 8)` and this explicit lower bound
+is strictly positive. Note: this formula is an explicit lower bound rather than globally sharp across
+`(1 - 1/√2, 1]` (e.g. at `ε₄ = 1` it evaluates to `3/4` while direct summation gives `1`); optimality
+of the threshold `1 - 1/√2` itself is proved in `HeisenbergTightness.lean` (Theorem 3). -/
 theorem optimal_four_site_ring_sharp_bound {m : ℕ} [NeZero m] (hm5 : 5 ≤ m)
     {idx : Type} [Fintype idx] [DecidableEq idx]
     (h : Fin m → Matrix idx idx ℂ)

@@ -95,7 +95,8 @@ def periodicRingHam {m : ℕ} {idx : Type} [Fintype idx] [DecidableEq idx]
 noncomputable def optimalFourSiteThreshold : ℝ :=
   1 - 1 / Real.sqrt 2
 
-/-- Sharp four-site local multiplier `c*(ε₄) = (3 - √(16(1 - ε₄)^2 + 1)) / 8`. -/
+/-- Explicit radical four-site local multiplier `c*(ε₄) = (3 - √(16(1 - ε₄)^2 + 1)) / 8`
+from the four-term SOS congruence (identifier retained for API stability). -/
 noncomputable def fourSiteSharpCoeff (ε₄ : ℝ) : ℝ :=
   (3 - Real.sqrt (16 * (1 - ε₄) ^ 2 + 1)) / 8
 
