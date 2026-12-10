@@ -6,7 +6,7 @@
     }
   ],
   "title": "Optimal Four-Site Spectral Gap Threshold for Frustration-Free Spin Rings and Non-Regular Lattice Bounds",
-  "description": "Pure-kernel Lean 4 + Mathlib formalization (optimal-frustration-free-gap-thresholds: 28 compared operator/spectral/witness theorems across 7 analytical result groups; carrying Kassabov 2011 over to spin conflict graphs alongside the optimal 4-site threshold 1 - 1/sqrt(2); 0 external compute barriers, 0 sorry outside Challenge.lean, 0 native_decide, standard axioms only). Generated and checked by AI systems. No human mathematician has yet refereed the proof.",
+  "description": "Pure-kernel Lean 4 + Mathlib formalization (optimal-frustration-free-gap-thresholds: 28 compared operator/spectral/witness theorems across 7 analytical result groups; carrying Kassabov 2011 over to spin conflict graphs alongside the optimal 4-site threshold 1 - 1/sqrt(2); 0 external compute barriers; Solution.lean and the proved FrustrationFreeGaps library have 0 sorry, 0 native_decide, and depend on standard Lean axioms {propext, Classical.choice, Quot.sound} only, while Challenge.lean holds 28 sorry specification stubs). Generated and checked by AI systems. No human mathematician has yet refereed the proof.",
   "upload_type": "software",
   "access_right": "open",
   "license": "apache-2.0",
