@@ -29,11 +29,14 @@ Establishes:
    `entangledExcitedGraph_isFrustrationFree`, `entangledExcited_incident_hasExactSpectralGap`,
    `heavyHex_entangled_d5_gap_certificate`, `comb_entangled_d5_gap_certificate`,
    `lieb_entangled_d6_gap_certificate`):**
-   Maximally entangled excited-subspace qudit witness constructions `H_G^(d)` (`d ≥ 3`) are certified
-   frustration-free via `|0⟩^⊗V` (`entangledExcitedGraph_isFrustrationFree`), have exact incident-edge
-   pairwise gap `1 - 1 / (d - 1)`, and via Theorem 5 satisfy positive global operator-gap bounds on 2D heavy-hex
-   (`d = 5`, `≥ 1/4`), 1D periodic comb (`d = 5`, `≥ (3 - √5)/4`), and 2D Lieb (`d = 6`, `≥ 1/5`) lattices
-   at parameters where maximum-degree criteria give zero or negative bounds.
+   On finite loop-free graphs (`∀ e, src e ≠ dst e`), the maximally entangled excited-subspace qudit
+   witness constructions `H_G^(d)` are certified frustration-free via `|0⟩^⊗V` (`d ≥ 2`,
+   `entangledExcitedGraph_isFrustrationFree`); when the graph is also simple (no parallel edges
+   between the same unordered pair of vertices) and `d ≥ 3`, every pair of incident edges has exact
+   pairwise gap `1 - 1 / (d - 1)` (`entangledExcited_incident_hasExactSpectralGap`), and via
+   Theorem 5 the resulting models satisfy positive global operator-gap bounds on 2D heavy-hex
+   (`d = 5`, `≥ 1/4`), 1D periodic comb (`d = 5`, `≥ (3 - √5)/4`), and 2D Lieb (`d = 6`, `≥ 1/5`)
+   lattices at parameters where maximum-degree criteria give zero or negative bounds.
 -/
 
 public section

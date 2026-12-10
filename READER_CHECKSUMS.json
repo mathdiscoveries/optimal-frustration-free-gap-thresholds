@@ -31,10 +31,10 @@
     },
     {
       "path": "FrustrationFreeGaps/PhysicalModels.lean",
-      "source_sha256": "5d0bd84c5bc45b7d70b191fac3073c1c7212adcb4897e244a7585b46784ac802",
-      "source_lines": 1267,
-      "reader_sha256": "5d0bd84c5bc45b7d70b191fac3073c1c7212adcb4897e244a7585b46784ac802",
-      "reader_lines": 1267,
+      "source_sha256": "63674638ddcb78babfd67c1fadfb2767632b8eb8c5fa24343b069d0d8cb95fca",
+      "source_lines": 1270,
+      "reader_sha256": "63674638ddcb78babfd67c1fadfb2767632b8eb8c5fa24343b069d0d8cb95fca",
+      "reader_lines": 1270,
       "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
       "dossier_sha256": "5179fa46fa0ee9557085005cf77905706d25a8d961d7861dcbf441fee749697b"
     },
@@ -49,18 +49,18 @@
     },
     {
       "path": "FrustrationFreeGaps/fidelity.json",
-      "source_sha256": "05a772c38208876f483fcba87b6d7aa2da8cfc30c5c64e943019530d2bf38591",
+      "source_sha256": "b3a31b43e5f1676d88bf44a0eb9bbde610e47beb81ecd1b9185778362db4644d",
       "source_lines": 1289,
-      "reader_sha256": "fdaee93d7d32374fa13673a7613b4645b980742d4eb45eb31b3550ee630f141e",
+      "reader_sha256": "ed80a7bb12c6d4eae769870191a3f2a70332b1c6e0a4d086220e3505beea5679",
       "reader_lines": 1257,
       "summary": "standalone reader metadata export; shipped source digests recomputed"
     },
     {
       "path": "FrustrationFreeGaps/receipt.json",
-      "source_sha256": "1fbda12c4c769f9eb3205358386bfb9fa08175885b676511b5650b41e3069688",
-      "source_lines": 4262,
-      "reader_sha256": "34d1cc2a5c5f5507ebf9669e6230aad0efd2b883d80d9fa1eaa6daafc9ceaddf",
-      "reader_lines": 4064,
+      "source_sha256": "e41e7263cba9c9282dbba94d203b11d0f82b793e0329746f441440dbfeb66da1",
+      "source_lines": 4211,
+      "reader_sha256": "da967e3de5227a2cc33c1d3cb1d65fd5f9d5f4f06eeccf3c8bb4efa5e5d61d96",
+      "reader_lines": 4010,
       "summary": "standalone reader metadata export"
     },
     {
