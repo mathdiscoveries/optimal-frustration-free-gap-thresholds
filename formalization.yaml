@@ -70,9 +70,9 @@ sources:
     id: "arXiv:cond-mat/9512120"
     type: paper
     location: "https://arxiv.org/abs/cond-mat/9512120"
-    relationship: background
+    relationship: independently-proves
     author_endorsement: n/a
-    note: "Koma and Nachtergaele (1997), Letters in Mathematical Physics 40, 1-16 (arXiv:cond-mat/9512120); establishes the rank-one ferromagnetic q-deformed XXZ kink bond projector onto |01> - q|10> and its open-chain spectral gap."
+    note: "Koma and Nachtergaele (1997), Letters in Mathematical Physics 40, 1-16 (arXiv:cond-mat/9512120); establishes the rank-one ferromagnetic q-deformed XXZ kink bond projector onto |01> - q|10> and its open-chain spectral gap. Compared theorem pvbsOpenFour_hasExactSpectralGap (and its q = 7/8 specialization pvbs_seven_eighths_open_four_exact_gap) independently proves the exact four-site open-chain specialization 1 - sqrt(2)*q/(1 + q^2) directly in Lean."
   - title: "Local gap threshold for frustration-free spin systems"
     authors:
       - "David Gosset"
@@ -80,9 +80,9 @@ sources:
     id: "arXiv:1512.00088"
     type: paper
     location: "https://arxiv.org/abs/1512.00088"
-    relationship: background
+    relationship: adapts
     author_endorsement: n/a
-    note: "Gosset and Mozgunov (2016), Journal of Mathematical Physics 57, 091901 (doi:10.1063/1.4962337); Theorem 3 proves the periodic translation-invariant 1D local gap threshold 6/(n(n+1)) (3/10 at n = 4 for m > 8), and p. 6 immediately following Theorem 3 introduces the gapless Heisenberg singlet-chain obstruction with open-chain gap 1 - cos(pi/n) (1 - 1/sqrt(2) at n = 4), serving as primary antecedent for heisenberg_four_site_threshold_tight."
+    note: "Gosset and Mozgunov (2016), Journal of Mathematical Physics 57, 091901 (doi:10.1063/1.4962337); Theorem 3 proves the periodic translation-invariant 1D local gap threshold 6/(n(n+1)) (3/10 at n = 4 for m > 8), and p. 6 immediately following Theorem 3 introduces the gapless Heisenberg singlet-chain obstruction with open-chain gap 1 - cos(pi/n) (1 - 1/sqrt(2) at n = 4). Compared theorems heisenbergOpenFour_hasExactSpectralGap, heisenbergRing_spinWave_eigenstate, and heisenberg_four_site_threshold_tight adapt and formalize this four-site obstruction in an explicit finite-ring formulation (m >= 5 periodic rings with exact spin-wave energy 1 - cos(2*pi/m))."
   - title: "Spectral gaps of frustration-free spin systems with boundary"
     authors:
       - "Marius Lemm"
