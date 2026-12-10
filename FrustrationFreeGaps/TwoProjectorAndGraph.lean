@@ -18,11 +18,15 @@ Generated and checked by AI systems. No human mathematician has yet refereed the
 Establishes:
 1. **Theorem 4 (`two_projector_one_square_identity`, `two_projector_weighted_posSemidef`):**
    Exact polynomial idempotent identity over any `ℝ`-algebra (factor `lStar * Q * lHat`; specializing to
-   `lHatᴴ * lHat` for orthogonal projections) and Loewner positivity `{P, Q} + c(t P + t⁻¹ Q) ⪰ 0` (`c ∈ [0, 1]`, `t > 0`).
+   `lHatᴴ * lHat` for orthogonal projections) and Loewner positivity `{P, Q} + c(t P + t⁻¹ Q) ⪰ 0`
+   for orthogonal projections satisfying the pairwise gap hypothesis `HasOperatorGap (P + Q) (1 - c)`
+   (`c ∈ [0, 1]`, `t > 0`).
 2. **Theorem 5 (`collatz_wielandt_conflict_gap`, `collatz_wielandt_spectral_gap`,
    `lieb_conflict_gap_bound`, `heavyHex_conflict_gap_bound`, `comb_conflict_gap_bound`):**
-   Weighted Collatz–Wielandt operator lower bound `H^2 ⪰ (1 - ρ) H` for positive row weights `w > 0`,
-   row-weight-optimal spectral-radius operator lower bound `H^2 ⪰ (1 - ρ) H` for any `ρ ≥ 0` with
+   For orthogonal projections commuting off conflict edges and symmetric edge weights `c(e, e') ∈ [0, 1]`
+   certifying pairwise gaps `HasOperatorGap (h_e + h_{e'}) (1 - c(e, e'))` on every conflict edge:
+   weighted Collatz–Wielandt operator lower bound `H^2 ⪰ (1 - ρ) H` for positive row weights `w > 0`
+   with `A_c(Γ) w ≤ ρ w`, spectral-radius operator lower bound `H^2 ⪰ (1 - ρ) H` for any `ρ ≥ 0` with
    `ρ I - A_c(Γ) ⪰ 0` (in particular `ρ = λ_max(A_c(Γ))`, positive when `< 1`), and strict threshold
    improvements over max-degree criteria on 2D Lieb (`3/4 < 5/6`), heavy-hex (`2/3 < 3/4`), and comb (`(5 - √5)/4 < 3/4`).
 3. **Theorem 6 (`gram_conflict_graph_tightness`):**
