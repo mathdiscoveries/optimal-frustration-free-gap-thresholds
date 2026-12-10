@@ -18,8 +18,10 @@ Generated and checked by AI systems. No human mathematician has yet refereed the
 Establishes:
 1. Strict comparison `1 - 1/√2 < 3/10 < 1/3` against Gosset–Mozgunov (2016) and Knabe (1988).
 2. Exact 4-term rational noncommutative congruence + sum-of-squares certificate in the spectral
-   idempotent basis `{E₀, E₁, E₂}` of `P = h₁ + h₃`, proving `M(h₁, h₂, h₃) ⪰ c*(ε₄) H₄ ⪰ c_rat(ε₄) H₄`
-   for all `ε₄ ∈ (1 - 1/√2, 1]`.
+   idempotent basis `{E₀, E₁, E₂}` of `P = h₁ + h₃` for `ε₄ ∈ (1 - 1/√2, 1)` (where `1 - ε₄ > 0`),
+   combined with a separate three-term identity `M(h₁, h₂, h₃) - (1/4) H₄ = (1/2)(H₄^2 - H₄) + E₂ᴴ E₂ + (1/4) h₂ᴴ h₂`
+   at the endpoint `ε₄ = 1`, proving `M(h₁, h₂, h₃) ⪰ c*(ε₄) H₄ ⪰ c_rat(ε₄) H₄` for all
+   `ε₄ ∈ (1 - 1/√2, 1]`.
 3. Translation-free global periodic ring gap bounds (`m ≥ 5`):
    `(H_m^∘)^2 ⪰ ((9 - 3√(16(1 - ε₄)^2 + 1))/8) H_m^∘ ⪰ (1/2 - (1 - ε₄)^2) H_m^∘`.
 -/
@@ -225,7 +227,8 @@ theorem comm_proj_idempotents {idx : Type} [Fintype idx] [DecidableEq idx]
 /-- **Theorem 2(1a) (Explicit Radical Local Four-Site Operator Inequality):**
 For any orthogonal projections `h₁, h₂, h₃ ∈ M_idx(ℂ)` with `h₁ h₃ = h₃ h₁`, if `H₄ = h₁ + h₂ + h₃`
 satisfies `H₄^2 ⪰ ε₄ H₄` with `ε₄ ∈ (1 - 1/√2, 1]`, then `M(h₁, h₂, h₃) ⪰ c*(ε₄) H₄`
-(where `c*(ε₄) = fourSiteSharpCoeff ε₄` is the radical multiplier from the four-term SOS congruence). -/
+(proved via the four-term SOS congruence for `ε₄ ∈ (1 - 1/√2, 1)` and a separate three-term
+identity at the endpoint `ε₄ = 1`, where `c*(1) = 1/4`). -/
 theorem optimal_four_site_local_sharp_bound
     {idx : Type} [Fintype idx] [DecidableEq idx]
     (h₁ h₂ h₃ : Matrix idx idx ℂ)

@@ -151,7 +151,7 @@ alignment:
     - name: "fourSiteRationalCoeff_le_sharp"
       informal: "Theorem 2(b): for optimalFourSiteThreshold < eps_4 <= 1, the rational and radical SOS multipliers satisfy 0 < fourSiteRationalCoeff eps_4 <= fourSiteSharpCoeff eps_4 <= 1/4."
     - name: "optimal_four_site_local_sharp_bound"
-      informal: "Theorem 2(c): explicit radical local three-bond lower bound from the four-term SOS congruence: for orthogonal projections h_1, h_2, h_3 with h_1 * h_3 = h_3 * h_1 and HasOperatorGap (h_1 + h_2 + h_3) eps_4 for optimalFourSiteThreshold < eps_4 <= 1, loewnerGe (taperedTripleOp h_1 h_2 h_3) ((fourSiteSharpCoeff eps_4) • (h_1 + h_2 + h_3))."
+      informal: "Theorem 2(c): explicit radical local three-bond lower bound (proved via the four-term SOS congruence on (1 - 1/sqrt(2), 1) and a separate three-term identity at eps_4 = 1): for orthogonal projections h_1, h_2, h_3 with h_1 * h_3 = h_3 * h_1 and HasOperatorGap (h_1 + h_2 + h_3) eps_4 for optimalFourSiteThreshold < eps_4 <= 1, loewnerGe (taperedTripleOp h_1 h_2 h_3) ((fourSiteSharpCoeff eps_4) • (h_1 + h_2 + h_3))."
     - name: "optimal_four_site_local_rational_bound"
       informal: "Theorem 2(d): for orthogonal projections h_1, h_2, h_3 with h_1 * h_3 = h_3 * h_1 and HasOperatorGap (h_1 + h_2 + h_3) eps_4 for optimalFourSiteThreshold < eps_4 <= 1, loewnerGe (taperedTripleOp h_1 h_2 h_3) ((fourSiteRationalCoeff eps_4) • (h_1 + h_2 + h_3))."
     - name: "optimal_four_site_ring_sharp_bound"

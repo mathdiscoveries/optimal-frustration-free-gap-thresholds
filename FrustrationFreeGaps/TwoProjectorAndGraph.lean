@@ -27,9 +27,11 @@ Establishes:
    improvements over max-degree criteria on 2D Lieb (`3/4 < 5/6`), heavy-hex (`2/3 < 3/4`), and comb (`(5 - √5)/4 < 3/4`).
 3. **Theorem 6 (`gram_conflict_graph_tightness`):**
    On every finite simple graph with at least one edge (`μ = λ_max(Γ) ≥ 1`) and every `c` in the strict
-   interval `0 < c < 1 / μ`, universal Cholesky–Gram rank-1 projector construction on `ℂ ⊕ ℂ^{|E|}`
-   (`Option E`) achieving frustration-freeness, exact conflict-graph commutativity, exact pairwise gap
-   `1 - c` on every edge, and exact positive global spectral gap `1 - c μ > 0`.
+   interval `0 < c < 1 / μ`, universal spectral-factorization Gram rank-1 projector construction on
+   `ℂ ⊕ ℂ^{|E|}` (`Option E`, diagonalizing `G = I - c A` and taking square roots of its positive
+   eigenvalues to form `B = U D^{1/2}` with `B Bᴴ = G`) achieving frustration-freeness, exact
+   conflict-graph commutativity, exact pairwise gap `1 - c` on every edge, and exact positive global
+   spectral gap `1 - c μ > 0`.
 -/
 
 public section
@@ -1274,7 +1276,7 @@ theorem comb_conflict_gap_bound {N : ℕ} [NeZero N] (hN3 : 3 ≤ N)
     exact (lt_div_iff₀' hs5_pos).mp h1m
   linarith
 
-/-! ## 4. Theorem 6: Universal Cholesky–Gram Rank-One Tightness on Every Finite Graph -/
+/-! ## 4. Theorem 6: Universal Spectral-Factorization Gram Rank-One Tightness on Every Finite Graph -/
 
 /-- **Theorem 6 (Universal Gram Rank-One Tightness on Arbitrary Finite Conflict Graphs):**
 For every finite simple graph `(E, adj)` with at least one edge (`∃ e₁ e₂, adj e₁ e₂`), every
@@ -1329,7 +1331,7 @@ theorem gram_conflict_graph_tightness {E : Type} [Fintype E] [DecidableEq E]
   have hc_lt1 : c < 1 := by
     have hcm : c * μ < 1 := (lt_div_iff₀ hμ_pos).mp hc_lt
     nlinarith
-  -- Construct positive definite Gram matrix G = I - c A and symmetric factor B with B * Bᵀ = G:
+  -- Construct positive definite Gram matrix G = I - c A and spectral factor B = U D^{1/2} with B * Bᴴ = G:
   let G : Matrix E E ℝ := (1 : Matrix E E ℝ) - c • A
   have hG_eq_split : G = (1 - c * μ) • (1 : Matrix E E ℝ) + c • (μ • (1 : Matrix E E ℝ) - A) := by
     dsimp [G]; module
