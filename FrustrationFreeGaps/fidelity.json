@@ -557,5 +557,700 @@
       "declaration": "FrustrationFreeGaps.two_projector_weighted_posSemidef",
       "justification": "The reciprocal of t is taken in ℝ, where t>0 by hypothesis, and then cast to ℂ."
     }
+  ],
+  "discipline": "physics",
+  "domain_model_checks": [
+    {
+      "decl": "FrustrationFreeGaps.IsOrthoProj",
+      "discipline": "physics",
+      "canonical_reference": "Orthogonal projection on a complex Hilbert space, characterized by self-adjointness and idempotence.",
+      "restrictions": [
+        "The carrier is a finite complex matrix space in an orthonormal coordinate basis."
+      ],
+      "restriction_excerpts": [
+        "[Fintype idx] [DecidableEq idx] (P : Matrix idx idx ℂ)"
+      ],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "qualified",
+      "notes": "Challenge.lean lines 37–38. Zero and identity satisfy both equations, including on the zero-dimensional space. No positive-rank condition belongs to the definition."
+    },
+    {
+      "decl": "FrustrationFreeGaps.symmAnticomm",
+      "discipline": "physics",
+      "canonical_reference": "Operator anticommutator {A,B} = AB + BA.",
+      "restrictions": [
+        "The operation acts on square complex matrices over a finite index type."
+      ],
+      "restriction_excerpts": [
+        "def symmAnticomm {idx : Type} [Fintype idx] [DecidableEq idx]",
+        "(A B : Matrix idx idx ℂ) : Matrix idx idx ℂ"
+      ],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "qualified",
+      "notes": "Challenge.lean lines 41–43. There is no factor of one half. The formula makes sense for arbitrary matrices and is Hermitian for Hermitian inputs."
+    },
+    {
+      "decl": "FrustrationFreeGaps.loewnerGe",
+      "discipline": "physics",
+      "canonical_reference": "Löwner comparison of Hermitian operators by positivity of their difference.",
+      "restrictions": [
+        "The matrix comparison requires only the difference to be positive semidefinite."
+      ],
+      "restriction_excerpts": [
+        "(A - B).PosSemidef"
+      ],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "qualified",
+      "notes": "Challenge.lean lines 46–48. Individual inputs may be non-Hermitian, for example A = B. On Hermitian matrices this gives the usual order."
+    },
+    {
+      "decl": "FrustrationFreeGaps.HasOperatorGap",
+      "discipline": "physics",
+      "canonical_reference": "Quadratic gap criterion for a positive semidefinite Hamiltonian with ground energy zero.",
+      "restrictions": [
+        "The predicate tests the quadratic inequality alone for a real parameter on finite complex matrices."
+      ],
+      "restriction_excerpts": [
+        "def HasOperatorGap {idx : Type} [Fintype idx] [DecidableEq idx]",
+        "(H : Matrix idx idx ℂ) (γ : ℝ) : Prop",
+        "loewnerGe (H * H) ((γ : ℂ) • H)"
+      ],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "qualified",
+      "notes": "Challenge.lean lines 51–53. For positive semidefinite H it bounds every positive eigenvalue from below. H = 0 passes for every γ, including on an empty index. Neither existence of excitations nor Hermiticity of H follows in general."
+    },
+    {
+      "decl": "FrustrationFreeGaps.IsFrustrationFree",
+      "discipline": "physics",
+      "canonical_reference": "Projection Hamiltonian with a common nonzero zero-energy state for all local terms.",
+      "restrictions": [
+        "Each local term must be an orthogonal projection, with a shared nonzero kernel vector in finite dimension."
+      ],
+      "restriction_excerpts": [
+        "def IsFrustrationFree {idx E : Type} [Fintype idx] [DecidableEq idx]",
+        "(∀ e : E, IsOrthoProj (h e)) ∧ ∃ ψ : idx → ℂ, ψ ≠ 0 ∧ ∀ e : E, (h e).mulVec ψ = 0"
+      ],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "qualified",
+      "notes": "Challenge.lean lines 57–59. The family index E itself has no finiteness assumption here. An empty family qualifies precisely when the state space has positive dimension. General frustration-free positive terms can have nonunit excitation energies."
+    },
+    {
+      "decl": "FrustrationFreeGaps.HasExactSpectralGap",
+      "discipline": "physics",
+      "canonical_reference": "Smallest positive eigenvalue above an attained zero ground energy of a positive semidefinite matrix.",
+      "restrictions": [
+        "The finite matrix must have both a nonzero kernel and a nonzero eigenvector in its orthogonal complement."
+      ],
+      "restriction_excerpts": [
+        "`H^2 ⪰ γ H`, `ker(H) ≠ {0}`, and there exists a nonzero vector `ψ₁ ∈ ker(H)^⊥`"
+      ],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "qualified",
+      "notes": "Challenge.lean lines 64–70. Positivity rules out γ < 0. At γ = 0 the excited witness would be orthogonal to itself. The quadratic bound and attainment identify the least positive eigenvalue, excluding H = 0 and empty state spaces."
+    },
+    {
+      "decl": "FrustrationFreeGaps.cycStep",
+      "discipline": "physics",
+      "canonical_reference": "Addition by k in the cyclic group of order m.",
+      "restrictions": [
+        "Forward shifts use natural offsets and require a nonzero period."
+      ],
+      "restriction_excerpts": [
+        "[NeZero m] (k : ℕ) (i : Fin m)",
+        "(i.val + k) % m"
+      ],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "qualified",
+      "notes": "Challenge.lean lines 75–76. Remainder implements wrap-around. Every offset fixes the unique site at m = 1, and a unit shift interchanges the sites at m = 2."
+    },
+    {
+      "decl": "FrustrationFreeGaps.cyclicDist",
+      "discipline": "physics",
+      "canonical_reference": "Undirected graph distance around a finite cycle, given by the shorter modular displacement.",
+      "restrictions": [],
+      "restriction_excerpts": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Challenge.lean lines 79–80. Adding m before natural subtraction preserves both residues. At m = 0 there are no arguments, at m = 1 only distance zero, at m = 2 the distinct sites are one apart, and at m = 4 opposite sites are two apart."
+    },
+    {
+      "decl": "FrustrationFreeGaps.taperedTripleOp",
+      "discipline": "physics",
+      "canonical_reference": "The three-bond tapered quadratic form specified by the four-site decomposition in Theorem 1.",
+      "restrictions": [
+        "Three ordered finite matrices enter with fixed linear and anticommutator weights."
+      ],
+      "restriction_excerpts": [
+        "`M(h₁, h₂, h₃) = (1/4)(h₁ + 2 h₂ + h₃) + (1/2)({h₁, h₂} + {h₂, h₃}) + {h₁, h₃}`"
+      ],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "qualified",
+      "notes": "Challenge.lean lines 84–88. The middle linear coefficient is 1/2, adjacent anticommutators have weight 1/2 and the outer pair has weight 1. Local support and distinctness are not tested by this polynomial."
+    },
+    {
+      "decl": "FrustrationFreeGaps.periodicRingHam",
+      "discipline": "physics",
+      "canonical_reference": "Finite cyclically indexed sum of local energy terms.",
+      "restrictions": [
+        "A ring term is supplied for each bond label on a common finite matrix space."
+      ],
+      "restriction_excerpts": [
+        "(h : Fin m → Matrix idx idx ℂ) : Matrix idx idx ℂ"
+      ],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "qualified",
+      "notes": "Challenge.lean lines 91–93. The sum alone enforces no locality or translation invariance. The empty sum is zero, m = 1 gives one term and m = 2 counts both labels. Lines 294–335 distinguish the long-ring identity from the four-site defect."
+    },
+    {
+      "decl": "FrustrationFreeGaps.optimalFourSiteThreshold",
+      "discipline": "physics",
+      "canonical_reference": "Optimal four-site local threshold of Theorems 2 and 3, equal to the open four-site singlet gap.",
+      "restrictions": [],
+      "restriction_excerpts": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Challenge.lean lines 96–97. The literal real number is 1 − 1/√2. Lines 365–373 use a strict lower bound on the local gap and lines 407–414 give tightness at equality."
+    },
+    {
+      "decl": "FrustrationFreeGaps.fourSiteSharpCoeff",
+      "discipline": "physics",
+      "canonical_reference": "Sharp local multiplier in the four-site inequality of Theorem 2.",
+      "restrictions": [],
+      "restriction_excerpts": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Challenge.lean lines 100–101. The radical has argument at least one for every real ε₄. The coefficient is defined everywhere and lines 338–352 give its positivity and operator use on the stated interval."
+    },
+    {
+      "decl": "FrustrationFreeGaps.fourSiteRationalCoeff",
+      "discipline": "physics",
+      "canonical_reference": "Rational local multiplier in the four-site inequality of Theorem 2.",
+      "restrictions": [],
+      "restriction_excerpts": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Challenge.lean lines 104–105. The real polynomial divided by six has no singularity. Lines 338–342 order the two local multipliers for 1 − 1/√2 < ε₄ ≤ 1. The global rational bound is three times this coefficient."
+    },
+    {
+      "decl": "FrustrationFreeGaps.SpinChainState",
+      "discipline": "physics",
+      "canonical_reference": "Computational basis indexing the m-fold spin-½ tensor product.",
+      "restrictions": [
+        "Configurations are Boolean labels at finitely many sites."
+      ],
+      "restriction_excerpts": [
+        "Fin m → Bool"
+      ],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "qualified",
+      "notes": "Challenge.lean lines 109–110. There are 2^m labels. Complex wavefunctions are functions on these labels. At m = 0 the empty configuration indexes the one-dimensional vacuum space."
+    },
+    {
+      "decl": "FrustrationFreeGaps.pvbsBondAmp",
+      "discipline": "physics",
+      "canonical_reference": "Koma and Nachtergaele (1997), ordered q-XXZ kink vector in the computational basis.",
+      "restrictions": [
+        "The amplitude uses an ordered pair of Boolean sites and the real, unnormalized coefficients 1 and −q."
+      ],
+      "restriction_excerpts": [
+        "if !σ i && σ j then 1 else if σ i && !σ j then -q else 0"
+      ],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "qualified",
+      "notes": "Challenge.lean lines 112–115. A coincident pair always has amplitude zero. At q = 0 only 01 survives. Negative real q is algebraically allowed, while the open-chain gap formula assumes q > 0."
+    },
+    {
+      "decl": "FrustrationFreeGaps.pvbsBondProj",
+      "discipline": "physics",
+      "canonical_reference": "Koma and Nachtergaele (1997), normalized rank-one ferromagnetic q-XXZ kink interaction.",
+      "restrictions": [
+        "The two-site rank-one interpretation uses distinct sites and the ordered vector |01⟩ − q|10⟩."
+      ],
+      "restriction_excerpts": [
+        "`h_{i,j}(q) = (1 + q^2)⁻¹ (|01⟩ - q|10⟩)(⟨01| - q⟨10|)_{i,j}` embedded in `(ℂ^2)^⊗m` for `i ≠ j`"
+      ],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "qualified",
+      "notes": "Challenge.lean lines 117–126. Agreement on spectator sites gives the identity there, hence rank 2^(m−2) for a distinct pair. At coincidence the matrix is zero. The denominator is positive for every real q. The rank-two PVBS interaction would include an additional |11⟩ projector."
+    },
+    {
+      "decl": "FrustrationFreeGaps.pvbsOpenFourHam",
+      "discipline": "physics",
+      "canonical_reference": "Four-site open chain with the Koma–Nachtergaele ferromagnetic q-XXZ kink interaction.",
+      "restrictions": [
+        "The open-chain gap claim uses positive real q and rank-one two-site interactions."
+      ],
+      "restriction_excerpts": [
+        "Exact Open Four-Site Ferromagnetic q-XXZ Kink Spectral Gap (Rank-One Bonds) for All q > 0",
+        "open q > 0 ferromagnetic q-XXZ kink gaps (rank-one two-site interactions)"
+      ],
+      "stated_in": [
+        "theorem",
+        "project.description"
+      ],
+      "fidelity": "exact",
+      "notes": "Challenge.lean lines 128–132. Three oriented bonds connect sites 0 through 3. The sum exists for q ≤ 0 as well. Lines 387–389 state the exact gap only for q > 0."
+    },
+    {
+      "decl": "FrustrationFreeGaps.pvbsRingHam",
+      "discipline": "physics",
+      "canonical_reference": "Periodic sum of the oriented Koma–Nachtergaele q-XXZ bond interactions.",
+      "restrictions": [
+        "A nonempty periodic chain contributes one forward-oriented interaction per site."
+      ],
+      "restriction_excerpts": [
+        "def pvbsRingHam (m : ℕ) [NeZero m] (q : ℝ)",
+        "∑ i : Fin m, pvbsBondProj m q i (cycStep 1 i)"
+      ],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "qualified",
+      "notes": "Challenge.lean lines 134–138. At m = 1 the sole term vanishes. At m = 2 the two terms have opposite orientations and can differ for q ≠ 1 with q > 0. The ring certificate at lines 527–532 fixes q = 7/8 and m ≥ 5."
+    },
+    {
+      "decl": "FrustrationFreeGaps.heisenbergBondProj",
+      "discipline": "physics",
+      "canonical_reference": "Normalized spin-½ singlet projection, equivalently (I − Swap)/2 on a distinct pair.",
+      "restrictions": [
+        "The singlet interaction uses the q = 1 kink bond convention."
+      ],
+      "restriction_excerpts": [
+        "pvbsBondProj m 1 i j"
+      ],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "qualified",
+      "notes": "Challenge.lean lines 140–143. The local vector is (|01⟩ − |10⟩)/√2. The projector is orientation independent with identity on spectators and is zero on coincident sites."
+    },
+    {
+      "decl": "FrustrationFreeGaps.heisenbergOpenFourHam",
+      "discipline": "physics",
+      "canonical_reference": "Open four-spin ferromagnetic Heisenberg chain in singlet-projector energy units.",
+      "restrictions": [
+        "Three open singlet bonds act on four qubits at q = 1."
+      ],
+      "restriction_excerpts": [
+        "Open 4-site Heisenberg singlet Hamiltonian `H_4 = h_{0,1} + h_{1,2} + h_{2,3}`"
+      ],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "qualified",
+      "notes": "Challenge.lean lines 145–148. Line 148 specializes the open kink sum at q = 1. The ground energy is zero and lines 392–393 identify the exact open-chain gap."
+    },
+    {
+      "decl": "FrustrationFreeGaps.heisenbergRingHam",
+      "discipline": "physics",
+      "canonical_reference": "Periodic ferromagnetic spin-½ Heisenberg Hamiltonian in singlet-projector units.",
+      "restrictions": [
+        "The nonempty periodic ring sums a forward singlet projector at each site."
+      ],
+      "restriction_excerpts": [
+        "def heisenbergRingHam (m : ℕ) [NeZero m]",
+        "Periodic `m`-site Heisenberg singlet ring Hamiltonian `H_m^∘ = ∑_{i ∈ Fin m} h_{i, i+1}`"
+      ],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "qualified",
+      "notes": "Challenge.lean lines 150–153. At m = 1 the sum is zero. At m = 2 the two labels contribute the same singlet projector twice. The spin-wave theorem starts at m = 3."
+    },
+    {
+      "decl": "FrustrationFreeGaps.singleMagnonState",
+      "discipline": "physics",
+      "canonical_reference": "Localized one-spin-flip basis configuration relative to a polarized vacuum.",
+      "restrictions": [
+        "The flipped spin is true at x and every other spin is false."
+      ],
+      "restriction_excerpts": [
+        "`true` at site `x`, `false` elsewhere"
+      ],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "qualified",
+      "notes": "Challenge.lean lines 155–157. The result indexes a basis ket. The input x excludes an empty chain and at m = 1 the unique spin is flipped."
+    },
+    {
+      "decl": "FrustrationFreeGaps.heisenbergSpinWaveVec",
+      "discipline": "physics",
+      "canonical_reference": "First Fourier mode of the one-magnon sector on a periodic ferromagnetic spin chain.",
+      "restrictions": [
+        "The vector uses positive Fourier phase and unit amplitude per localized magnon."
+      ],
+      "restriction_excerpts": [
+        "∑_{x ∈ Fin m} exp(2π i x / m) |e_x⟩"
+      ],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "qualified",
+      "notes": "Challenge.lean lines 159–164. Its squared norm is m. At m = 0 the sum is empty, at m = 1 the mode is a zero-energy state, and at m = 2 the coefficients are 1 and −1. Lines 396–404 assert the excited eigenstate and upper gap bound for m ≥ 3."
+    },
+    {
+      "decl": "FrustrationFreeGaps.weightedConflictMatrix",
+      "discipline": "physics",
+      "canonical_reference": "Weighted adjacency kernel with entries c(e,e′) on related pairs and zero elsewhere.",
+      "restrictions": [
+        "The conflict-gap theorems use a finite, irreflexive, symmetric relation and symmetric edge weights in [0,1]."
+      ],
+      "restriction_excerpts": [
+        "[Fintype E] [DecidableEq E]",
+        "(hirrefl : ∀ e : E, ¬ adj e e)",
+        "(hsymm : ∀ e e' : E, adj e e' → adj e' e)",
+        "0 ≤ c e e' ∧ c e e' ≤ 1 ∧ c e e' = c e' e"
+      ],
+      "stated_in": [
+        "theorem"
+      ],
+      "fidelity": "qualified",
+      "notes": "Challenge.lean lines 168–171. The entry formula accepts a decidable relation on possibly infinite labels and arbitrary real weights. Directed entries and nonzero diagonal entries are possible there. Lines 435–446 and 450–461 impose the graph hypotheses only where used."
+    },
+    {
+      "decl": "FrustrationFreeGaps.graphAdjMatrix",
+      "discipline": "physics",
+      "canonical_reference": "Indicator matrix of a binary adjacency relation.",
+      "restrictions": [
+        "The Gram theorem uses a finite, symmetric, loop-free graph with at least one edge."
+      ],
+      "restriction_excerpts": [
+        "[Fintype E] [DecidableEq E]",
+        "(hirrefl : ∀ e : E, ¬ adj e e)",
+        "(hsymm : ∀ e e' : E, adj e e' → adj e' e)",
+        "(hedge : ∃ e₁ e₂ : E, adj e₁ e₂)"
+      ],
+      "stated_in": [
+        "theorem"
+      ],
+      "fidelity": "qualified",
+      "notes": "Challenge.lean lines 173–176. The raw matrix contains exactly zeros and ones, even for a directed or reflexive relation. Lines 504–509 supply the assumptions for the undirected adjacency spectrum."
+    },
+    {
+      "decl": "FrustrationFreeGaps.IsLargestEigenvalue",
+      "discipline": "physics",
+      "canonical_reference": "Variational characterization of the greatest eigenvalue of a finite real symmetric matrix.",
+      "restrictions": [
+        "The real symmetric matrix must attain μ on a nonzero vector and lie below μI."
+      ],
+      "restriction_excerpts": [
+        "symmetric, `μ` is an eigenvalue of `A`, and `μ I - A` is positive semidefinite"
+      ],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "qualified",
+      "notes": "Challenge.lean lines 178–183. No value qualifies for the empty matrix. For a general symmetric matrix the greatest eigenvalue can be negative and need not be the spectral radius. For symmetric nonnegative adjacency the two coincide."
+    },
+    {
+      "decl": "FrustrationFreeGaps.maxDegreePairThreshold",
+      "discipline": "physics",
+      "canonical_reference": "Hunter-Jones and Lemm (2025), Proposition 3.1, maximum-degree pair-gap threshold.",
+      "restrictions": [
+        "The real reciprocal formula is evaluated for every natural kMax, including a zero denominator at one."
+      ],
+      "restriction_excerpts": [
+        "1 - 1 / (2 * (kMax : ℝ) - 2)"
+      ],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "qualified",
+      "notes": "Challenge.lean lines 185–188. The cast precedes subtraction. The values at 0 and 1 are respectively 3/2 and 1 under totalized division. The physical threshold uses kMax ≥ 2. Lines 554, 565 and 578 compare only degrees 3 and 4."
+    },
+    {
+      "decl": "FrustrationFreeGaps.sharesVertex",
+      "discipline": "physics",
+      "canonical_reference": "Simple line-graph adjacency on labelled bonds, defined by intersection of endpoint sets.",
+      "restrictions": [
+        "Conflicts are between distinct labels and disregard endpoint orientation and the number of common vertices."
+      ],
+      "restriction_excerpts": [
+        "e ≠ e' ∧ (src e = src e' ∨ src e = dst e' ∨ dst e = src e' ∨ dst e = dst e')"
+      ],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "qualified",
+      "notes": "Challenge.lean lines 190–193. The relation is intrinsically symmetric and irreflexive. A loop can conflict with another label at its vertex, and distinct parallel bonds conflict once. Lines 538–541 separately rule out loops and parallel bonds in the incident-pair theorem."
+    },
+    {
+      "decl": "FrustrationFreeGaps.CombVertex",
+      "discipline": "physics",
+      "canonical_reference": "Periodic comb with one backbone vertex and one pendant vertex per cell.",
+      "restrictions": [
+        "The finite periodic comb labels spine and leaf by false and true."
+      ],
+      "restriction_excerpts": [
+        "`N`-cell 1D periodic comb / Kondo-necklace lattice (`false` = spine, `true` = leaf)"
+      ],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "qualified",
+      "notes": "Challenge.lean lines 199–200. There are 2N vertices, including none at N = 0. For N ≥ 3 their respective degrees are 3 and 1."
+    },
+    {
+      "decl": "FrustrationFreeGaps.CombBond",
+      "discipline": "physics",
+      "canonical_reference": "Spine and pendant edge families of the periodic comb.",
+      "restrictions": [
+        "Distinct sum-type tags label a spine bond and a leaf bond per periodic cell."
+      ],
+      "restriction_excerpts": [
+        "`N`-cell 1D periodic comb lattice (`Sum.inl` = spine bond, `Sum.inr` = leaf bond)"
+      ],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "qualified",
+      "notes": "Challenge.lean lines 202–203. There are 2N labelled bonds. Periodic wrapping retains the spine loop at N = 1 and both parallel spine labels at N = 2."
+    },
+    {
+      "decl": "FrustrationFreeGaps.combSrc",
+      "discipline": "physics",
+      "canonical_reference": "Choice of origin on each spine or pendant bond of the periodic comb.",
+      "restrictions": [
+        "Both types of bond start on the spine in the labelled cell."
+      ],
+      "restriction_excerpts": [
+        "| Sum.inl i => (i, false)",
+        "| Sum.inr i => (i, false)"
+      ],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "qualified",
+      "notes": "Challenge.lean lines 205–209. A spine vertex supplies two outgoing labels. Its incoming spine bond brings its degree to three for N ≥ 3. Reversing the orientation of an edge preserves incidence."
+    },
+    {
+      "decl": "FrustrationFreeGaps.combDst",
+      "discipline": "physics",
+      "canonical_reference": "Forward periodic spine neighbor and same-cell leaf of a comb.",
+      "restrictions": [
+        "The spine destination advances modulo the nonzero period and the leaf destination stays in the cell."
+      ],
+      "restriction_excerpts": [
+        "def combDst {N : ℕ} [NeZero N]",
+        "| Sum.inl i => (cycStep 1 i, false)",
+        "| Sum.inr i => (i, true)"
+      ],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "qualified",
+      "notes": "Challenge.lean lines 211–215. N = 1 makes the spine bond a loop. N = 2 gives two distinct labels for the same unordered spine pair. Lines 491 and 559 require N ≥ 3."
+    },
+    {
+      "decl": "FrustrationFreeGaps.LiebVertex",
+      "discipline": "physics",
+      "canonical_reference": "Edge-decorated square lattice with one hub and two bridge sites per periodic unit cell.",
+      "restrictions": [
+        "The finite Lieb torus uses label 0 for the hub and labels 1 and 2 for the bridges."
+      ],
+      "restriction_excerpts": [
+        "`Lx × Ly` 2D Lieb lattice torus (`0` = degree-4 site, `1, 2` = degree-2 sites)"
+      ],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "qualified",
+      "notes": "Challenge.lean lines 217–218. The type has 3LxLy elements and is empty for a zero period. In theorem sizes each hub has four distinct neighbors and each bridge has two."
+    },
+    {
+      "decl": "FrustrationFreeGaps.LiebBond",
+      "discipline": "physics",
+      "canonical_reference": "Four hub-to-bridge bonds per unit cell of the periodic Lieb lattice.",
+      "restrictions": [
+        "Four bond labels are retained in every cell of the finite torus."
+      ],
+      "restriction_excerpts": [
+        "`Lx × Ly` 2D Lieb lattice torus (`4` bonds per unit cell)"
+      ],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "qualified",
+      "notes": "Challenge.lean lines 220–221. Labels remain distinct if an extent is one and two endpoints coincide as unordered pairs. Both extents are at least two in lines 465–466 and 571–572."
+    },
+    {
+      "decl": "FrustrationFreeGaps.liebSrc",
+      "discipline": "physics",
+      "canonical_reference": "Hub endpoint on either side of a horizontal or vertical Lieb bridge.",
+      "restrictions": [
+        "The source lies on sublattice 0, with a forward cyclic shift for the second bond of each bridge."
+      ],
+      "restriction_excerpts": [
+        "Source vertex (always in the degree-4 sublattice `0`)",
+        "(cycStep 1 x, y, 0)",
+        "(x, cycStep 1 y, 0)"
+      ],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "qualified",
+      "notes": "Challenge.lean lines 223–231. The four source cells are the base cell, its x-neighbor, the base cell and its y-neighbor. A period of one identifies the corresponding source cells."
+    },
+    {
+      "decl": "FrustrationFreeGaps.liebDst",
+      "discipline": "physics",
+      "canonical_reference": "Bridge endpoint for the two halves of each decorated square-lattice edge.",
+      "restrictions": [
+        "Destination labels 1 and 2 distinguish the two bridge directions within a cell."
+      ],
+      "restriction_excerpts": [
+        "Destination vertex (always in the degree-2 sublattice `{1, 2}`)",
+        "else if k = 1 then (x, y, 1)",
+        "else (x, y, 2)"
+      ],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "qualified",
+      "notes": "Challenge.lean lines 233–240. Bonds 0 and 1 terminate at bridge 1, bonds 2 and 3 at bridge 2. A wrapped direction of length one yields parallel edges from the same hub to that bridge."
+    },
+    {
+      "decl": "FrustrationFreeGaps.HeavyHexVertex",
+      "discipline": "physics",
+      "canonical_reference": "Subdivided honeycomb lattice with two honeycomb vertices and three edge midpoints per periodic cell.",
+      "restrictions": [
+        "The finite torus uses labels 0 and 1 for degree-three sites and 2 through 4 for bridges."
+      ],
+      "restriction_excerpts": [
+        "`Lx × Ly` 2D heavy-hex lattice torus (`0, 1` = degree-3 sites, `2, 3, 4` = degree-2 bridge sites)"
+      ],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "qualified",
+      "notes": "Challenge.lean lines 242–243. The type has 5LxLy vertices. Each bridge joins opposite honeycomb sublattices, including when a period is one. A zero period leaves the type empty."
+    },
+    {
+      "decl": "FrustrationFreeGaps.HeavyHexBond",
+      "discipline": "physics",
+      "canonical_reference": "Six half-edges of three subdivided honeycomb edges per periodic unit cell.",
+      "restrictions": [
+        "The finite torus retains six distinct bond labels per cell."
+      ],
+      "restriction_excerpts": [
+        "`Lx × Ly` 2D heavy-hex lattice torus (`6` bonds per unit cell)"
+      ],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "qualified",
+      "notes": "Challenge.lean lines 245–246. Each pair of successive labels shares a bridge. On the one-by-one torus the six bonds form K₂,₃ with no parallel hub-to-bridge edges."
+    },
+    {
+      "decl": "FrustrationFreeGaps.heavyHexSrc",
+      "discipline": "physics",
+      "canonical_reference": "Honeycomb endpoint of each half-edge in the periodic heavy-hex lattice.",
+      "restrictions": [
+        "The source is on sublattice 0 or 1 and the two intercell offsets wrap in x and y."
+      ],
+      "restriction_excerpts": [
+        "Source vertex (always in the degree-3 honeycomb sublattice `{0, 1}`)",
+        "else if k = 3 then (cycStep 1 x, y, 0)",
+        "else (x, cycStep 1 y, 0)"
+      ],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "qualified",
+      "notes": "Challenge.lean lines 248–259. Each bridge has one source of each sublattice type. Unit periods can identify cells, while the two types still distinguish the endpoints of each underlying honeycomb edge."
+    },
+    {
+      "decl": "FrustrationFreeGaps.heavyHexDst",
+      "discipline": "physics",
+      "canonical_reference": "Bridge endpoint of a subdivided honeycomb edge.",
+      "restrictions": [
+        "Half-edges are paired at local bridge labels 2, 3 and 4."
+      ],
+      "restriction_excerpts": [
+        "if k = 0 || k = 1 then (x, y, 2)",
+        "else if k = 2 || k = 3 then (x, y, 3)",
+        "else (x, y, 4)"
+      ],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "qualified",
+      "notes": "Challenge.lean lines 261–268. Each bridge receives exactly two bonds. Even on a one-cell torus the three bridges remain distinct. Lines 478–479 and 547–548 use extents at least two."
+    },
+    {
+      "decl": "FrustrationFreeGaps.QuditLatticeState",
+      "discipline": "physics",
+      "canonical_reference": "Product-basis label for d-level spins indexed by a set of sites.",
+      "restrictions": [
+        "A configuration chooses one of d computational basis labels at every site."
+      ],
+      "restriction_excerpts": [
+        "Computational basis configurations `(V → Fin d)`"
+      ],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "qualified",
+      "notes": "Challenge.lean lines 270–271. The abbreviation accepts arbitrary V. The matrix witnesses use finite V. An empty V gives one configuration even at d = 0, while nonempty V gives none at d = 0 and one at d = 1."
+    },
+    {
+      "decl": "FrustrationFreeGaps.entangledExcitedBondProj",
+      "discipline": "physics",
+      "canonical_reference": "Rank-one projection onto the normalized sum of equal positive-label pairs, extended by the identity on spectators.",
+      "restrictions": [
+        "The two-site entangled interpretation uses distinct sites and d ≥ 3, with support confined to the positive-label subspace."
+      ],
+      "restriction_excerpts": [
+        "For distinct sites and `d ≥ 3`, this matrix is the projector onto the maximally entangled",
+        "vector on the positive-label subspace, tensored with the identity off the bond."
+      ],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "qualified",
+      "notes": "Challenge.lean lines 273–282. For d = 0 the endpoints preclude basis indices. For d = 1 the positive branch is unreachable. At d = 2 the distinct-site projector is |11⟩⟨11|. At u = v and d ≥ 2 the formula projects onto the equal superposition of positive labels at one site."
+    },
+    {
+      "decl": "FrustrationFreeGaps.entangledExcitedGraphHam",
+      "discipline": "physics",
+      "canonical_reference": "Sum of the specified excited-subspace qudit interactions over a finite labelled bond family.",
+      "restrictions": [
+        "Each labelled bond contributes its endpoint matrix once on a finite site and bond set."
+      ],
+      "restriction_excerpts": [
+        "[Fintype V] [Fintype E] [DecidableEq V]",
+        "∑ e : E, entangledExcitedBondProj d (src e) (dst e)"
+      ],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "qualified",
+      "notes": "Challenge.lean lines 284–289. Parallel labels repeat the summand and loops use the one-site specialization. The empty sum is zero. Lines 534–544 guard the pair gap by d ≥ 3 and simplicity, and lines 546–580 certify specific periodic witnesses at d = 5 or 6."
+    }
   ]
 }

@@ -4,16 +4,16 @@
   "files": [
     {
       "path": "FrustrationFreeGaps/fidelity.json",
-      "source_sha256": "820227a37c673e0a116cfa9ef040ac36cc4c048a48e939d6bf96e2fbf450449b",
-      "source_lines": 581,
-      "reader_sha256": "e3c1ac11dd6f055c09bc6f5de19faede73bf48b6068e3395308080b4b4aa56b9",
-      "reader_lines": 561,
+      "source_sha256": "05a772c38208876f483fcba87b6d7aa2da8cfc30c5c64e943019530d2bf38591",
+      "source_lines": 1289,
+      "reader_sha256": "025102a0f2449c6cd85eec530bd88e0aaed56460b76400e5a5937fb239537110",
+      "reader_lines": 1256,
       "summary": "standalone reader metadata export"
     },
     {
       "path": "FrustrationFreeGaps/receipt.json",
-      "source_sha256": "120299aa0e7f92594f78256b9d111034a26199eb51879fa87385f5c482bce59a",
-      "source_lines": 4048,
+      "source_sha256": "c361c8bb39b7a9072f4bcb29056bba536786db4bc2787ef9677c69eff284bccf",
+      "source_lines": 4049,
       "reader_sha256": "9559d78bcf811922d752589d81b045981c952c977dcaeade1c914db326204500",
       "reader_lines": 4018,
       "summary": "standalone reader metadata export"
@@ -25,6 +25,14 @@
       "reader_sha256": "ce068d68253dff3bde30a3499c1d115908f40101b281f1c27ed2d7b61656b9b3",
       "reader_lines": 56,
       "summary": "reader checksum note added"
+    },
+    {
+      "path": "formalization.yaml",
+      "source_sha256": "d1ff66b1aa3be75d2301fda953ead87d5172f3767be7b12a44e40657e040a0e0",
+      "source_lines": 196,
+      "reader_sha256": "1e35e62745c55a3aeb6937eba10ea88f39cc16d9b579aba80c137f4184b6f190",
+      "reader_lines": 196,
+      "summary": "standalone reader metadata export"
     }
   ]
 }
