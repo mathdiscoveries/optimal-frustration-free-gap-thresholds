@@ -388,9 +388,12 @@ theorem exists_largestEigenvalue_of_isHermitian {E : Type} [Fintype E] [Decidabl
     have hle0 : i₀ ≤ eqv.symm e := Fin.zero_le _
     exact sub_nonneg.mpr (hA.eigenvalues₀_antitone hle0)
 
-/-- **Theorem 5(2) (Row-Weight-Optimal Spectral Conflict-Graph Operator-Gap Criterion):**
-Under the hypotheses of Theorem 5(1), for any `ρ ≥ 0` such that `(ρ I - A_c(Γ)).PosSemidef`
-(optimizing positive row weights down to `ρ = λ_max(A_c(Γ))`; positive when `ρ < 1`),
+/-- **Theorem 5(2) (Spectral Conflict-Graph Operator-Gap Criterion):**
+Under the shared finite undirected conflict-graph (`adj` irreflexive and symmetric),
+orthogonal-projection (`hproj`), non-adjacent commutation (`hcomm`), and pairwise edge-gap
+(`hc_edge`) hypotheses of Theorem 5(1) — replacing the positive row-weight certificate
+`w > 0, A_c w ≤ ρ w` with the spectral condition `ρ ≥ 0` and `(ρ I - A_c(Γ)).PosSemidef`
+(valid down to `ρ = λ_max(A_c(Γ))`, giving a positive gap when `ρ < 1`) —
 `HasOperatorGap (∑_e h_e) (1 - ρ)` holds. -/
 theorem collatz_wielandt_spectral_gap {E idx : Type}
     [Fintype E] [DecidableEq E] [Fintype idx] [DecidableEq idx]

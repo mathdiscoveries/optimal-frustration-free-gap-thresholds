@@ -2,7 +2,7 @@
   "schema_version": 2,
   "target": "FrustrationFreeGaps",
   "spec_module": "Challenge",
-  "sources_sha256": "062edbcc770c4071c5a85f774a3bd2db773065882d0c3485d0727eb881ed59e7",
+  "sources_sha256": "a1fa37e9ce01a8991f90b4a82ed20744c20ac7c246d5a3998ea39bdfdf650218",
   "scope": "28 compared claims across 7 of 7 named results (15 main and 13 supporting), 43 definitions and abbreviations, 132 verification checks and 124 axiom-report commands. The 106 public sanity theorems comprise 86 definition tests and 20 witnesses for 25 binder-bearing claims. Three statements are closed. There are 0 registered open problems and 0 external compute barriers.",
   "open_problems": [],
   "external_hypotheses": [],

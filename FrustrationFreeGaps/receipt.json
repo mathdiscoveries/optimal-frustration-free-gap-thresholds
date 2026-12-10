@@ -687,7 +687,7 @@
   "spec_file": "Challenge.lean",
   "sanity_file": "FrustrationFreeGaps/Sanity.lean",
   "source_files": 9,
-  "sources_sha256": "062edbcc770c4071c5a85f774a3bd2db773065882d0c3485d0727eb881ed59e7",
+  "sources_sha256": "a1fa37e9ce01a8991f90b4a82ed20744c20ac7c246d5a3998ea39bdfdf650218",
   "per_file_sha256": {
     "FrustrationFreeGaps.lean": "4ddc6fb0eac747bacfda04faaa9ffeef5dd43bfb08f1cd8543ec7072afda2fab",
     "FrustrationFreeGaps/Defs.lean": "6e58caf4ab152c526de7ab55a173c19af9e919c606deaf01892907afe6b1b41c",
@@ -696,7 +696,7 @@
     "FrustrationFreeGaps/PhysicalModels.lean": "63674638ddcb78babfd67c1fadfb2767632b8eb8c5fa24343b069d0d8cb95fca",
     "FrustrationFreeGaps/RingDecomposition.lean": "f19d0f17ffbf32cc9673e3342cb7d3c806ce7df7ff1899db0802c0b1836f08a2",
     "FrustrationFreeGaps/Sanity.lean": "762328c2854c21fbd33782c7f0072371023b085d697b2dea43af289b9af5046d",
-    "FrustrationFreeGaps/TwoProjectorAndGraph.lean": "147ad8e4ce0097dafd677659996cd78f4f768b81c91c82330d2c0426c5b592c4",
+    "FrustrationFreeGaps/TwoProjectorAndGraph.lean": "0a431c8f838fd5a9e70f8f0b1faae136f24fc092b57545eebc40bb5357726bd7",
     "FrustrationFreeGaps/Verify.lean": "61b19e7eb00bf28f1057f266efb9b2f16c7f4e52e8ab6f1dc2227e74ea04fb52"
   },
   "inputs_sha256": {
@@ -707,7 +707,7 @@
     "FrustrationFreeGaps/HeisenbergTightness.lean": "4470fa8ed78b385c4ac9b753496c97875056737fafd6ffd5ab5d1ba6054505e8",
     "FrustrationFreeGaps/PhysicalModels.lean": "63674638ddcb78babfd67c1fadfb2767632b8eb8c5fa24343b069d0d8cb95fca",
     "FrustrationFreeGaps/RingDecomposition.lean": "f19d0f17ffbf32cc9673e3342cb7d3c806ce7df7ff1899db0802c0b1836f08a2",
-    "FrustrationFreeGaps/TwoProjectorAndGraph.lean": "147ad8e4ce0097dafd677659996cd78f4f768b81c91c82330d2c0426c5b592c4",
+    "FrustrationFreeGaps/TwoProjectorAndGraph.lean": "0a431c8f838fd5a9e70f8f0b1faae136f24fc092b57545eebc40bb5357726bd7",
     "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
     "lake-manifest.json": "37a033f45f4230e9c6d04d573f0a8fd6e2c611cf9d849faa3179e5db32e3a1be"
   },
@@ -1596,6 +1596,7 @@
   },
   "declarations_verified": 124,
   "axioms_stdout_sha256": "38cd8d65962f89d3ff863126ff092d9f3ff928d52accc935dd31c4d6571b3d0c",
+  "axioms_out": "FrustrationFreeGaps/axioms.out",
   "kernel_audit": {
     "ok": true,
     "theorem_types": {
@@ -4005,6 +4006,5 @@
         "FrustrationFreeGaps.Sanity.weightedConflictMatrix_neg"
       ]
     }
-  },
-  "axioms_out": "FrustrationFreeGaps/axioms.out"
+  }
 }
