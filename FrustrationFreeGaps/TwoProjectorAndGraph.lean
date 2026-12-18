@@ -1289,7 +1289,8 @@ theorem comb_conflict_gap_bound {N : ℕ} [NeZero N] (hN3 : 3 ≤ N)
 For every finite simple graph `(E, adj)` with at least one edge (`∃ e₁ e₂, adj e₁ e₂`), every
 `μ` with `IsLargestEigenvalue (graphAdjMatrix adj) μ` satisfies `1 ≤ μ`, and for every
 `c ∈ (0, 1 / μ)` there exist rank-1 orthogonal projections `P : E → M_{Option E}(ℂ)` such that:
-1. `IsFrustrationFree P` and `∀ e, (P e).trace = 1` (`Option.none` spans a zero-energy ground state),
+1. `IsFrustrationFree P` and `∀ e, (P e).trace = 1` (there exists a nonzero common zero-energy
+   ground state; in the library proof this is witnessed by `Pi.single none 1`),
 2. `∀ e e', e ≠ e' → ¬ adj e e' → P e * P e' = 0` (exact conflict-graph commutativity),
 3. `∀ e e', adj e e' → HasExactSpectralGap (P e + P e') (1 - c)` (exact pairwise gap `1 - c`),
 4. `HasExactSpectralGap (∑_e P_e) (1 - c * μ)` (exact global spectral gap `1 - c λ_max(Γ)`). -/

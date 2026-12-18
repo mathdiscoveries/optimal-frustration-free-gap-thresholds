@@ -14,11 +14,11 @@ set_option autoImplicit false
 set_option relaxedAutoImplicit false
 
 /-!
-# Sanity Tests and Non-Vacuity Witnesses (`FrustrationFreeGaps.Sanity`)
+# Sanity Tests and Hypothesis-Satisfiability Witnesses (`FrustrationFreeGaps.Sanity`)
 
 Exercises 100% of the Trusted Definition Surface of `Challenge.lean` (all 43 non-Sort definitions
 and parameterized type abbreviations) with both affirmative and negative kernel-checked theorems,
-and supplies nontrivial kernel-bound non-vacuity witnesses (`∃ ..., True`) for all 25 binder-bearing
+and supplies nontrivial kernel-bound hypothesis-satisfiability witnesses (`∃ ..., True`) for all 25 binder-bearing
 compared theorems (`C01`–`C04`, `C07`–`C12`, `C14`–`C19`, `C23`–`C26`, `C28`–`C32`).
 
 Generated and checked by AI systems. No human mathematician has yet refereed the proof.
@@ -431,7 +431,7 @@ theorem entangledExcitedGraphHam_neg :
       (fun _ => 0) (fun _ => 0) ≠ 1 := by
   simp [entangledExcitedGraphHam, entangledExcitedBondProj]
 
-/-! ## 2. Non-Vacuity Witnesses for All 25 Binder-Bearing Compared Theorems -/
+/-! ## 2. Hypothesis-Satisfiability Witnesses for All 25 Binder-Bearing Compared Theorems -/
 
 -- C01: periodic_ring_decomposition_eq
 theorem periodic_ring_decomposition_eq_nonvacuous :
