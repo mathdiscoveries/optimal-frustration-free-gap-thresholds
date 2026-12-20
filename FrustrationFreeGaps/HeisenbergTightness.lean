@@ -24,9 +24,11 @@ Establishes:
    Explicit failure of `(H_4^∘)^2 ⪰ ∑_{i=0}^3 M(h_i, h_{i+1}, h_{i+2})` on the 4-qubit Heisenberg ring.
 3. **Theorem 3 (`heisenbergOpenFour_hasExactSpectralGap`, `heisenbergRing_spinWave_eigenstate`,
    `heisenberg_four_site_threshold_tight`):**
-   Exact 4-site open gap `t_4^* = 1 - 1/√2`, ferromagnetic product ground states `|0⟩^⊗m` and `|1⟩^⊗m`,
-   periodic 1-magnon Fourier spin-wave eigenvalue `1 - cos(2π/m) → 0`, and impossibility of any
-   universal positive ring gap bound at `ε₄ = 1 - 1/√2`.
+   Exact 4-site open gap `t_4^* = 1 - 1/√2` above an existentially witnessed nontrivial zero ground
+   space, periodic 1-magnon Fourier spin-wave eigenvalue `1 - cos(2π/m) → 0`, and impossibility of
+   any universal positive ring gap bound at `ε₄ = 1 - 1/√2` (specific bond annihilation of the
+   all-zero and all-one ferromagnetic product states `|0⟩^⊗m` and `|1⟩^⊗m` is proved separately by
+   the non-compared library helper `pvbsBondProj_mulVec_ferro`, outside `comparator.json`).
 -/
 
 public section
