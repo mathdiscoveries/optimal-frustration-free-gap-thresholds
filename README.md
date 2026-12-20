@@ -20,10 +20,11 @@ lake build FrustrationFreeGaps.Sanity FrustrationFreeGaps.Verify
 lake env lean FrustrationFreeGaps/Verify.lean
 
 # Replay the Palomar comparator against Challenge.lean and Solution.lean
-# (requires the Palomar `comparator` executable on PATH; on platforms without
-# Linux sandbox support pass `--inadvisably-no-sandbox` before `--config`,
-# or run `.github/workflows/palomar-preflight.yml` on GitHub Actions):
-lake comparator --config comparator.json
+# (requires the standalone Palomar `comparator` executable on PATH inside the
+# Lake environment; on platforms without Linux sandbox support pass
+# `--inadvisably-no-sandbox` before `--config`, or run
+# `.github/workflows/palomar-preflight.yml` on GitHub Actions):
+lake env comparator --config comparator.json
 ```
 
 ## Module Structure
