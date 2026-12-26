@@ -1,0 +1,545 @@
+{
+  "checks": [
+    {
+      "detail": "",
+      "name": "thm1_symbolic_m5",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "thm1_symbolic_m6",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "thm1_symbolic_m7",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "thm1_symbolic_m8",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "thm1_inhomogeneous_m5_exact_zero",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "thm1_inhomogeneous_m6_psd",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "thm1_m4_heisenberg_fails_psd",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "thm2_sos_8_basis_equations",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "thm2_w1_positivity_poly",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "thm2_w2_positivity_poly",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "thm2_threshold_ordering",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "thm3_pvbs4_gap_q_0.25",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "thm3_pvbs4_gap_q_0.5",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "thm3_pvbs4_gap_q_0.875",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "thm3_pvbs4_gap_q_1.0",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "thm3_pvbs4_gap_q_2.0",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "thm3_pvbs4_gap_q_4.0",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "thm3_heis_ring_m3",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "thm3_heis_ring_m4",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "thm3_heis_ring_m5",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "thm3_heis_ring_m6",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "thm3_heis_ring_m7",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "thm3_heis_ring_m8",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "thm4_coeff_pq_qp",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "thm4_coeff_p",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "thm4_coeff_q",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "thm4_coeff_pqp_zero",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "thm5_lieb_lt_hjl",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "thm5_hhex_lt_hjl",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "thm5_comb_lt_hjl",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "thm5_comb_perron_eig",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "thm6_comb4_mu",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "thm6_gram_exact_n8",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "thm6_gram_exact_n10",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "thm7_one_minus_eps4_sq",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "thm7_pvbs78_rat_fraction",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "thm7_pvbs78_radicand_identity",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "thm7_pvbs78_ordering",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "thm7_outward_rounding",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "thm7_pvbs78_ring_m5",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "thm7_pvbs78_ring_m6",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "thm7_pvbs78_ring_m7",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "thm7_pvbs78_ring_m8",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "thm7_qudit_pair_d3",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "thm7_qudit_pair_d5",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "thm7_qudit_pair_d6",
+      "ok": true
+    }
+  ],
+  "input_params": [],
+  "schema": "paper-numbers-v1",
+  "tables": {},
+  "values": {
+    "comb_cw_dec": {
+      "auxiliary": false,
+      "key": "comb_cw_dec",
+      "note": "Comb Collatz-Wielandt threshold (5-sqrt(5))/4",
+      "ratio": null,
+      "raw": "0.6909830056250525",
+      "tex": "0.690983",
+      "word": null
+    },
+    "comb_d5_dec": {
+      "auxiliary": false,
+      "key": "comb_d5_dec",
+      "note": "Comb d=5 global gap lower bound (3-sqrt(5))/4",
+      "ratio": null,
+      "raw": "0.19098300562505255",
+      "tex": "0.190983",
+      "word": null
+    },
+    "comb_mu_dec": {
+      "auxiliary": false,
+      "key": "comb_mu_dec",
+      "note": "Comb line-graph Perron eigenvalue 1+sqrt(5)",
+      "ratio": null,
+      "raw": "3.23606797749979",
+      "tex": "3.236068",
+      "word": null
+    },
+    "heavyhex_d5_dec": {
+      "auxiliary": false,
+      "key": "heavyhex_d5_dec",
+      "note": "Heavy-hex d=5 global gap lower bound 1/4",
+      "ratio": null,
+      "raw": "0.25",
+      "tex": "0.250000",
+      "word": null
+    },
+    "heis_lam1_m5": {
+      "auxiliary": false,
+      "key": "heis_lam1_m5",
+      "note": "1 - cos(2pi/5)",
+      "ratio": null,
+      "raw": "0.6909830056250525",
+      "tex": "0.690983",
+      "word": null
+    },
+    "heis_lam1_m6": {
+      "auxiliary": false,
+      "key": "heis_lam1_m6",
+      "note": "1 - cos(2pi/6)",
+      "ratio": null,
+      "raw": "0.4999999999999999",
+      "tex": "0.500000",
+      "word": null
+    },
+    "heis_lam1_m8": {
+      "auxiliary": false,
+      "key": "heis_lam1_m8",
+      "note": "1 - cos(2pi/8)",
+      "ratio": null,
+      "raw": "0.2928932188134524",
+      "tex": "0.292893",
+      "word": null
+    },
+    "hhex_cw_dec": {
+      "auxiliary": false,
+      "key": "hhex_cw_dec",
+      "note": "Heavy-hex Collatz-Wielandt threshold 2/3",
+      "ratio": null,
+      "raw": "0.6666666666666666",
+      "tex": "0.666667",
+      "word": null
+    },
+    "hhex_hjl_dec": {
+      "auxiliary": false,
+      "key": "hhex_hjl_dec",
+      "note": "Heavy-hex HJL threshold 3/4",
+      "ratio": null,
+      "raw": "0.75",
+      "tex": "0.750000",
+      "word": null
+    },
+    "lieb_cw_dec": {
+      "auxiliary": false,
+      "key": "lieb_cw_dec",
+      "note": "Lieb Collatz-Wielandt threshold 3/4",
+      "ratio": null,
+      "raw": "0.75",
+      "tex": "0.750000",
+      "word": null
+    },
+    "lieb_d6_dec": {
+      "auxiliary": false,
+      "key": "lieb_d6_dec",
+      "note": "Lieb d=6 global gap lower bound 1/5",
+      "ratio": null,
+      "raw": "0.2",
+      "tex": "0.200000",
+      "word": null
+    },
+    "lieb_hjl_dec": {
+      "auxiliary": false,
+      "key": "lieb_hjl_dec",
+      "note": "Lieb HJL threshold 5/6",
+      "ratio": null,
+      "raw": "0.8333333333333334",
+      "tex": "0.833333",
+      "word": null
+    },
+    "m4_heis_rem_min": {
+      "auxiliary": false,
+      "key": "m4_heis_rem_min",
+      "note": "Minimum eigenvalue (-3) of m=4 Heisenberg residual",
+      "ratio": null,
+      "raw": "-3",
+      "tex": "-3",
+      "word": "minus three"
+    },
+    "phi_dec": {
+      "auxiliary": false,
+      "key": "phi_dec",
+      "note": "Golden ratio weight (1+sqrt(5))/2",
+      "ratio": null,
+      "raw": "1.618033988749895",
+      "tex": "1.618034",
+      "word": null
+    },
+    "pvbs78_c_rat_dec": {
+      "auxiliary": false,
+      "key": "pvbs78_c_rat_dec",
+      "note": "Rational local coefficient 75/25538 (6-place floor)",
+      "ratio": null,
+      "raw": "0.002936",
+      "tex": "0.002936",
+      "word": null
+    },
+    "pvbs78_c_sharp_dec": {
+      "auxiliary": false,
+      "key": "pvbs78_c_sharp_dec",
+      "note": "Sharp local coefficient c*(eps_4(7/8)) (6-place floor)",
+      "ratio": null,
+      "raw": "0.002948",
+      "tex": "0.002948",
+      "word": null
+    },
+    "pvbs78_eps4_dec": {
+      "auxiliary": false,
+      "key": "pvbs78_eps4_dec",
+      "note": "Exact open 4-site gap of q=7/8 ferromagnetic XXZ",
+      "ratio": null,
+      "raw": "0.29915080094784674",
+      "tex": "0.299151",
+      "word": null
+    },
+    "pvbs78_exact_k0_dec": {
+      "auxiliary": false,
+      "key": "pvbs78_exact_k0_dec",
+      "note": "Exact 1-magnon k=0 periodic gap at q=7/8",
+      "ratio": null,
+      "raw": "0.008849557522123894",
+      "tex": "0.008850",
+      "word": null
+    },
+    "pvbs78_exact_k0_den": {
+      "auxiliary": false,
+      "key": "pvbs78_exact_k0_den",
+      "note": "Denominator of exact 1-magnon k=0 gap at q=7/8",
+      "ratio": null,
+      "raw": "113",
+      "tex": "113",
+      "word": "one hundred thirteen"
+    },
+    "pvbs78_radicand": {
+      "auxiliary": false,
+      "key": "pvbs78_radicand",
+      "note": "Square-free radicand in sharp ring bound",
+      "ratio": null,
+      "raw": "12569",
+      "tex": "12{,}569",
+      "word": "twelve thousand five hundred sixty-nine"
+    },
+    "pvbs78_rat_dec": {
+      "auxiliary": false,
+      "key": "pvbs78_rat_dec",
+      "note": "Rational ring lower bound 225/25538 (6-place floor)",
+      "ratio": null,
+      "raw": "0.00881",
+      "tex": "0.008810",
+      "word": null
+    },
+    "pvbs78_rat_den": {
+      "auxiliary": false,
+      "key": "pvbs78_rat_den",
+      "note": "Denominator of rational ring lower bound",
+      "ratio": null,
+      "raw": "25538",
+      "tex": "25{,}538",
+      "word": "twenty-five thousand five hundred thirty-eight"
+    },
+    "pvbs78_rat_num": {
+      "auxiliary": false,
+      "key": "pvbs78_rat_num",
+      "note": "Numerator of rational ring lower bound",
+      "ratio": null,
+      "raw": "225",
+      "tex": "225",
+      "word": "two hundred twenty-five"
+    },
+    "pvbs78_ring_gap_m5": {
+      "auxiliary": false,
+      "key": "pvbs78_ring_gap_m5",
+      "note": "Numerical q=7/8 XXZ ring spectral gap at m=5",
+      "ratio": null,
+      "raw": "0.008849557522124008",
+      "tex": "0.008850",
+      "word": null
+    },
+    "pvbs78_ring_gap_m6": {
+      "auxiliary": false,
+      "key": "pvbs78_ring_gap_m6",
+      "note": "Numerical q=7/8 XXZ ring spectral gap at m=6",
+      "ratio": null,
+      "raw": "0.008849557522123868",
+      "tex": "0.008850",
+      "word": null
+    },
+    "pvbs78_ring_gap_m7": {
+      "auxiliary": false,
+      "key": "pvbs78_ring_gap_m7",
+      "note": "Numerical q=7/8 XXZ ring spectral gap at m=7",
+      "ratio": null,
+      "raw": "0.008849557522123595",
+      "tex": "0.008850",
+      "word": null
+    },
+    "pvbs78_ring_gap_m8": {
+      "auxiliary": false,
+      "key": "pvbs78_ring_gap_m8",
+      "note": "Numerical q=7/8 XXZ ring spectral gap at m=8",
+      "ratio": null,
+      "raw": "0.008849557522124027",
+      "tex": "0.008850",
+      "word": null
+    },
+    "pvbs78_sharp_dec": {
+      "auxiliary": false,
+      "key": "pvbs78_sharp_dec",
+      "note": "Sharp ring lower bound at q=7/8 XXZ (6-place floor)",
+      "ratio": null,
+      "raw": "0.008845",
+      "tex": "0.008845",
+      "word": null
+    },
+    "pvbs78_sharp_den": {
+      "auxiliary": false,
+      "key": "pvbs78_sharp_den",
+      "note": "Denominator of sharp ring lower bound",
+      "ratio": null,
+      "raw": "904",
+      "tex": "904",
+      "word": "nine hundred four"
+    },
+    "pvbs78_sq_den": {
+      "auxiliary": false,
+      "key": "pvbs78_sq_den",
+      "note": "Denominator of (1 - eps_4(7/8))^2",
+      "ratio": null,
+      "raw": "12769",
+      "tex": "12{,}769",
+      "word": "twelve thousand seven hundred sixty-nine"
+    },
+    "pvbs78_sq_num": {
+      "auxiliary": false,
+      "key": "pvbs78_sq_num",
+      "note": "Numerator of (1 - eps_4(7/8))^2",
+      "ratio": null,
+      "raw": "6272",
+      "tex": "6272",
+      "word": "six thousand two hundred seventy-two"
+    },
+    "t4_gm_dec": {
+      "auxiliary": false,
+      "key": "t4_gm_dec",
+      "note": "Gosset-Mozgunov four-site threshold 3/10",
+      "ratio": null,
+      "raw": "0.3",
+      "tex": "0.300000",
+      "word": null
+    },
+    "t4_knabe_dec": {
+      "auxiliary": false,
+      "key": "t4_knabe_dec",
+      "note": "Knabe four-site threshold 1/3",
+      "ratio": null,
+      "raw": "0.3333333333333333",
+      "tex": "0.333333",
+      "word": null
+    },
+    "t4_opt_dec": {
+      "auxiliary": false,
+      "key": "t4_opt_dec",
+      "note": "Optimal four-site threshold 1 - 1/sqrt(2)",
+      "ratio": null,
+      "raw": "0.29289321881345254",
+      "tex": "0.292893",
+      "word": null
+    }
+  }
+}
