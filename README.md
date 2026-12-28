@@ -49,6 +49,23 @@ lake env comparator --config comparator.json
 - **David Gosset and Evgeny Mozgunov (2016)**, *"Local gap threshold for frustration-free spin systems"*, *Journal of Mathematical Physics* 57 (2016), 091901 (`doi:10.1063/1.4962337`, `arXiv:1512.00088`) — Theorem 3 proves the periodic translation-invariant 1D local gap threshold `6/(n(n+1))` (`3/10` at `n = 4` for `m > 8`), and the paragraph immediately following Theorem 3 (p. 6) introduces the gapless Heisenberg singlet-chain obstruction with open-chain gap `1 - cos(pi/n)` (`1 - 1/sqrt(2)` at `n = 4`), serving as primary antecedent for Theorem 3 / `heisenberg_four_site_threshold_tight` (reached by our translation-free sufficient bound for all `m >= 5`).
 - **Marius Lemm and Evgeny Mozgunov (2019)**, *"Spectral gaps of frustration-free spin systems with boundary"*, *Journal of Mathematical Physics* 60 (2019), 051901 (`doi:10.1063/1.5089773`, `arXiv:1801.08915`) — finite-size spectral-gap criteria with open boundary conditions.
 - **Nicholas Hunter-Jones and Marius Lemm (2025)**, *"Two classes of quantum spin systems that are gapped on any bounded-degree graph"* (`arXiv:2509.22438`) — Proposition 3.1 eq. (14) proves the maximum-degree pairwise gap threshold `1 - 1/(2 k_max - 2)` on bounded-degree graphs, while its intermediate per-bond degree step eqs. (15)–(16) already yields `1 - (1 - gamma_2)(d_u + d_v - 2)` (`3*gamma_2 - 2` on biregular heavy-hex and `4*gamma_2 - 3` on biregular Lieb in the physical vertex-incidence setting, distinct from our weighted comb threshold `(5 - sqrt(5))/4` and abstract conflict-graph theorem).
+- Sven Bachmann, Bruno Nachtergaele (2012), "Product vacua with boundary states" ([arXiv:1112.4097](https://doi.org/10.1103/PhysRevB.86.035149)).
+- Sven Bachmann, Eman Hamza, Bruno Nachtergaele, Amanda Young (2015), "Product Vacua and Boundary State Models in d Dimensions" ([arXiv:1410.0398](https://doi.org/10.1007/s10955-015-1260-7)).
+- Anurag Anshu (2020), "Improved local spectral gap thresholds for lattices of finite dimension" ([arXiv:1909.01516](https://doi.org/10.1103/PhysRevB.101.165104)).
+- Ari Mizel, Van Molino, "Renormalization method for proving frustration-free local spin chains are gapped" ([arXiv:2111.09358](https://arxiv.org/abs/2111.09358)).
+- Marius Lemm, David Xiang (2022), "Quantitatively improved finite-size criteria for spectral gaps" ([arXiv:2112.07756](https://doi.org/10.1088/1751-8121/ac7989)).
+- Shivan Mittal, Nicholas Hunter-Jones (2023), "Local random quantum circuits form approximate designs on arbitrary architectures" ([arXiv:2310.19355](https://arxiv.org/abs/2310.19355)).
+- Marius Lemm, Angelo Lucia (2025), "On the critical finite-size gap scaling for frustration-free Hamiltonians" ([arXiv:2409.09685](https://arxiv.org/abs/2409.09685)).
+- Kshiti Sneh Rai, Ilya Kull, Patrick Emonts, Jordi Tura, Norbert Schuch, Flavio Baccari (2026), "A Hierarchy of Spectral Gap Certificates for Frustration-Free Spin Systems" ([arXiv:2411.03680](https://doi.org/10.22331/q-2026-04-13-2065)).
+- Jonathan Leake, Anqi Li, "Beyond the Bochner Method: Optimal Spectral Gaps for Block Dynamics of Spin Systems like the $O(N)$ Model" ([arXiv:2611.05228](https://arxiv.org/abs/2611.05228)).
+- Hao Tan, Qimin Zhang, Yinsheng Liao, "Sharp high-dimensional threshold in the product-weighted Knabe spectral-gap criterion" ([arXiv:2612.35848](https://arxiv.org/abs/2612.35848)).
+- Ian Affleck, Tom Kennedy, Elliott H. Lieb, Hal Tasaki (1988), "Valence bond ground states in isotropic quantum antiferromagnets" ([doi:10.1007/bf01218021](https://doi.org/10.1007/BF01218021)).
+- Bruno Nachtergaele (1996), "The spectral gap for some spin chains with discrete symmetry breaking" ([doi:10.1007/bf02099509](https://doi.org/10.1007/BF02099509)).
+- Matthew B. Hastings, Tohru Koma (2006), "Spectral Gap and Exponential Decay of Correlations" ([doi:10.1007/s00220-006-0030-4](https://doi.org/10.1007/s00220-006-0030-4)).
+- Bruno Nachtergaele, Robert Sims (2006), "Lieb-Robinson Bounds and the Exponential Clustering Theorem" ([doi:10.1007/s00220-006-1556-1](https://doi.org/10.1007/s00220-006-1556-1)).
+- Toby S. Cubitt, David Perez-Garcia, Michael M. Wolf (2015), "Undecidability of the spectral gap" ([doi:10.1038/nature16059](https://doi.org/10.1038/nature16059)).
+- M B Hastings (2007), "An area law for one-dimensional quantum systems" ([doi:10.1088/1742-5468/2007/08/p08024](https://doi.org/10.1088/1742-5468/2007/08/P08024)).
+- Christopher Chamberland, Guanyu Zhu, Theodore J. Yoder, Jared B. Hertzberg, Andrew W. Cross (2020), "Topological and Subsystem Codes on Low-Degree Graphs with Flag Qubits" ([doi:10.1103/physrevx.10.011022](https://doi.org/10.1103/PhysRevX.10.011022)).
 
 ## Provenance and Review Status
 

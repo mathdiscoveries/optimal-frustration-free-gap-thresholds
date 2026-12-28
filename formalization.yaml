@@ -103,6 +103,186 @@ sources:
     relationship: background
     author_endorsement: n/a
     note: "Hunter-Jones and Lemm (2025), arXiv:2509.22438; Proposition 3.1 eq. (14) establishes the maximum-degree pairwise gap threshold 1 - 1/(2 k_max - 2) on bounded-degree graphs, while its intermediate per-bond degree step eqs. (15)-(16) yields 1 - (1 - gamma_2)(d_u + d_v - 2) (matching 3*gamma_2 - 2 on heavy-hex and 4*gamma_2 - 3 on Lieb in the physical vertex-incidence setting, distinct from our weighted Collatz-Wielandt comb bound (5 - sqrt(5))/4 and abstract conflict-graph projection theorem)."
+  - title: "Product vacua with boundary states"
+    authors:
+      - "Sven Bachmann"
+      - "Bruno Nachtergaele"
+    id: "arXiv:1112.4097"
+    type: paper
+    location: "https://doi.org/10.1103/PhysRevB.86.035149"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background prior-work reference (2012) surfaced in bib."
+  - title: "Product Vacua and Boundary State Models in d Dimensions"
+    authors:
+      - "Sven Bachmann"
+      - "Eman Hamza"
+      - "Bruno Nachtergaele"
+      - "Amanda Young"
+    id: "arXiv:1410.0398"
+    type: paper
+    location: "https://doi.org/10.1007/s10955-015-1260-7"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background prior-work reference (2015) surfaced in bib."
+  - title: "Improved local spectral gap thresholds for lattices of finite dimension"
+    authors:
+      - "Anurag Anshu"
+    id: "arXiv:1909.01516"
+    type: paper
+    location: "https://doi.org/10.1103/PhysRevB.101.165104"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background prior-work reference (2020) surfaced in bib, litsearch."
+  - title: "Renormalization method for proving frustration-free local spin chains are gapped"
+    authors:
+      - "Ari Mizel"
+      - "Van Molino"
+    id: "arXiv:2111.09358"
+    type: paper
+    location: "https://arxiv.org/abs/2111.09358"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background prior-work reference surfaced in litsearch."
+  - title: "Quantitatively improved finite-size criteria for spectral gaps"
+    authors:
+      - "Marius Lemm"
+      - "David Xiang"
+    id: "arXiv:2112.07756"
+    type: paper
+    location: "https://doi.org/10.1088/1751-8121/ac7989"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background prior-work reference (2022) surfaced in bib, litsearch. Published/alternate record: doi:10.1088/1751-8121/ac7989."
+  - title: "Local random quantum circuits form approximate designs on arbitrary architectures"
+    authors:
+      - "Shivan Mittal"
+      - "Nicholas Hunter-Jones"
+    id: "arXiv:2310.19355"
+    type: paper
+    location: "https://arxiv.org/abs/2310.19355"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background prior-work reference (2023) surfaced in bib, litsearch."
+  - title: "On the critical finite-size gap scaling for frustration-free Hamiltonians"
+    authors:
+      - "Marius Lemm"
+      - "Angelo Lucia"
+    id: "arXiv:2409.09685"
+    type: paper
+    location: "https://arxiv.org/abs/2409.09685"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background prior-work reference (2025) surfaced in bib, litsearch."
+  - title: "A Hierarchy of Spectral Gap Certificates for Frustration-Free Spin Systems"
+    authors:
+      - "Kshiti Sneh Rai"
+      - "Ilya Kull"
+      - "Patrick Emonts"
+      - "Jordi Tura"
+      - "Norbert Schuch"
+      - "Flavio Baccari"
+    id: "arXiv:2411.03680"
+    type: paper
+    location: "https://doi.org/10.22331/q-2026-04-13-2065"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background prior-work reference (2026) surfaced in bib, litsearch. Published/alternate record: doi:10.22331/q-2026-04-13-2065."
+  - title: "Beyond the Bochner Method: Optimal Spectral Gaps for Block Dynamics of Spin Systems like the $O(N)$ Model"
+    authors:
+      - "Jonathan Leake"
+      - "Anqi Li"
+    id: "arXiv:2611.05228"
+    type: paper
+    location: "https://arxiv.org/abs/2611.05228"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background prior-work reference surfaced in litsearch."
+  - title: "Sharp high-dimensional threshold in the product-weighted Knabe spectral-gap criterion"
+    authors:
+      - "Hao Tan"
+      - "Qimin Zhang"
+      - "Yinsheng Liao"
+    id: "arXiv:2612.35848"
+    type: paper
+    location: "https://arxiv.org/abs/2612.35848"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background prior-work reference surfaced in litsearch."
+  - title: "Valence bond ground states in isotropic quantum antiferromagnets"
+    authors:
+      - "Ian Affleck"
+      - "Tom Kennedy"
+      - "Elliott H. Lieb"
+      - "Hal Tasaki"
+    id: "doi:10.1007/bf01218021"
+    type: paper
+    location: "https://doi.org/10.1007/BF01218021"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background prior-work reference (1988) surfaced in bib."
+  - title: "The spectral gap for some spin chains with discrete symmetry breaking"
+    authors:
+      - "Bruno Nachtergaele"
+    id: "doi:10.1007/bf02099509"
+    type: paper
+    location: "https://doi.org/10.1007/BF02099509"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background prior-work reference (1996) surfaced in bib."
+  - title: "Spectral Gap and Exponential Decay of Correlations"
+    authors:
+      - "Matthew B. Hastings"
+      - "Tohru Koma"
+    id: "doi:10.1007/s00220-006-0030-4"
+    type: paper
+    location: "https://doi.org/10.1007/s00220-006-0030-4"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background prior-work reference (2006) surfaced in bib."
+  - title: "Lieb-Robinson Bounds and the Exponential Clustering Theorem"
+    authors:
+      - "Bruno Nachtergaele"
+      - "Robert Sims"
+    id: "doi:10.1007/s00220-006-1556-1"
+    type: paper
+    location: "https://doi.org/10.1007/s00220-006-1556-1"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background prior-work reference (2006) surfaced in bib."
+  - title: "Undecidability of the spectral gap"
+    authors:
+      - "Toby S. Cubitt"
+      - "David Perez-Garcia"
+      - "Michael M. Wolf"
+    id: "doi:10.1038/nature16059"
+    type: paper
+    location: "https://doi.org/10.1038/nature16059"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background prior-work reference (2015) surfaced in bib."
+  - title: "An area law for one-dimensional quantum systems"
+    authors:
+      - "M B Hastings"
+    id: "doi:10.1088/1742-5468/2007/08/p08024"
+    type: paper
+    location: "https://doi.org/10.1088/1742-5468/2007/08/P08024"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background prior-work reference (2007) surfaced in bib."
+  - title: "Topological and Subsystem Codes on Low-Degree Graphs with Flag Qubits"
+    authors:
+      - "Christopher Chamberland"
+      - "Guanyu Zhu"
+      - "Theodore J. Yoder"
+      - "Jared B. Hertzberg"
+      - "Andrew W. Cross"
+    id: "doi:10.1103/physrevx.10.011022"
+    type: paper
+    location: "https://doi.org/10.1103/PhysRevX.10.011022"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background prior-work reference (2020) surfaced in bib."
 
 related_formalizations: []
 
