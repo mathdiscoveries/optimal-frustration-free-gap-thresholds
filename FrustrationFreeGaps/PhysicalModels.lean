@@ -11,8 +11,6 @@ public import FrustrationFreeGaps.FourSiteOptimal
 public import FrustrationFreeGaps.HeisenbergTightness
 public import FrustrationFreeGaps.TwoProjectorAndGraph
 
-import Mathlib.Tactic
-
 /-!
 # Theorem 7: Physical Spin Chain & Non-Regular Lattice Gap Certificates (`FrustrationFreeGaps.PhysicalModels`)
 
@@ -136,7 +134,7 @@ theorem pvbs_seven_eighths_ring_gap_certificate {m : ℕ} [NeZero m] (hm5 : 5 �
 
 /-! ## 2. Maximally Entangled Excited Qudit Projectors (`entangledExcitedBondProj`) -/
 
-/-- Auxiliary update setting qudit states `su` at `u` and `sv` at `v`. -/
+/-- Update `u` to `su` and then `v` to `sv`. The second assignment wins if `u = v`. -/
 def setTwoQudits {V : Type} [DecidableEq V] {d : ℕ} (u v : V) (su sv : Fin d)
     (σ : QuditLatticeState V d) : QuditLatticeState V d :=
   Function.update (Function.update σ u su) v sv
@@ -452,8 +450,8 @@ theorem entangledExcitedBondProj_comm_of_disjoint {V : Type} [Fintype V] [Decida
     rw [hr0, mul_zero]
   · rw [ite_eq_right hc1, ite_eq_right hc2]
 
-/-- Every loop-free graph Hamiltonian `entangledExcitedGraphHam d src dst` (`d ≥ 2`) is
-frustration-free, with `|0⟩^⊗V` as an exact zero-energy ground state. -/
+/-- For loop-free bonds and `d ≥ 2`, the proof uses the all-zero product state `|0⟩^⊗V`
+as the common kernel witness for the family of excited-state bond projections. -/
 theorem entangledExcitedGraph_isFrustrationFree {V E : Type} [Fintype V] [Fintype E] [DecidableEq V]
     {d : ℕ} (hd2 : 2 ≤ d) (src dst : E → V) (hne : ∀ e : E, src e ≠ dst e) :
     IsFrustrationFree (fun e : E => entangledExcitedBondProj d (src e) (dst e)) := by

@@ -7,8 +7,6 @@ module
 
 public import FrustrationFreeGaps.Defs
 
-import Mathlib.Tactic
-
 /-!
 # Foundational Operator Lemmas & Theorem 1: Periodic Ring Decomposition (`FrustrationFreeGaps.RingDecomposition`)
 

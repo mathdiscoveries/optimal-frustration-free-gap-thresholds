@@ -9,8 +9,6 @@ public import FrustrationFreeGaps.Defs
 public import FrustrationFreeGaps.RingDecomposition
 public import FrustrationFreeGaps.FourSiteOptimal
 
-import Mathlib.Tactic
-
 /-!
 # Theorem 3: Heisenberg Spin-Wave Tightness & Temperley–Lieb 4-Site Core (`FrustrationFreeGaps.HeisenbergTightness`)
 
@@ -40,8 +38,8 @@ namespace FrustrationFreeGaps
 
 /-! ## 1. Rank-One Ket Factoring of Two-Qubit Ferromagnetic `q`-XXZ Kink Bond Projectors -/
 
-/-- Normalized ket vector `|χ_{i,j}(q, bg)⟩` on `m` qubits fixing background configuration `bg`
-outside `{i, j}` and placing `(1 + q^2)^{-1/2} (|0_i 1_j⟩ - q |1_i 0_j⟩)` on `(i, j)`. -/
+/-- For `i ≠ j` this is a normalized kink ket on sites `i` and `j` with the fixed background
+`bg` elsewhere. For `i = j` it is zero. -/
 noncomputable def pvbsKet {m : ℕ} (q : ℝ) (i j : Fin m) (bg : SpinChainState m) :
     SpinChainState m → ℂ :=
   fun σ =>
@@ -49,7 +47,7 @@ noncomputable def pvbsKet {m : ℕ} (q : ℝ) (i j : Fin m) (bg : SpinChainState
       ((pvbsBondAmp q i j σ / Real.sqrt (1 + q ^ 2) : ℝ) : ℂ)
     else 0
 
-/-- Auxiliary update setting bits `bi` at `i` and `bj` at `j` on `SpinChainState m`. -/
+/-- Set bit `i` to `bi` and then bit `j` to `bj`. The second assignment wins if `i = j`. -/
 def setTwoBits {m : ℕ} (i j : Fin m) (bi bj : Bool) (σ : SpinChainState m) :
     SpinChainState m :=
   Function.update (Function.update σ i bi) j bj
@@ -303,8 +301,9 @@ theorem pvbsBondProj_mulVec_ferro {m : ℕ} (q : ℝ) {i j : Fin m} (hij : i ≠
     subst h1; cases h2
   simp [Pi.single_eq_of_ne h01, Pi.single_eq_of_ne h10]
 
-/-- Every ferromagnetic `q`-XXZ kink periodic ring with rank-one two-site interactions (`m ≥ 2`) is frustration-free, with `|0⟩^⊗m` and `|1⟩^⊗m` in its
-common ground space. -/
+/-- For `m ≥ 2`, the proof uses `|0⟩^⊗m` as the common kernel witness for the periodic `q`-XXZ bonds.
+For distinct sites, `pvbsBondProj_mulVec_ferro` shows that the bond annihilates both
+`|0⟩^⊗m` and `|1⟩^⊗m`. -/
 theorem pvbsRing_isFrustrationFree {m : ℕ} [NeZero m] (hm2 : 2 ≤ m) (q : ℝ) :
     IsFrustrationFree (fun i : Fin m => pvbsBondProj m q i (cycStep 1 i)) := by
   have hne : ∀ i : Fin m, i ≠ cycStep 1 i := by

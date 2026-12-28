@@ -132,13 +132,13 @@ noncomputable def pvbsOpenFourHam (q : ℝ) :
     Matrix (SpinChainState 4) (SpinChainState 4) ℂ :=
   pvbsBondProj 4 q 0 1 + pvbsBondProj 4 q 1 2 + pvbsBondProj 4 q 2 3
 
-/-- Periodic `m`-site ferromagnetic `q`-XXZ kink ring Hamiltonian (rank-one two-site interactions)
-`H_m^∘(q) = ∑_{i ∈ Fin m} h_{i, i+1}(q)`. -/
+/-- For `m ≥ 2` this is the periodic `q`-XXZ sum of rank-one two-site interactions.
+At `m = 1` the sole term is zero. -/
 noncomputable def pvbsRingHam (m : ℕ) [NeZero m] (q : ℝ) :
     Matrix (SpinChainState m) (SpinChainState m) ℂ :=
   ∑ i : Fin m, pvbsBondProj m q i (cycStep 1 i)
 
-/-- SU(2)-invariant Heisenberg singlet bond projector `h_{i,j} = |Ψ⁻⟩⟨Ψ⁻|_{i,j}` (`q = 1`). -/
+/-- For `i ≠ j` this is the embedded `q = 1` singlet projector. For `i = j` it is zero. -/
 noncomputable def heisenbergBondProj (m : ℕ) (i j : Fin m) :
     Matrix (SpinChainState m) (SpinChainState m) ℂ :=
   pvbsBondProj m 1 i j
@@ -148,7 +148,7 @@ noncomputable def heisenbergOpenFourHam :
     Matrix (SpinChainState 4) (SpinChainState 4) ℂ :=
   pvbsOpenFourHam 1
 
-/-- Periodic `m`-site Heisenberg singlet ring Hamiltonian `H_m^∘ = ∑_{i ∈ Fin m} h_{i, i+1}`. -/
+/-- For `m ≥ 2` the sum is the periodic singlet Hamiltonian. At `m = 1` it is zero. -/
 noncomputable def heisenbergRingHam (m : ℕ) [NeZero m] :
     Matrix (SpinChainState m) (SpinChainState m) ℂ :=
   pvbsRingHam m 1
@@ -183,8 +183,8 @@ def IsLargestEigenvalue {E : Type} [Fintype E] [DecidableEq E]
   A.IsHermitian ∧ (∃ v : E → ℝ, v ≠ 0 ∧ A.mulVec v = μ • v) ∧
     (μ • (1 : Matrix E E ℝ) - A).PosSemidef
 
-/-- Maximum-degree pairwise local gap threshold `1 - 1 / (2 k_max - 2)` on graphs of maximum vertex
-degree `k_max` (Hunter-Jones and Lemm 2025, Proposition 3.1). -/
+/-- Hunter-Jones and Lemm’s threshold `1 - 1 / (2 k_max - 2)` for `k_max ≥ 2`
+(2025, Proposition 3.1). The formula is totalized in Lean for smaller arguments. -/
 noncomputable def maxDegreePairThreshold (kMax : ℕ) : ℝ :=
   1 - 1 / (2 * (kMax : ℝ) - 2)
 

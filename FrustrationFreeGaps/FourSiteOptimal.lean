@@ -8,8 +8,6 @@ module
 public import FrustrationFreeGaps.Defs
 public import FrustrationFreeGaps.RingDecomposition
 
-import Mathlib.Tactic
-
 /-!
 # Theorem 2: Optimal Four-Site Threshold `1 - 1/√2` via Rational SOS Congruence (`FrustrationFreeGaps.FourSiteOptimal`)
 

@@ -1,1257 +1,1092 @@
 {
   "schema_version": 2,
   "target": "FrustrationFreeGaps",
-  "spec_module": "Challenge",
-  "sources_sha256": "525b672365575d7ebab359e0fd63adb42ccb3938a5c376861daeecde0303df74",
-  "scope": "28 compared claims across 7 of 7 named results (15 main and 13 supporting), 43 definitions and abbreviations, 132 verification checks and 124 axiom-report commands. The 106 public sanity theorems comprise 86 definition tests and 20 witnesses for 25 binder-bearing claims. Three statements are closed. There are 0 registered open problems and 0 external compute barriers.",
-  "open_problems": [],
-  "external_hypotheses": [],
+  "discipline": "physics",
+  "sources_sha256": "5ab750fdc6bcd120211603e13d3558a85820a4adb9808416d2146cbb296e9917",
+  "scope": {
+    "axiom_reports": 124,
+    "specification_definitions": 35,
+    "compared_theorems": 28,
+    "supporting": 96,
+    "note": "FrustrationFreeGaps/Verify.lean runs #print axioms on 124 declarations: the 28 library theorems that prove the statements compared in Challenge.lean and 96 other declarations. Verify.lean queries no other declaration, and a program wrote these counts from Lean's own list after the audit."
+  },
   "claims": [
     {
+      "id": "C01",
       "claim_id": "C01",
+      "is_main": false,
       "informal_statement": "For every integer m >= 5, finite index type idx, and family h : Fin m -> Matrix idx idx C of orthogonal projections IsOrthoProj (h i), periodicRingHam h * periodicRingHam h - sum_{i : Fin m} taperedTripleOp (h i) (h (cycStep 1 i)) (h (cycStep 2 i)) equals the sum over all ordered pairs p = (i, j) in Fin m x Fin m with cyclicDist i j >= 3 of h i * h j, requiring zero translation-invariance hypothesis.",
       "lean_theorem": "FrustrationFreeGaps.periodic_ring_decomposition_eq",
       "lean_statement_sha256": "97d4f62306daa6e01ac753c234b43abcf9cddfe88d91af67265a1b6ff7dc3ae0",
-      "is_main": false,
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": "FrustrationFreeGaps.Sanity.periodic_ring_decomposition_eq_nonvacuous",
-      "justification": "All ordered pairs at distance at least three contribute in product order. No covariance condition."
+      "justification": "The filtered product type runs over ordered pairs at distance at least three. Expansion uses idempotence on the diagonal and cyclic reindexing for the near pairs. There is no commutation or translation premise.",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "FrustrationFreeGaps.Sanity.periodic_ring_decomposition_eq_nonvacuous"
     },
     {
+      "id": "C02",
       "claim_id": "C02",
+      "is_main": true,
       "informal_statement": "For every integer m >= 5, finite index type idx, and family h : Fin m -> Matrix idx idx C of orthogonal projections satisfying h i * h j = h j * h i whenever cyclicDist i j >= 2, loewnerGe (periodicRingHam h * periodicRingHam h) (sum_{i : Fin m} taperedTripleOp (h i) (h (cycStep 1 i)) (h (cycStep 2 i))) holds.",
       "lean_theorem": "FrustrationFreeGaps.periodic_ring_decomposition_loewnerGe",
       "lean_statement_sha256": "255d422c9e18f26ffad70c769fdc630a49e6807d400bc2e355317ae9d02ffc18",
-      "is_main": true,
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": "FrustrationFreeGaps.Sanity.periodic_ring_decomposition_loewnerGe_nonvacuous",
-      "justification": "The added commutation condition starts at distance two. The Loewner difference has H² first."
+      "justification": "For every m ≥ 5 the distance-two-or-greater commutation hypothesis makes each residual product in C01 positive semidefinite. The difference is taken in the direction H² minus the window sum.",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "FrustrationFreeGaps.Sanity.periodic_ring_decomposition_loewnerGe_nonvacuous"
     },
     {
+      "id": "C03",
       "claim_id": "C03",
+      "is_main": false,
       "informal_statement": "At ring length m = 5, for every finite index type idx and family h : Fin 5 -> Matrix idx idx C of orthogonal projections, periodicRingHam h * periodicRingHam h = sum_{i : Fin 5} taperedTripleOp (h i) (h (cycStep 1 i)) (h (cycStep 2 i)) holds as an exact operator identity.",
       "lean_theorem": "FrustrationFreeGaps.periodic_ring_decomposition_five",
       "lean_statement_sha256": "440223ad9e8ba44de515d5ea59eab91898c69c1f9a11d344cae9add60b62945d",
-      "is_main": false,
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": "FrustrationFreeGaps.Sanity.periodic_ring_decomposition_five_nonvacuous",
-      "justification": "The size is fixed at five and there is no commutation premise."
+      "justification": "On Fin 5 every pair has distance at most two. The residual sum is empty and the theorem states equality for arbitrary projections.",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "FrustrationFreeGaps.Sanity.periodic_ring_decomposition_five_nonvacuous"
     },
     {
+      "id": "C04",
       "claim_id": "C04",
+      "is_main": false,
       "informal_statement": "At ring length m = 4, for every finite index type idx and family h : Fin 4 -> Matrix idx idx C of orthogonal projections, periodicRingHam h * periodicRingHam h - sum_{i : Fin 4} taperedTripleOp (h i) (h (cycStep 1 i)) (h (cycStep 2 i)) = -(symmAnticomm (h 0) (h 2) + symmAnticomm (h 1) (h 3)).",
       "lean_theorem": "FrustrationFreeGaps.periodic_ring_four_wrap_identity",
       "lean_statement_sha256": "a76b257b3bdd3563a7d182d4f9aaf7515cabc1ab388f32b1af79dc3a28883b68",
-      "is_main": false,
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": "FrustrationFreeGaps.Sanity.periodic_ring_four_wrap_identity_nonvacuous",
-      "justification": "The defect is the negative sum of both opposite anticommutators."
+      "justification": "The four translated triples count both opposite pairs twice. The defect is exactly the negative sum of the two full anticommutators, without any commutation premise.",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "FrustrationFreeGaps.Sanity.periodic_ring_four_wrap_identity_nonvacuous"
     },
     {
+      "id": "C05",
       "claim_id": "C05",
+      "is_main": false,
       "informal_statement": "On the 4-qubit Heisenberg singlet ring h i = heisenbergBondProj 4 i (cycStep 1 i), every h i is an orthogonal projection, pairs at cyclicDist i j >= 2 commute, and loewnerGe (periodicRingHam h * periodicRingHam h) (sum_{i : Fin 4} taperedTripleOp (h i) (h (cycStep 1 i)) (h (cycStep 2 i))) fails to hold.",
       "lean_theorem": "FrustrationFreeGaps.periodic_ring_four_heisenberg_not_loewnerGe",
       "lean_statement_sha256": "456970ea42b9f421762e471ebb4d46e67c8570383dec639aec9899650794600f",
-      "is_main": false,
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": "",
-      "justification": "Projection, remote commutation and failure of the Loewner inequality are all asserted for the fixed family."
+      "justification": "The local family is fixed at the four cyclic q = 1 bonds on the full bit-string basis. The result includes projection, distant commutation and negation of the specified matrix order.",
+      "witness_coverage": "inapplicable"
     },
     {
+      "id": "C07",
       "claim_id": "C07",
+      "is_main": false,
       "informal_statement": "For every real eps_4 with optimalFourSiteThreshold < eps_4 and eps_4 <= 1, the multipliers satisfy 0 < fourSiteRationalCoeff eps_4, fourSiteRationalCoeff eps_4 <= fourSiteSharpCoeff eps_4, and fourSiteSharpCoeff eps_4 <= 1 / 4.",
       "lean_theorem": "FrustrationFreeGaps.fourSiteRationalCoeff_le_sharp",
       "lean_statement_sha256": "4e46cae6ccab630f9c3479be961e3b9ad5927a02a6efc7208ddfcdd75ec0fd72",
-      "is_main": false,
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": "FrustrationFreeGaps.Sanity.fourSiteRationalCoeff_le_sharp_nonvacuous",
-      "justification": "Both endpoints of the parameter interval and all three coefficient comparisons agree."
+      "justification": "The open lower endpoint and closed upper endpoint agree. The conjunction gives strict positivity of the rational multiplier, the comparison to the radical multiplier and the upper bound 1/4.",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "FrustrationFreeGaps.Sanity.fourSiteRationalCoeff_le_sharp_nonvacuous"
     },
     {
+      "id": "C08",
       "claim_id": "C08",
+      "is_main": true,
       "informal_statement": "For any three orthogonal projections h_1, h_2, h_3 in Matrix idx idx C with h_1 * h_3 = h_3 * h_1 and any real eps_4 with optimalFourSiteThreshold < eps_4 <= 1 and HasOperatorGap (h_1 + h_2 + h_3) eps_4, the local Loewner inequality loewnerGe (taperedTripleOp h_1 h_2 h_3) ((fourSiteSharpCoeff eps_4 : C) • (h_1 + h_2 + h_3)) holds.",
       "lean_theorem": "FrustrationFreeGaps.optimal_four_site_local_sharp_bound",
       "lean_statement_sha256": "c3fbe6f2655479e7d9b7fa0b8abdc4c5c34e87949a253b084bbfde8a959b57ec",
-      "is_main": true,
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": "FrustrationFreeGaps.Sanity.optimal_four_site_local_bound_nonvacuous",
-      "justification": "Only the end bonds must commute. A single local operator-gap premise gives the explicit radical local coefficient fourSiteSharpCoeff cast to ℂ."
+      "justification": "The only commutation requirement concerns the two ends. With the given three-bond quadratic gap, the theorem bounds the tapered operator by the radical coefficient times the same sum. The proof includes ε₄ = 1.",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "FrustrationFreeGaps.Sanity.optimal_four_site_local_bound_nonvacuous"
     },
     {
+      "id": "C09",
       "claim_id": "C09",
+      "is_main": false,
       "informal_statement": "For any three orthogonal projections h_1, h_2, h_3 in Matrix idx idx C with h_1 * h_3 = h_3 * h_1 and any real eps_4 with optimalFourSiteThreshold < eps_4 <= 1 and HasOperatorGap (h_1 + h_2 + h_3) eps_4, loewnerGe (taperedTripleOp h_1 h_2 h_3) ((fourSiteRationalCoeff eps_4 : C) • (h_1 + h_2 + h_3)) holds.",
       "lean_theorem": "FrustrationFreeGaps.optimal_four_site_local_rational_bound",
       "lean_statement_sha256": "95ecc4cd5ddf8cea6608da84cb87f8ed5f38d84d1a10bca014bd825c155d19be",
-      "is_main": false,
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": "FrustrationFreeGaps.Sanity.optimal_four_site_local_bound_nonvacuous",
-      "justification": "The rational coefficient multiplies the same three-bond sum under all the C08 premises."
+      "justification": "The same three projections, endpoint commutation, scalar interval and local gap suffice. The comparison in C07 permits lowering the coefficient on the positive semidefinite sum to the rational value.",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "FrustrationFreeGaps.Sanity.optimal_four_site_local_bound_nonvacuous"
     },
     {
+      "id": "C10",
       "claim_id": "C10",
+      "is_main": true,
       "informal_statement": "For every integer m >= 5, family h : Fin m -> Matrix idx idx C of orthogonal projections commuting whenever cyclicDist i j >= 2, and real eps_4 with optimalFourSiteThreshold < eps_4 <= 1 such that HasOperatorGap (h i + h (cycStep 1 i) + h (cycStep 2 i)) eps_4 holds for every i : Fin m, 0 < (9 - 3 * sqrt(16 * (1 - eps_4)^2 + 1)) / 8 and HasOperatorGap (periodicRingHam h) ((9 - 3 * sqrt(16 * (1 - eps_4)^2 + 1)) / 8) hold.",
       "lean_theorem": "FrustrationFreeGaps.optimal_four_site_ring_sharp_bound",
       "lean_statement_sha256": "8b9155a4e155008d33cb94644d4806974dc95391e62afef98d269131e79b45ec",
-      "is_main": true,
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": "FrustrationFreeGaps.Sanity.optimal_four_site_ring_bound_nonvacuous",
-      "justification": "The local hypothesis ranges over every cyclic window. Both scalar positivity and the explicit radical global quadratic lower bound occur (optimality belongs to the local threshold 1 - 1/√2 rather than this global coefficient, which gives 3/4 at ε₄ = 1)."
+      "justification": "A common ε₄ applies to every cyclic window for m ≥ 5. The ring inequality uses the sum of all bonds, with the factor of three from counting each bond in three windows. The stated radical bound is also proved strictly positive.",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "FrustrationFreeGaps.Sanity.optimal_four_site_ring_bound_nonvacuous"
     },
     {
+      "id": "C11",
       "claim_id": "C11",
+      "is_main": false,
       "informal_statement": "Under the hypotheses of C10 (m >= 5, orthogonal projections commuting for cyclicDist i j >= 2, optimalFourSiteThreshold < eps_4 <= 1, and local gap eps_4 on every three consecutive ring bonds), 0 < 1 / 2 - (1 - eps_4)^2, 1 / 2 - (1 - eps_4)^2 <= (9 - 3 * sqrt(16 * (1 - eps_4)^2 + 1)) / 8, and HasOperatorGap (periodicRingHam h) (1 / 2 - (1 - eps_4)^2) hold.",
       "lean_theorem": "FrustrationFreeGaps.optimal_four_site_ring_rational_bound",
       "lean_statement_sha256": "548bdf4ae6014da97f1af944c886971a850e2a066e2ccbc8fd6966928f350f75",
-      "is_main": false,
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": "FrustrationFreeGaps.Sanity.optimal_four_site_ring_bound_nonvacuous",
-      "justification": "The C10 hypotheses recur. The rational lower bound is positive, bounded above by the explicit radical lower bound, and is itself certified globally."
+      "justification": "Under precisely the ring hypotheses of C10 the three conjuncts give positivity, comparison with the radical bound and the operator inequality at 1/2 − (1 − ε₄)².",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "FrustrationFreeGaps.Sanity.optimal_four_site_ring_bound_nonvacuous"
     },
     {
+      "id": "C12",
       "claim_id": "C12",
+      "is_main": false,
       "informal_statement": "For every real deformation parameter q > 0, the open four-qubit ferromagnetic q-XXZ kink Hamiltonian with rank-one two-site interactions pvbsOpenFourHam q satisfies HasExactSpectralGap (pvbsOpenFourHam q) (1 - sqrt(2) * q / (1 + q^2)).",
       "lean_theorem": "FrustrationFreeGaps.pvbsOpenFour_hasExactSpectralGap",
       "lean_statement_sha256": "b6817be7a2f1c55da2aa97a77a0c0e1b8da433f6df09e160bc489f8971c889f5",
-      "is_main": false,
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": "FrustrationFreeGaps.Sanity.pos_real_nonvacuous",
-      "justification": "Challenge.lean lines 388–389 quantify over every real q > 0 and assert the stated exact spectral gap of the three-bond open sum. The rank-one two-site interaction is the normalized outer product from lines 114–126."
+      "justification": "For arbitrary q > 0 the three ordered bonds have the signed rank-one local block and identity on the remaining sites. The result includes positivity of the Hamiltonian, a nonzero ground state, the quadratic bound and attainment orthogonal to the kernel at the stated value.",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "FrustrationFreeGaps.Sanity.pos_real_nonvacuous"
     },
     {
+      "id": "C13",
       "claim_id": "C13",
+      "is_main": false,
       "informal_statement": "The open four-qubit Heisenberg singlet Hamiltonian heisenbergOpenFourHam satisfies HasExactSpectralGap heisenbergOpenFourHam optimalFourSiteThreshold, achieving exact spectral gap 1 - 1 / sqrt(2) above a nontrivial zero ground space.",
       "lean_theorem": "FrustrationFreeGaps.heisenbergOpenFour_hasExactSpectralGap",
       "lean_statement_sha256": "cc0630c3581a30872835b9fe1d36a6584b323f91a52504bba3a2a98cd6b0e0fd",
-      "is_main": false,
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": "",
-      "justification": "Exact attainment above a nonzero kernel at the fixed q=1 four-site Hamiltonian."
+      "justification": "The q = 1 specialization gives the singlet sum. Simplifying √2/2 to 1/√2 yields the threshold, with both the ground and excited vectors required by exactness.",
+      "witness_coverage": "inapplicable"
     },
     {
+      "id": "C14",
       "claim_id": "C14",
+      "is_main": false,
       "informal_statement": "For every integer m >= 3, with H = heisenbergRingHam m and lam1 = 1 - cos(2 * pi / m), the periodic Heisenberg singlet bond family fun i => heisenbergBondProj m i (cycStep 1 i) is frustration-free, 0 < lam1, heisenbergSpinWaveVec m is nonzero and orthogonal to ker(H), H.mulVec (heisenbergSpinWaveVec m) = (lam1 : C) • heisenbergSpinWaveVec m, and for every gamma > lam1, HasOperatorGap H gamma fails.",
       "lean_theorem": "FrustrationFreeGaps.heisenbergRing_spinWave_eigenstate",
       "lean_statement_sha256": "df7ba9f3287cd46f06ebeee117d90f1e55ee0a37a220e16d6a7c17d01e18554b",
-      "is_main": false,
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": "FrustrationFreeGaps.Sanity.ring_ge_three_nonvacuous",
-      "justification": "The explicit wave is nonzero and orthogonal to the entire kernel. Every larger real quadratic bound fails."
+      "justification": "For every m ≥ 3 the theorem includes a common ground state, the strictly positive cosine energy, the nonzero Fourier vector, orthogonality to every kernel vector, the eigen-equation and failure of every strictly larger bound.",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "FrustrationFreeGaps.Sanity.ring_ge_three_nonvacuous"
     },
     {
+      "id": "C15",
       "claim_id": "C15",
+      "is_main": true,
       "informal_statement": "For every positive real gamma > 0, there exists an integer m >= 5 (with NeZero m) such that every three consecutive Heisenberg ring bonds satisfy HasOperatorGap (heisenbergBondProj m i (cycStep 1 i) + heisenbergBondProj m (cycStep 1 i) (cycStep 2 i) + heisenbergBondProj m (cycStep 2 i) (cycStep 3 i)) optimalFourSiteThreshold while HasOperatorGap (heisenbergRingHam m) gamma fails.",
       "lean_theorem": "FrustrationFreeGaps.heisenberg_four_site_threshold_tight",
       "lean_statement_sha256": "a060cd7b1dfdedcceab4bf89930c3ee20a81e7605fee844e2ea95ba20459b472",
-      "is_main": true,
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": "FrustrationFreeGaps.Sanity.pos_real_nonvacuous",
-      "justification": "The ring size is existential inside the universal positive-gap quantifier. Every window of that ring meets the threshold."
+      "justification": "The ring length is chosen after γ > 0. All cyclic triples on that same ring meet the threshold while the whole ring fails the proposed γ bound. The choice m ≥ 5 supplies the required nonzero length.",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "FrustrationFreeGaps.Sanity.pos_real_nonvacuous"
     },
     {
+      "id": "C16",
       "claim_id": "C16",
+      "is_main": false,
       "informal_statement": "In any R-algebra A, for any idempotents P, Q in A satisfying P * P = P and Q * Q = Q and any real scalars c, t in R, with gap = P * Q + Q * P + c • (P + Q), rHat = (c + 1) • 1 + (t - 1) • P, lStar = c • 1 + t • P, and lHat = Q * lStar, the polynomial identity (t * (c + t)^2) • (P * Q + Q * P) + (c * t^2 * (c + t)^2) • P + (c * (c + t)^2) • Q = (t^2) • (rHat * gap * rHat) + ((1 - t) * (c * t + c + 2 * t)) • (lStar * Q * lHat) holds.",
       "lean_theorem": "FrustrationFreeGaps.two_projector_one_square_identity",
       "lean_statement_sha256": "4def6d86a1974a7823e5c11914b54ad668474d799ec3a466d599053c4bac4ec2",
-      "is_main": false,
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": "FrustrationFreeGaps.Sanity.two_projector_one_square_identity_nonvacuous",
-      "justification": "Arbitrary idempotents and real scalars in a unital real algebra. Both ordered sandwiches, including Q in lHat, agree."
+      "justification": "Ring and Algebra ℝ encode the unital associative real algebra. The factors occur in the displayed order, including lHat = Q lStar and lStar Q lHat. Both idempotence equations are assumed and neither scalar is restricted.",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "FrustrationFreeGaps.Sanity.two_projector_one_square_identity_nonvacuous"
     },
     {
+      "id": "C17",
       "claim_id": "C17",
+      "is_main": true,
       "informal_statement": "For any orthogonal projections P, Q in Matrix idx idx C and real scalars 0 <= c <= 1 and t > 0 satisfying HasOperatorGap (P + Q) (1 - c), the weighted anticommutator combination symmAnticomm P Q + (c : C) • ((t : C) • P + ((1 / t : R) : C) • Q) is positive semidefinite.",
       "lean_theorem": "FrustrationFreeGaps.two_projector_weighted_posSemidef",
       "lean_statement_sha256": "d4364a2103b93a683d7f662eba974b63d63212290991e2b24608a5ea76fe75a6",
-      "is_main": true,
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": "FrustrationFreeGaps.Sanity.two_projector_weighted_posSemidef_nonvacuous",
-      "justification": "The interval includes c=0 and c=1. The reciprocal of positive t is computed before the complex cast."
+      "justification": "The hypotheses include both c endpoints and every t > 0. The quadratic gap for P + Q gives positivity of the exact weighted sum with t multiplying P and the real reciprocal multiplying Q.",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "FrustrationFreeGaps.Sanity.two_projector_weighted_posSemidef_nonvacuous"
     },
     {
+      "id": "C18",
       "claim_id": "C18",
+      "is_main": true,
       "informal_statement": "On any finite irreflexive symmetric conflict graph (E, adj) with orthogonal projections h : E -> Matrix idx idx C commuting on non-adjacent distinct pairs, edge parameters c : E -> E -> R satisfying 0 <= c e e' <= 1, c e e' = c e' e, and HasOperatorGap (h e + h e') (1 - c e e') on adjacent pairs, and positive weights w : E -> R (w e > 0) satisfying ((weightedConflictMatrix adj c).mulVec w) e <= rho * w e for every e : E, the sum H = sum_{e : E} h e satisfies HasOperatorGap (sum_{e : E} h e) (1 - rho).",
       "lean_theorem": "FrustrationFreeGaps.collatz_wielandt_conflict_gap",
       "lean_statement_sha256": "83eda87986ab71b199206adcf6f792b71b4e898c891b03f8c10ac59ee74b1ee0",
-      "is_main": true,
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": "FrustrationFreeGaps.Sanity.collatz_wielandt_conflict_gap_nonvacuous",
-      "justification": "Only edges constrain c. Off-edge commutation is for distinct labels. The row inequality is componentwise for strictly positive w."
+      "justification": "Symmetry and irreflexivity are explicit. The c conditions apply on edges and commutation on distinct nonedges. A strictly positive vector and the componentwise row bound suffice for G(H,1 − ρ), with no extra sign condition on ρ.",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "FrustrationFreeGaps.Sanity.collatz_wielandt_conflict_gap_nonvacuous"
     },
     {
+      "id": "C19",
       "claim_id": "C19",
+      "is_main": true,
       "informal_statement": "Under the same graph, projection, commutation, and pairwise gap hypotheses as C18, for any real rho >= 0 such that (rho • 1 - weightedConflictMatrix adj c).PosSemidef holds, the sum H = sum_{e : E} h e satisfies HasOperatorGap (sum_{e : E} h e) (1 - rho).",
       "lean_theorem": "FrustrationFreeGaps.collatz_wielandt_spectral_gap",
       "lean_statement_sha256": "ff7f881edea6b07d1948e09a1a0e633ad7f3c06ead5fa878339b9e93982526c2",
-      "is_main": true,
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": "FrustrationFreeGaps.Sanity.collatz_wielandt_spectral_gap_nonvacuous",
-      "justification": "The graph and edge premises recur, with ρ≥0 and PSD domination in the real matrix order."
+      "justification": "The graph and edge conditions persist. Nonnegative ρ and positive semidefiniteness of ρI − A_c suffice for the identical global inequality, without a positive eigenvector or a strict spectral margin.",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "FrustrationFreeGaps.Sanity.collatz_wielandt_spectral_gap_nonvacuous"
     },
     {
+      "id": "C23",
       "claim_id": "C23",
+      "is_main": true,
       "informal_statement": "On the Lx x Ly 2D Lieb torus with Lx >= 2 and Ly >= 2, for any orthogonal projections h : LiebBond Lx Ly -> Matrix idx idx C commuting on non-incident distinct bonds and any 0 <= gamma_2 <= 1 with HasOperatorGap (h b + h b') gamma_2 on all vertex-sharing bond pairs sharesVertex liebSrc liebDst b b', HasOperatorGap (sum_{b : LiebBond Lx Ly} h b) (4 * gamma_2 - 3) holds.",
       "lean_theorem": "FrustrationFreeGaps.lieb_conflict_gap_bound",
       "lean_statement_sha256": "540f5089cdec73928113491a5b457a3cef6cdee27c4e1471edd3a923f91674bd",
-      "is_main": true,
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": "FrustrationFreeGaps.Sanity.lieb_conflict_gap_bound_nonvacuous",
-      "justification": "Both dimensions start at two. The pair-gap and commutation restrictions use the specified Lieb endpoints."
+      "justification": "Both periods may equal two. Subdivision of each forward square-grid bond gives four conflicts per half-bond. With disjoint commutation and all incident gap tests the theorem gives G(H,4γ₂ − 3) throughout [0,1].",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "FrustrationFreeGaps.Sanity.lieb_conflict_gap_bound_nonvacuous"
     },
     {
+      "id": "C24",
       "claim_id": "C24",
+      "is_main": true,
       "informal_statement": "On the Lx x Ly 2D heavy-hex torus with Lx >= 2 and Ly >= 2, for any orthogonal projections h : HeavyHexBond Lx Ly -> Matrix idx idx C commuting on non-incident distinct bonds and any 0 <= gamma_2 <= 1 with HasOperatorGap (h b + h b') gamma_2 on all vertex-sharing bond pairs sharesVertex heavyHexSrc heavyHexDst b b', HasOperatorGap (sum_{b : HeavyHexBond Lx Ly} h b) (3 * gamma_2 - 2) holds.",
       "lean_theorem": "FrustrationFreeGaps.heavyHex_conflict_gap_bound",
       "lean_statement_sha256": "67c32d0add6967d11ad91f5acd1e7b5e492144b8e9afc9898788679a0129b341",
-      "is_main": true,
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": "FrustrationFreeGaps.Sanity.heavyHex_conflict_gap_bound_nonvacuous",
-      "justification": "The same two lower size bounds apply to the heavy-hex maps, yielding 3g−2."
+      "justification": "The six bonds per cell connect the two honeycomb sites through the three specified bridges. Three conflicts per bond give the stated 3γ₂ − 2 for both periods ≥ 2 and every γ₂ in [0,1].",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "FrustrationFreeGaps.Sanity.heavyHex_conflict_gap_bound_nonvacuous"
     },
     {
+      "id": "C25",
       "claim_id": "C25",
+      "is_main": true,
       "informal_statement": "On the N-cell 1D periodic comb lattice with N >= 3, for any orthogonal projections h : CombBond N -> Matrix idx idx C commuting on non-incident distinct bonds and any 0 <= gamma_2 <= 1 with HasOperatorGap (h b + h b') gamma_2 on all vertex-sharing bond pairs sharesVertex combSrc combDst b b', HasOperatorGap (sum_{b : CombBond N} h b) (1 - (1 + sqrt(5)) * (1 - gamma_2)) holds, and 0 < 1 - (1 + sqrt(5)) * (1 - gamma_2) whenever (5 - sqrt(5)) / 4 < gamma_2.",
       "lean_theorem": "FrustrationFreeGaps.comb_conflict_gap_bound",
       "lean_statement_sha256": "5c8dd8be95d406536244b9a31a82918ccb73a55c3a240dd1a3b41da7b6c5c307",
-      "is_main": true,
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": "FrustrationFreeGaps.Sanity.comb_conflict_gap_bound_nonvacuous",
-      "justification": "The comb size starts at three. Only positivity is conditional on crossing the strict scalar threshold."
+      "justification": "The two bond classes give weighted row factor 1 + √5 for every cycle length ≥ 3. The theorem includes both the operator bound throughout [0,1] and strict positivity above (5 − √5)/4.",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "FrustrationFreeGaps.Sanity.comb_conflict_gap_bound_nonvacuous"
     },
     {
+      "id": "C26",
       "claim_id": "C26",
+      "is_main": true,
       "informal_statement": "For every finite irreflexive symmetric graph (E, adj) having at least one edge, with largest adjacency eigenvalue IsLargestEigenvalue (graphAdjMatrix adj) mu and any real c satisfying 0 < c < 1 / mu, one has 1 <= mu and there exists a frustration-free family P : E -> Matrix (Option E) (Option E) C of trace-1 orthogonal projections such that P e * P e' = 0 for all distinct non-adjacent pairs, HasExactSpectralGap (P e + P e') (1 - c) for all adjacent pairs, and HasExactSpectralGap (sum_{e : E} P e) (1 - c * mu).",
       "lean_theorem": "FrustrationFreeGaps.gram_conflict_graph_tightness",
       "lean_statement_sha256": "72678d5e3abb5d91923b5c2ef5d615d489b1659f45992f752cd0198ae81e3beb",
-      "is_main": true,
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": "FrustrationFreeGaps.Sanity.gram_conflict_graph_tightness_nonvacuous",
-      "justification": "The same trace-one FF family on Option E supplies zero products on distinct nonedges and exact gaps on edges and globally."
+      "justification": "For an edge-bearing graph the adjacency premise includes attainment and semidefinite domination. The result gives μ ≥ 1 and one common family on Option E meeting all stated properties. Hermitian idempotence makes trace one equivalent to rank one. Both the edge and sum gaps include attainment.",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "FrustrationFreeGaps.Sanity.gram_conflict_graph_tightness_nonvacuous"
     },
     {
+      "id": "C27",
       "claim_id": "C27",
+      "is_main": false,
       "informal_statement": "At q = 7 / 8, the open four-qubit ferromagnetic q-XXZ kink Hamiltonian with rank-one two-site interactions pvbsOpenFourHam (7 / 8) satisfies HasExactSpectralGap (pvbsOpenFourHam (7 / 8)) (1 - 56 * sqrt(2) / 113), with optimalFourSiteThreshold < 1 - 56 * sqrt(2) / 113, 1 - 56 * sqrt(2) / 113 < 3 / 10, and 3 / 10 < 1 / 3.",
       "lean_theorem": "FrustrationFreeGaps.pvbs_seven_eighths_open_four_exact_gap",
       "lean_statement_sha256": "da0f445996f22f040270576475afa2a58986c32a71683ed5f02c6df29677e22d",
-      "is_main": false,
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": "",
-      "justification": "Challenge.lean lines 520–524 give a closed statement at q = 7/8. Its exact gap is 1 - 56 sqrt(2)/113 and its three strict comparisons are precisely the displayed chain. Rank one modifies the two-site interactions in the open sum defined at lines 130–132."
+      "justification": "At q = 7/8 the open gap is attained at 1 − 56√2/113. The result includes each of the three strict inequalities from the optimal threshold through 1/3.",
+      "witness_coverage": "inapplicable"
     },
     {
+      "id": "C28",
       "claim_id": "C28",
+      "is_main": true,
       "informal_statement": "For every integer m >= 5, the periodic spin-1/2 ferromagnetic q-XXZ kink ring with rank-one two-site interactions pvbsRingHam m (7 / 8) at q = 7 / 8 is frustration-free, satisfies 0 < 225 / 25538 <= 9 * (113 - sqrt(12569)) / 904, and satisfies both HasOperatorGap (pvbsRingHam m (7 / 8)) (9 * (113 - sqrt(12569)) / 904) and HasOperatorGap (pvbsRingHam m (7 / 8)) (225 / 25538).",
       "lean_theorem": "FrustrationFreeGaps.pvbs_seven_eighths_ring_gap_certificate",
       "lean_statement_sha256": "934b92e5af7595023dd6e2ead8a8e7f8cf0283c58b1d757af44dbfc96bb368da",
-      "is_main": true,
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": "FrustrationFreeGaps.Sanity.pvbs_seven_eighths_ring_gap_certificate_nonvacuous",
-      "justification": "Challenge.lean lines 527–533 quantify over natural lengths m >= 5 (hence nonzero), assert frustration-freeness of the cyclic bond family, and give positivity, the weak comparison, and both HasOperatorGap predicates on the same ring sum. Rank one describes each two-site interaction before embedding."
+      "justification": "For every m ≥ 5 the q = 7/8 cyclic bonds share a nonzero kernel vector. The theorem orders the two specified positive numbers and gives a separate quadratic inequality at each value.",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "FrustrationFreeGaps.Sanity.pvbs_seven_eighths_ring_gap_certificate_nonvacuous"
     },
     {
+      "id": "C29",
       "claim_id": "C29",
+      "is_main": false,
       "informal_statement": "On any finite vertex set V and simple loop-free bond family src, dst : E -> V, for every local dimension d >= 3 and every pair of vertex-sharing bonds sharesVertex src dst e e', the two-bond Hamiltonian entangledExcitedBondProj d (src e) (dst e) + entangledExcitedBondProj d (src e') (dst e') satisfies HasExactSpectralGap with exact gap 1 - 1 / ((d : R) - 1).",
       "lean_theorem": "FrustrationFreeGaps.entangledExcited_incident_hasExactSpectralGap",
       "lean_statement_sha256": "17fa09dad3a430e40942e8bfe48935a8b9688a76258c35b8b5f58f199ac28f1e",
-      "is_main": false,
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": "FrustrationFreeGaps.Sanity.entangledExcited_incident_hasExactSpectralGap_nonvacuous",
-      "justification": "Simplicity is injectivity up to reversing endpoints. Incidence enforces distinct edges; d is cast to ℝ before subtracting one."
+      "justification": "The endpoints are distinct on each bond and equality up to reversal forces equality of bonds. All four incidence orientations are covered. For finite V and d ≥ 3 the sum attains the stated gap above its kernel on the full configuration space.",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "FrustrationFreeGaps.Sanity.entangledExcited_incident_hasExactSpectralGap_nonvacuous"
     },
     {
+      "id": "C30",
       "claim_id": "C30",
+      "is_main": true,
       "informal_statement": "On the Lx x Ly 2D heavy-hex torus with Lx >= 2 and Ly >= 2 at local dimension d = 5, the maximally entangled excited bond family h is frustration-free, every incident bond pair has exact spectral gap 3 / 4 = maxDegreePairThreshold 3 (where the maximum-degree pairwise criterion yields 0), and HasOperatorGap (entangledExcitedGraphHam 5 heavyHexSrc heavyHexDst) (1 / 4) holds.",
       "lean_theorem": "FrustrationFreeGaps.heavyHex_entangled_d5_gap_certificate",
       "lean_statement_sha256": "22d3306dd984c083eb4c7597131bd543e1e7901336da3ee9b7c3e976c983ba7b",
-      "is_main": true,
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": "FrustrationFreeGaps.Sanity.torus_two_by_two_nonvacuous",
-      "justification": "In the d=5 heavy-hex family all incident gaps equal D(3)=3/4. The global bound is 1/4."
+      "justification": "The heavy-hex result at d = 5 gives frustration-freeness, exact incident gap 3/4, equality with D(3) and the 1/4 global bound for both periods ≥ 2. The parenthetical zero expresses that equality in the scale 4(γ₂ − D(3)).",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "FrustrationFreeGaps.Sanity.torus_two_by_two_nonvacuous"
     },
     {
+      "id": "C31",
       "claim_id": "C31",
+      "is_main": true,
       "informal_statement": "On the N-cell 1D periodic comb lattice with N >= 3 at local dimension d = 5, the maximally entangled excited bond family h is frustration-free, every incident bond pair has exact spectral gap 3 / 4 = maxDegreePairThreshold 3 (where the maximum-degree pairwise criterion yields 0), 0 < (3 - sqrt(5)) / 4, and HasOperatorGap (entangledExcitedGraphHam 5 combSrc combDst) ((3 - sqrt(5)) / 4) holds.",
       "lean_theorem": "FrustrationFreeGaps.comb_entangled_d5_gap_certificate",
       "lean_statement_sha256": "a358453f02115207bdda9ceadcacbde460ee54a852fcb49f780eabdd240b2507",
-      "is_main": true,
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": "FrustrationFreeGaps.Sanity.ring_ge_three_nonvacuous",
-      "justification": "In the d=5 comb family the theorem includes strict positivity of the radical bound as well as the exact pair gaps and D(3) equality."
+      "justification": "For the d = 5 comb with N ≥ 3 the exact incident gap equals D(3) = 3/4, hence the comparison value 4(γ₂ − D(3)) is zero. The theorem includes the common ground state, positivity of (3 − √5)/4 and the quadratic bound there.",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "FrustrationFreeGaps.Sanity.ring_ge_three_nonvacuous"
     },
     {
+      "id": "C32",
       "claim_id": "C32",
+      "is_main": true,
       "informal_statement": "On the Lx x Ly 2D Lieb torus with Lx >= 2 and Ly >= 2 at local dimension d = 6, the maximally entangled excited bond family h is frustration-free, every incident bond pair has exact spectral gap 4 / 5 < maxDegreePairThreshold 4 (where the maximum-degree pairwise criterion is negative), and HasOperatorGap (entangledExcitedGraphHam 6 liebSrc liebDst) (1 / 5) holds.",
       "lean_theorem": "FrustrationFreeGaps.lieb_entangled_d6_gap_certificate",
       "lean_statement_sha256": "49e4386dfc16bc26d07a7c4432dcb73afc0015cb56a6a79d0a43288fede30be1",
-      "is_main": true,
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": "FrustrationFreeGaps.Sanity.torus_two_by_two_nonvacuous",
-      "justification": "The d=6 Lieb pair gap 4/5 is strictly below D(4). The certified global lower bound is 1/5."
+      "justification": "For the d = 6 Lieb torus with both periods ≥ 2 the theorem gives frustration-freeness, exact incident gap 4/5, strict comparison to D(4) and the global 1/5 bound. The parenthetical sign is the sign of 6(4/5 − D(4)), determined by that comparison.",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "FrustrationFreeGaps.Sanity.torus_two_by_two_nonvacuous"
     }
   ],
-  "footgun_signoffs": [
-    {
-      "kind": "division_operator",
-      "declaration": "FrustrationFreeGaps.comb_conflict_gap_bound",
-      "justification": "The strict comb threshold divides 5−√5 by the real constant 4."
-    },
-    {
-      "kind": "junk_value_api",
-      "declaration": "FrustrationFreeGaps.comb_conflict_gap_bound",
-      "justification": "The comb coefficient and threshold both use √5 with a positive argument."
-    },
-    {
-      "kind": "nat_truncating_sub",
-      "declaration": "FrustrationFreeGaps.comb_conflict_gap_bound",
-      "justification": "Both 1−g and the final subtraction (also 5−√5) are real. The coefficient may be negative at small g."
-    },
-    {
-      "kind": "division_operator",
-      "declaration": "FrustrationFreeGaps.comb_entangled_d5_gap_certificate",
-      "justification": "The pair gap 3/4 and global bound (3−√5)/4 have real denominator 4. D(3) also uses denominator 4."
-    },
-    {
-      "kind": "junk_value_api",
-      "declaration": "FrustrationFreeGaps.comb_entangled_d5_gap_certificate",
-      "justification": "The sole explicit radical uses 5>0. Since 5<9, √5<3."
-    },
-    {
-      "kind": "nat_truncating_sub",
-      "declaration": "FrustrationFreeGaps.comb_entangled_d5_gap_certificate",
-      "justification": "The expression 3−√5 is in ℝ, so the difference has its ordinary signed meaning."
-    },
-    {
-      "kind": "modulo_operator",
-      "declaration": "FrustrationFreeGaps.cycStep",
-      "justification": "Natural remainder uses m>0 from NeZero; k may exceed m and the output remains below m."
-    },
-    {
-      "kind": "modulo_operator",
-      "declaration": "FrustrationFreeGaps.cyclicDist",
-      "justification": "Both natural remainders have positive divisor whenever either input exists, since i.val<m. At m=0 the function has no input."
-    },
-    {
-      "kind": "nat_truncating_sub",
-      "declaration": "FrustrationFreeGaps.cyclicDist",
-      "justification": "In i.val+m−j.val and its reverse, each subtrahend is below m. Natural subtraction never discards a negative intermediate."
-    },
-    {
-      "kind": "division_operator",
-      "declaration": "FrustrationFreeGaps.entangledExcitedBondProj",
-      "justification": "Cast d to ℂ before division. At d=1 inversion is totalized but there is no positive label admitting the nonzero branch. At d=0 supplied endpoints imply there are no matrix indices. For d≥2 the denominator is nonzero."
-    },
-    {
-      "kind": "nat_truncating_sub",
-      "declaration": "FrustrationFreeGaps.entangledExcitedBondProj",
-      "justification": "The normalization subtracts one in ℂ after coercion. The bounds on labels are natural inequalities with no subtraction."
-    },
-    {
-      "kind": "division_operator",
-      "declaration": "FrustrationFreeGaps.entangledExcited_incident_hasExactSpectralGap",
-      "justification": "The pair gap uses real d−1≥2 by d≥3, so the reciprocal is ordinary."
-    },
-    {
-      "kind": "nat_truncating_sub",
-      "declaration": "FrustrationFreeGaps.entangledExcited_incident_hasExactSpectralGap",
-      "justification": "The outer difference from 1 and the inner d−1 are real; no natural predecessor is taken."
-    },
-    {
-      "kind": "division_operator",
-      "declaration": "FrustrationFreeGaps.fourSiteRationalCoeff",
-      "justification": "The polynomial numerator is divided by 6 in ℝ at every real argument."
-    },
-    {
-      "kind": "division_operator",
-      "declaration": "FrustrationFreeGaps.fourSiteRationalCoeff_le_sharp",
-      "justification": "The upper bound 1/4 uses real division. The expanded coefficients have nonzero denominators 6 and 8."
-    },
-    {
-      "kind": "division_operator",
-      "declaration": "FrustrationFreeGaps.fourSiteSharpCoeff",
-      "justification": "Division by the real constant 8 is defined on the full parameter domain."
-    },
-    {
-      "kind": "junk_value_api",
-      "declaration": "FrustrationFreeGaps.fourSiteSharpCoeff",
-      "justification": "The radicand is one plus sixteen times a real square, hence at least one for all inputs."
-    },
-    {
-      "kind": "division_operator",
-      "declaration": "FrustrationFreeGaps.gram_conflict_graph_tightness",
-      "justification": "The premise 0<c<1/μ rules out μ≤0, including the totalized μ=0 case. Independently an edge gives Rayleigh quotient 1 on its two endpoints for the unweighted adjacency matrix."
-    },
-    {
-      "kind": "nat_truncating_sub",
-      "declaration": "FrustrationFreeGaps.heavyHex_conflict_gap_bound",
-      "justification": "The implicit γ₂ is real. Thus 3γ₂−2 is −2 at zero, with no clipping."
-    },
-    {
-      "kind": "division_operator",
-      "declaration": "FrustrationFreeGaps.heavyHex_entangled_d5_gap_certificate",
-      "justification": "The real pair value and ring-wide bound have denominator 4, and evaluating D(3) gives 1−1/4."
-    },
-    {
-      "kind": "division_operator",
-      "declaration": "FrustrationFreeGaps.heisenbergRing_spinWave_eigenstate",
-      "justification": "The real angle divides 2π by the positive cast of m≥3; the complex wave uses the same nonzero size."
-    },
-    {
-      "kind": "nat_truncating_sub",
-      "declaration": "FrustrationFreeGaps.heisenbergRing_spinWave_eigenstate",
-      "justification": "The difference 1−cos(2π/m) is taken in ℝ. m is cast before division."
-    },
-    {
-      "kind": "division_operator",
-      "declaration": "FrustrationFreeGaps.heisenbergSpinWaveVec",
-      "justification": "The complex exponent divides by the complex cast of m. A contributing x:Fin m implies m>0; m=0 gives an empty sum."
-    },
-    {
-      "kind": "nat_truncating_sub",
-      "declaration": "FrustrationFreeGaps.lieb_conflict_gap_bound",
-      "justification": "The quantity 4γ₂−3 is real and can equal −3, so the operator bound retains its signed value."
-    },
-    {
-      "kind": "division_operator",
-      "declaration": "FrustrationFreeGaps.lieb_entangled_d6_gap_certificate",
-      "justification": "The real quantities 4/5 and 1/5 use nonzero denominator 5. D(4) uses denominator 6."
-    },
-    {
-      "kind": "division_operator",
-      "declaration": "FrustrationFreeGaps.maxDegreePairThreshold",
-      "justification": "At k=0 the real denominator is −2 and D=3/2. At k=1 it is zero and totalized division gives D=1. For k≥2 it is positive."
-    },
-    {
-      "kind": "nat_truncating_sub",
-      "declaration": "FrustrationFreeGaps.maxDegreePairThreshold",
-      "justification": "The cast of k precedes multiplication and subtraction, so 2k−2 is real even at k=0."
-    },
-    {
-      "kind": "division_operator",
-      "declaration": "FrustrationFreeGaps.optimalFourSiteThreshold",
-      "justification": "The real denominator √2 is strictly positive."
-    },
-    {
-      "kind": "junk_value_api",
-      "declaration": "FrustrationFreeGaps.optimalFourSiteThreshold",
-      "justification": "The real square root is evaluated at 2>0."
-    },
-    {
-      "kind": "division_operator",
-      "declaration": "FrustrationFreeGaps.optimal_four_site_ring_rational_bound",
-      "justification": "The explicit bounds divide by 2 and 8 in ℝ."
-    },
-    {
-      "kind": "junk_value_api",
-      "declaration": "FrustrationFreeGaps.optimal_four_site_ring_rational_bound",
-      "justification": "The radical lower-bound comparison uses √(16(1−e)²+1) with radicand ≥1."
-    },
-    {
-      "kind": "nat_truncating_sub",
-      "declaration": "FrustrationFreeGaps.optimal_four_site_ring_rational_bound",
-      "justification": "The deficits 1−e, 1/2−(1−e)² and the radical numerator are real. The strict lower bound on e excludes equality at τ."
-    },
-    {
-      "kind": "division_operator",
-      "declaration": "FrustrationFreeGaps.optimal_four_site_ring_sharp_bound",
-      "justification": "The global coefficient divides its real numerator by 8."
-    },
-    {
-      "kind": "junk_value_api",
-      "declaration": "FrustrationFreeGaps.optimal_four_site_ring_sharp_bound",
-      "justification": "The radicand 16(1−e)²+1 is strictly positive, including at e=1."
-    },
-    {
-      "kind": "nat_truncating_sub",
-      "declaration": "FrustrationFreeGaps.optimal_four_site_ring_sharp_bound",
-      "justification": "Both the inner difference and 9 minus three times the radical are real subtractions."
-    },
-    {
-      "kind": "nat_truncating_sub",
-      "declaration": "FrustrationFreeGaps.periodic_ring_decomposition_eq",
-      "justification": "The subtraction H²−ΣT is in a complex matrix ring. The filter separately compares natural distances to 3."
-    },
-    {
-      "kind": "nat_truncating_sub",
-      "declaration": "FrustrationFreeGaps.periodic_ring_four_wrap_identity",
-      "justification": "Both H²−ΣT and the negative anticommutator sum are signed matrix expressions."
-    },
-    {
-      "kind": "nat_truncating_sub",
-      "declaration": "FrustrationFreeGaps.pvbsBondAmp",
-      "justification": "The 10 branch uses unary negation of a real q. It can be negative, and no natural difference occurs."
-    },
-    {
-      "kind": "division_operator",
-      "declaration": "FrustrationFreeGaps.pvbsBondProj",
-      "justification": "The amplitudes are real and their product is divided by 1+q²≥1 before conversion to ℂ."
-    },
-    {
-      "kind": "division_operator",
-      "declaration": "FrustrationFreeGaps.pvbsOpenFour_hasExactSpectralGap",
-      "justification": "The exact gap uses 1+q²≥1 in ℝ. The theorem restricts q>0, although denominator safety holds for every real."
-    },
-    {
-      "kind": "junk_value_api",
-      "declaration": "FrustrationFreeGaps.pvbsOpenFour_hasExactSpectralGap",
-      "justification": "The factor √2 uses a fixed positive real radicand."
-    },
-    {
-      "kind": "division_operator",
-      "declaration": "FrustrationFreeGaps.pvbs_seven_eighths_open_four_exact_gap",
-      "justification": "The quantities 7/8, 56√2/113, 3/10 and 1/3 all have nonzero real denominators."
-    },
-    {
-      "kind": "junk_value_api",
-      "declaration": "FrustrationFreeGaps.pvbs_seven_eighths_open_four_exact_gap",
-      "justification": "The fixed √2 is positive both in the gap and in the threshold."
-    },
-    {
-      "kind": "division_operator",
-      "declaration": "FrustrationFreeGaps.pvbs_seven_eighths_ring_gap_certificate",
-      "justification": "The parameter 7/8 and the two bounds use real denominators 8, 25538 and 904, all positive."
-    },
-    {
-      "kind": "junk_value_api",
-      "declaration": "FrustrationFreeGaps.pvbs_seven_eighths_ring_gap_certificate",
-      "justification": "The integer literal 12569 is a positive real radicand less than 113²."
-    },
-    {
-      "kind": "nat_truncating_sub",
-      "declaration": "FrustrationFreeGaps.pvbs_seven_eighths_ring_gap_certificate",
-      "justification": "The difference 113−√12569 is real and strictly positive because 12569<12769."
-    },
-    {
-      "kind": "division_operator",
-      "declaration": "FrustrationFreeGaps.taperedTripleOp",
-      "justification": "The weights are complex 1/4 and 1/2; no integer division enters either coefficient."
-    },
-    {
-      "kind": "division_operator",
-      "declaration": "FrustrationFreeGaps.two_projector_weighted_posSemidef",
-      "justification": "The reciprocal of t is taken in ℝ, where t>0 by hypothesis, and then cast to ℂ."
-    }
-  ],
-  "discipline": "physics",
   "domain_model_checks": [
     {
-      "decl": "FrustrationFreeGaps.IsOrthoProj",
+      "decl": "FrustrationFreeGaps.cyclicDist",
       "discipline": "physics",
-      "canonical_reference": "Orthogonal projection on a complex Hilbert space, characterized by self-adjointness and idempotence.",
-      "restrictions": [
-        "The carrier is a finite complex matrix space in an orthonormal coordinate basis."
-      ],
-      "restriction_excerpts": [
-        "[Fintype idx] [DecidableEq idx] (P : Matrix idx idx ℂ)"
-      ],
+      "canonical_reference": "Godsil and Royle, Algebraic Graph Theory, Springer (2001), graph distance on a cycle. Section 1, ring decomposition in this paper. See also FrustrationFreeGaps.Defs, cyclicDist.",
+      "restrictions": [],
       "stated_in": [
         "definition"
       ],
-      "fidelity": "qualified",
-      "notes": "Challenge.lean lines 37–38. Zero and identity satisfy both equations, including on the zero-dimensional space. No positive-rank condition belongs to the definition."
-    },
-    {
-      "decl": "FrustrationFreeGaps.symmAnticomm",
-      "discipline": "physics",
-      "canonical_reference": "Operator anticommutator {A,B} = AB + BA.",
-      "restrictions": [
-        "The operation acts on square complex matrices over a finite index type."
-      ],
-      "restriction_excerpts": [
-        "def symmAnticomm {idx : Type} [Fintype idx] [DecidableEq idx]",
-        "(A B : Matrix idx idx ℂ) : Matrix idx idx ℂ"
-      ],
-      "stated_in": [
-        "definition"
-      ],
-      "fidelity": "qualified",
-      "notes": "Challenge.lean lines 41–43. There is no factor of one half. The formula makes sense for arbitrary matrices and is Hermitian for Hermitian inputs."
-    },
-    {
-      "decl": "FrustrationFreeGaps.loewnerGe",
-      "discipline": "physics",
-      "canonical_reference": "Löwner comparison of Hermitian operators by positivity of their difference.",
-      "restrictions": [
-        "The matrix comparison requires only the difference to be positive semidefinite."
-      ],
-      "restriction_excerpts": [
-        "(A - B).PosSemidef"
-      ],
-      "stated_in": [
-        "definition"
-      ],
-      "fidelity": "qualified",
-      "notes": "Challenge.lean lines 46–48. Individual inputs may be non-Hermitian, for example A = B. On Hermitian matrices this gives the usual order."
-    },
-    {
-      "decl": "FrustrationFreeGaps.HasOperatorGap",
-      "discipline": "physics",
-      "canonical_reference": "Quadratic gap criterion for a positive semidefinite Hamiltonian with ground energy zero.",
-      "restrictions": [
-        "The predicate tests the quadratic inequality alone for a real parameter on finite complex matrices."
-      ],
-      "restriction_excerpts": [
-        "def HasOperatorGap {idx : Type} [Fintype idx] [DecidableEq idx]",
-        "(H : Matrix idx idx ℂ) (γ : ℝ) : Prop",
-        "loewnerGe (H * H) ((γ : ℂ) • H)"
-      ],
-      "stated_in": [
-        "definition"
-      ],
-      "fidelity": "qualified",
-      "notes": "Challenge.lean lines 51–53. For positive semidefinite H it bounds every positive eigenvalue from below. H = 0 passes for every γ, including on an empty index. Neither existence of excitations nor Hermiticity of H follows in general."
-    },
-    {
-      "decl": "FrustrationFreeGaps.IsFrustrationFree",
-      "discipline": "physics",
-      "canonical_reference": "Projection Hamiltonian with a common nonzero zero-energy state for all local terms.",
-      "restrictions": [
-        "Each local term must be an orthogonal projection, with a shared nonzero kernel vector in finite dimension."
-      ],
-      "restriction_excerpts": [
-        "def IsFrustrationFree {idx E : Type} [Fintype idx] [DecidableEq idx]",
-        "(∀ e : E, IsOrthoProj (h e)) ∧ ∃ ψ : idx → ℂ, ψ ≠ 0 ∧ ∀ e : E, (h e).mulVec ψ = 0"
-      ],
-      "stated_in": [
-        "definition"
-      ],
-      "fidelity": "qualified",
-      "notes": "Challenge.lean lines 57–59. The family index E itself has no finiteness assumption here. An empty family qualifies precisely when the state space has positive dimension. General frustration-free positive terms can have nonunit excitation energies."
-    },
-    {
-      "decl": "FrustrationFreeGaps.HasExactSpectralGap",
-      "discipline": "physics",
-      "canonical_reference": "Smallest positive eigenvalue above an attained zero ground energy of a positive semidefinite matrix.",
-      "restrictions": [
-        "The finite matrix must have both a nonzero kernel and a nonzero eigenvector in its orthogonal complement."
-      ],
-      "restriction_excerpts": [
-        "`H^2 ⪰ γ H`, `ker(H) ≠ {0}`, and there exists a nonzero vector `ψ₁ ∈ ker(H)^⊥`"
-      ],
-      "stated_in": [
-        "definition"
-      ],
-      "fidelity": "qualified",
-      "notes": "Challenge.lean lines 64–70. Positivity rules out γ < 0. At γ = 0 the excited witness would be orthogonal to itself. The quadratic bound and attainment identify the least positive eigenvalue, excluding H = 0 and empty state spaces."
+      "fidelity": "exact",
+      "notes": "The distance is the smaller of the two directed residues. Each natural subtraction follows addition of m, so the Fin m bounds prevent truncation in either direction."
     },
     {
       "decl": "FrustrationFreeGaps.cycStep",
       "discipline": "physics",
-      "canonical_reference": "Addition by k in the cyclic group of order m.",
-      "restrictions": [
-        "Forward shifts use natural offsets and require a nonzero period."
-      ],
-      "restriction_excerpts": [
-        "[NeZero m] (k : ℕ) (i : Fin m)",
-        "(i.val + k) % m"
-      ],
+      "canonical_reference": "Davis, Circulant Matrices, Wiley (1979), cyclic permutations. Section 1, ring decomposition in this paper. See also FrustrationFreeGaps.Defs, cycStep.",
+      "restrictions": [],
       "stated_in": [
         "definition"
       ],
-      "fidelity": "qualified",
-      "notes": "Challenge.lean lines 75–76. Remainder implements wrap-around. Every offset fixes the unique site at m = 1, and a unit shift interchanges the sites at m = 2."
-    },
-    {
-      "decl": "FrustrationFreeGaps.cyclicDist",
-      "discipline": "physics",
-      "canonical_reference": "Undirected graph distance around a finite cycle, given by the shorter modular displacement.",
-      "restrictions": [],
-      "restriction_excerpts": [],
-      "stated_in": [],
       "fidelity": "exact",
-      "notes": "Challenge.lean lines 79–80. Adding m before natural subtraction preserves both residues. At m = 0 there are no arguments, at m = 1 only distance zero, at m = 2 the distinct sites are one apart, and at m = 4 opposite sites are two apart."
+      "notes": "For nonzero m the shift sends i to the residue of i.val + k modulo m for any natural step k."
     },
     {
       "decl": "FrustrationFreeGaps.taperedTripleOp",
       "discipline": "physics",
-      "canonical_reference": "The three-bond tapered quadratic form specified by the four-site decomposition in Theorem 1.",
-      "restrictions": [
-        "Three ordered finite matrices enter with fixed linear and anticommutator weights."
-      ],
-      "restriction_excerpts": [
-        "`M(h₁, h₂, h₃) = (1/4)(h₁ + 2 h₂ + h₃) + (1/2)({h₁, h₂} + {h₂, h₃}) + {h₁, h₃}`"
-      ],
+      "canonical_reference": "Defined by this work. Section 1, ring decomposition in this paper. See also FrustrationFreeGaps.Defs, taperedTripleOp.",
+      "restrictions": [],
       "stated_in": [
         "definition"
       ],
-      "fidelity": "qualified",
-      "notes": "Challenge.lean lines 84–88. The middle linear coefficient is 1/2, adjacent anticommutators have weight 1/2 and the outer pair has weight 1. Local support and distinctness are not tested by this polynomial."
+      "fidelity": "exact",
+      "notes": "The linear coefficients on the three inputs are 1/4, 1/2 and 1/4. The first and second neighboring anticommutators have weight 1/2 each and the outer one has weight one."
+    },
+    {
+      "decl": "FrustrationFreeGaps.symmAnticomm",
+      "discipline": "physics",
+      "canonical_reference": "Nielsen and Chuang, Quantum Computation and Quantum Information, Cambridge University Press, §2.1. Opening operator definitions in this paper. See also FrustrationFreeGaps.Defs, symmAnticomm.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The value is AB + BA for the two input matrices, with coefficient one on each ordered product."
     },
     {
       "decl": "FrustrationFreeGaps.periodicRingHam",
       "discipline": "physics",
-      "canonical_reference": "Finite cyclically indexed sum of local energy terms.",
-      "restrictions": [
-        "A ring term is supplied for each bond label on a common finite matrix space."
-      ],
-      "restriction_excerpts": [
-        "(h : Fin m → Matrix idx idx ℂ) : Matrix idx idx ℂ"
-      ],
-      "stated_in": [
-        "definition"
-      ],
-      "fidelity": "qualified",
-      "notes": "Challenge.lean lines 91–93. The sum alone enforces no locality or translation invariance. The empty sum is zero, m = 1 gives one term and m = 2 counts both labels. Lines 294–335 distinguish the long-ring identity from the four-site defect."
-    },
-    {
-      "decl": "FrustrationFreeGaps.optimalFourSiteThreshold",
-      "discipline": "physics",
-      "canonical_reference": "Optimal four-site local threshold of Theorems 2 and 3, equal to the open four-site singlet gap.",
+      "canonical_reference": "Gosset and Mozgunov, Local gap threshold for frustration-free spin systems, Journal of Mathematical Physics 57, 091901 (2016), periodic Hamiltonian. Section 1, ring decomposition in this paper. See also FrustrationFreeGaps.Defs, periodicRingHam.",
       "restrictions": [],
-      "restriction_excerpts": [],
-      "stated_in": [],
+      "stated_in": [
+        "definition"
+      ],
       "fidelity": "exact",
-      "notes": "Challenge.lean lines 96–97. The literal real number is 1 − 1/√2. Lines 365–373 use a strict lower bound on the local gap and lines 407–414 give tightness at equality."
+      "notes": "This sums h(i) over Fin m with no normalization or conditions on h. For m = 0 it gives the empty sum."
     },
     {
-      "decl": "FrustrationFreeGaps.fourSiteSharpCoeff",
+      "decl": "FrustrationFreeGaps.IsOrthoProj",
       "discipline": "physics",
-      "canonical_reference": "Explicit radical local multiplier in the four-site inequality of Theorem 2 (retaining the Lean identifier fourSiteSharpCoeff for API stability).",
+      "canonical_reference": "Nielsen and Chuang, Quantum Computation and Quantum Information, Cambridge University Press, §2.1. Opening operator definitions in this paper. See also FrustrationFreeGaps.Defs, IsOrthoProj.",
       "restrictions": [],
-      "restriction_excerpts": [],
-      "stated_in": [],
+      "stated_in": [
+        "definition"
+      ],
       "fidelity": "exact",
-      "notes": "Challenge.lean lines 100–101. The radical has argument at least one for every real ε₄. The coefficient is defined everywhere and lines 338–352 give its positivity and operator use on the stated interval."
+      "notes": "A finite complex square matrix P must be Hermitian and satisfy P² = P."
     },
     {
-      "decl": "FrustrationFreeGaps.fourSiteRationalCoeff",
+      "decl": "FrustrationFreeGaps.loewnerGe",
       "discipline": "physics",
-      "canonical_reference": "Rational local multiplier in the four-site inequality of Theorem 2.",
+      "canonical_reference": "Bhatia, Matrix Analysis, Springer (1997), Chapter V, matrix order. Opening operator definitions in this paper. See also FrustrationFreeGaps.Defs, loewnerGe.",
       "restrictions": [],
-      "restriction_excerpts": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "Challenge.lean lines 104–105. The real polynomial divided by six has no singularity. Lines 338–342 order the two local multipliers for 1 − 1/√2 < ε₄ ≤ 1. The global rational bound is three times this coefficient."
-    },
-    {
-      "decl": "FrustrationFreeGaps.SpinChainState",
-      "discipline": "physics",
-      "canonical_reference": "Computational basis indexing the m-fold spin-½ tensor product.",
-      "restrictions": [
-        "Configurations are Boolean labels at finitely many sites."
-      ],
-      "restriction_excerpts": [
-        "Fin m → Bool"
-      ],
       "stated_in": [
         "definition"
-      ],
-      "fidelity": "qualified",
-      "notes": "Challenge.lean lines 109–110. There are 2^m labels. Complex wavefunctions are functions on these labels. At m = 0 the empty configuration indexes the one-dimensional vacuum space."
-    },
-    {
-      "decl": "FrustrationFreeGaps.pvbsBondAmp",
-      "discipline": "physics",
-      "canonical_reference": "Koma and Nachtergaele (1997), ordered q-XXZ kink vector in the computational basis.",
-      "restrictions": [
-        "The amplitude uses an ordered pair of Boolean sites and the real, unnormalized coefficients 1 and −q."
-      ],
-      "restriction_excerpts": [
-        "if !σ i && σ j then 1 else if σ i && !σ j then -q else 0"
-      ],
-      "stated_in": [
-        "definition"
-      ],
-      "fidelity": "qualified",
-      "notes": "Challenge.lean lines 112–115. A coincident pair always has amplitude zero. At q = 0 only 01 survives. Negative real q is algebraically allowed, while the open-chain gap formula assumes q > 0."
-    },
-    {
-      "decl": "FrustrationFreeGaps.pvbsBondProj",
-      "discipline": "physics",
-      "canonical_reference": "Koma and Nachtergaele (1997), normalized rank-one ferromagnetic q-XXZ kink interaction.",
-      "restrictions": [
-        "The two-site rank-one interpretation uses distinct sites and the ordered vector |01⟩ − q|10⟩."
-      ],
-      "restriction_excerpts": [
-        "`h_{i,j}(q) = (1 + q^2)⁻¹ (|01⟩ - q|10⟩)(⟨01| - q⟨10|)_{i,j}` embedded in `(ℂ^2)^⊗m` for `i ≠ j`"
-      ],
-      "stated_in": [
-        "definition"
-      ],
-      "fidelity": "qualified",
-      "notes": "Challenge.lean lines 117–126. Agreement on spectator sites gives the identity there, hence rank 2^(m−2) for a distinct pair. At coincidence the matrix is zero. The denominator is positive for every real q. The rank-two PVBS interaction would include an additional |11⟩ projector."
-    },
-    {
-      "decl": "FrustrationFreeGaps.pvbsOpenFourHam",
-      "discipline": "physics",
-      "canonical_reference": "Four-site open chain with the Koma–Nachtergaele ferromagnetic q-XXZ kink interaction.",
-      "restrictions": [
-        "The open-chain gap claim uses positive real q and rank-one two-site interactions."
-      ],
-      "restriction_excerpts": [
-        "Exact Open Four-Site Ferromagnetic q-XXZ Kink Spectral Gap (Rank-One Bonds) for All q > 0",
-        "open q > 0 ferromagnetic q-XXZ kink gaps (rank-one two-site interactions)"
-      ],
-      "stated_in": [
-        "theorem",
-        "project.description"
       ],
       "fidelity": "exact",
-      "notes": "Challenge.lean lines 128–132. Three oriented bonds connect sites 0 through 3. The sum exists for q ≤ 0 as well. Lines 387–389 state the exact gap only for q > 0."
-    },
-    {
-      "decl": "FrustrationFreeGaps.pvbsRingHam",
-      "discipline": "physics",
-      "canonical_reference": "Periodic sum of the oriented Koma–Nachtergaele q-XXZ bond interactions.",
-      "restrictions": [
-        "A nonempty periodic chain contributes one forward-oriented interaction per site."
-      ],
-      "restriction_excerpts": [
-        "def pvbsRingHam (m : ℕ) [NeZero m] (q : ℝ)",
-        "∑ i : Fin m, pvbsBondProj m q i (cycStep 1 i)"
-      ],
-      "stated_in": [
-        "definition"
-      ],
-      "fidelity": "qualified",
-      "notes": "Challenge.lean lines 134–138. At m = 1 the sole term vanishes. At m = 2 the two terms have opposite orientations and can differ for q ≠ 1 with q > 0. The ring certificate at lines 527–532 fixes q = 7/8 and m ≥ 5."
+      "notes": "The predicate tests positive semidefiniteness of A − B. There are no separate Hermiticity hypotheses on A and B."
     },
     {
       "decl": "FrustrationFreeGaps.heisenbergBondProj",
       "discipline": "physics",
-      "canonical_reference": "Normalized spin-½ singlet projection, equivalently (I − Swap)/2 on a distinct pair.",
-      "restrictions": [
-        "The singlet interaction uses the q = 1 kink bond convention."
-      ],
-      "restriction_excerpts": [
-        "pvbsBondProj m 1 i j"
-      ],
+      "canonical_reference": "Koma and Nachtergaele, The spectral gap of the ferromagnetic XXZ chain, Letters in Mathematical Physics 40, 1–16 (1997), isotropic specialization. Section 3, open-chain gap and threshold optimality in this paper. See also FrustrationFreeGaps.Defs, heisenbergBondProj.",
+      "restrictions": [],
       "stated_in": [
         "definition"
       ],
-      "fidelity": "qualified",
-      "notes": "Challenge.lean lines 140–143. The local vector is (|01⟩ − |10⟩)/√2. The projector is orientation independent with identity on spectators and is zero on coincident sites."
+      "fidelity": "exact",
+      "notes": "This sets q = 1 in the ordered bond matrix. Distinct sites give the embedded singlet projector and equal sites give zero."
+    },
+    {
+      "decl": "FrustrationFreeGaps.pvbsBondProj",
+      "discipline": "physics",
+      "canonical_reference": "Koma and Nachtergaele, The spectral gap of the ferromagnetic XXZ chain, Letters in Mathematical Physics 40, 1–16 (1997), two-site interaction. Section 3, open-chain gap and threshold optimality in this paper. See also FrustrationFreeGaps.Defs, pvbsBondProj.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "When the configurations agree away from i and j the entry is the product of their real bond amplitudes divided by 1 + q², cast to ℂ. Other entries vanish. This permits every real q and gives the zero matrix for coincident sites."
+    },
+    {
+      "decl": "FrustrationFreeGaps.pvbsBondAmp",
+      "discipline": "physics",
+      "canonical_reference": "Koma and Nachtergaele, The spectral gap of the ferromagnetic XXZ chain, Letters in Mathematical Physics 40, 1–16 (1997), local interaction. Section 3, open-chain gap and threshold optimality in this paper. See also FrustrationFreeGaps.Defs, pvbsBondAmp.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "For any real q the ordered bits 01 and 10 give 1 and −q respectively. Equal bits give zero, including when i = j."
+    },
+    {
+      "decl": "FrustrationFreeGaps.SpinChainState",
+      "discipline": "physics",
+      "canonical_reference": "Nielsen and Chuang, Quantum Computation and Quantum Information, Cambridge University Press, §2.1, tensor products and computational basis. Section 3, open-chain gap and threshold optimality in this paper. See also FrustrationFreeGaps.Defs, SpinChainState.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "An index is a function from Fin m to Bool. All bit assignments are included, with the empty assignment at m = 0."
+    },
+    {
+      "decl": "FrustrationFreeGaps.fourSiteSharpCoeff",
+      "discipline": "physics",
+      "canonical_reference": "Defined by this work. Section 2, four-site criterion in this paper. See also FrustrationFreeGaps.Defs, fourSiteSharpCoeff.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "For arbitrary real ε₄ this returns (3 − √(16(1 − ε₄)² + 1))/8. The formula carries no extremality assertion."
+    },
+    {
+      "decl": "FrustrationFreeGaps.fourSiteRationalCoeff",
+      "discipline": "physics",
+      "canonical_reference": "Defined by this work. Section 2, four-site criterion in this paper. See also FrustrationFreeGaps.Defs, fourSiteRationalCoeff.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "This real function takes any ε₄ to (1 − 2(1 − ε₄)²)/6 without restricting its sign."
+    },
+    {
+      "decl": "FrustrationFreeGaps.optimalFourSiteThreshold",
+      "discipline": "physics",
+      "canonical_reference": "Defined by this work. Section 2, four-site criterion in this paper. See also FrustrationFreeGaps.Defs, optimalFourSiteThreshold.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The real constant is 1 − 1/√2."
+    },
+    {
+      "decl": "FrustrationFreeGaps.HasOperatorGap",
+      "discipline": "physics",
+      "canonical_reference": "Gosset and Mozgunov, Local gap threshold for frustration-free spin systems, Journal of Mathematical Physics 57, 091901 (2016). Opening operator definitions in this paper. See also FrustrationFreeGaps.Defs, HasOperatorGap.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "For a complex matrix H and real γ this tests H² ⪰ γH, casting γ to ℂ. It imposes no sign condition on γ or requirement of a kernel vector."
+    },
+    {
+      "decl": "FrustrationFreeGaps.pvbsOpenFourHam",
+      "discipline": "physics",
+      "canonical_reference": "Koma and Nachtergaele, The spectral gap of the ferromagnetic XXZ chain, Letters in Mathematical Physics 40, 1–16 (1997), finite chain. Section 3, open-chain gap and threshold optimality in this paper. See also FrustrationFreeGaps.Defs, pvbsOpenFourHam.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "For any real q the open sum on four sites contains the ordered bonds (0,1), (1,2) and (2,3)."
+    },
+    {
+      "decl": "FrustrationFreeGaps.HasExactSpectralGap",
+      "discipline": "physics",
+      "canonical_reference": "Gosset and Mozgunov, Local gap threshold for frustration-free spin systems, Journal of Mathematical Physics 57, 091901 (2016). Opening operator definitions in this paper. See also FrustrationFreeGaps.Defs, HasExactSpectralGap.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "H must be positive semidefinite with H² ⪰ γH and a nonzero kernel vector. A further nonzero vector must be orthogonal to every vector in the kernel and satisfy Hψ = γψ."
     },
     {
       "decl": "FrustrationFreeGaps.heisenbergOpenFourHam",
       "discipline": "physics",
-      "canonical_reference": "Open four-spin ferromagnetic Heisenberg chain in singlet-projector energy units.",
-      "restrictions": [
-        "Three open singlet bonds act on four qubits at q = 1."
-      ],
-      "restriction_excerpts": [
-        "Open 4-site Heisenberg singlet Hamiltonian `H_4 = h_{0,1} + h_{1,2} + h_{2,3}`"
-      ],
+      "canonical_reference": "Koma and Nachtergaele, The spectral gap of the ferromagnetic XXZ chain, Letters in Mathematical Physics 40, 1–16 (1997), isotropic finite chain. Section 3, open-chain gap and threshold optimality in this paper. See also FrustrationFreeGaps.Defs, heisenbergOpenFourHam.",
+      "restrictions": [],
       "stated_in": [
         "definition"
       ],
-      "fidelity": "qualified",
-      "notes": "Challenge.lean lines 145–148. Line 148 specializes the open kink sum at q = 1. The ground energy is zero and lines 392–393 identify the exact open-chain gap."
-    },
-    {
-      "decl": "FrustrationFreeGaps.heisenbergRingHam",
-      "discipline": "physics",
-      "canonical_reference": "Periodic ferromagnetic spin-½ Heisenberg Hamiltonian in singlet-projector units.",
-      "restrictions": [
-        "The nonempty periodic ring sums a forward singlet projector at each site."
-      ],
-      "restriction_excerpts": [
-        "def heisenbergRingHam (m : ℕ) [NeZero m]",
-        "Periodic `m`-site Heisenberg singlet ring Hamiltonian `H_m^∘ = ∑_{i ∈ Fin m} h_{i, i+1}`"
-      ],
-      "stated_in": [
-        "definition"
-      ],
-      "fidelity": "qualified",
-      "notes": "Challenge.lean lines 150–153. At m = 1 the sum is zero. At m = 2 the two labels contribute the same singlet projector twice. The spin-wave theorem starts at m = 3."
-    },
-    {
-      "decl": "FrustrationFreeGaps.singleMagnonState",
-      "discipline": "physics",
-      "canonical_reference": "Localized one-spin-flip basis configuration relative to a polarized vacuum.",
-      "restrictions": [
-        "The flipped spin is true at x and every other spin is false."
-      ],
-      "restriction_excerpts": [
-        "`true` at site `x`, `false` elsewhere"
-      ],
-      "stated_in": [
-        "definition"
-      ],
-      "fidelity": "qualified",
-      "notes": "Challenge.lean lines 155–157. The result indexes a basis ket. The input x excludes an empty chain and at m = 1 the unique spin is flipped."
+      "fidelity": "exact",
+      "notes": "The open four-site matrix is pvbsOpenFourHam evaluated at q = 1."
     },
     {
       "decl": "FrustrationFreeGaps.heisenbergSpinWaveVec",
       "discipline": "physics",
-      "canonical_reference": "First Fourier mode of the one-magnon sector on a periodic ferromagnetic spin chain.",
-      "restrictions": [
-        "The vector uses positive Fourier phase and unit amplitude per localized magnon."
-      ],
-      "restriction_excerpts": [
-        "∑_{x ∈ Fin m} exp(2π i x / m) |e_x⟩"
-      ],
+      "canonical_reference": "Karbach and Müller, Introduction to the Bethe ansatz I, Computers in Physics 11, 36 (1997), one-magnon sector. Section 3, open-chain gap and threshold optimality in this paper. See also FrustrationFreeGaps.Defs, heisenbergSpinWaveVec.",
+      "restrictions": [],
       "stated_in": [
         "definition"
       ],
-      "fidelity": "qualified",
-      "notes": "Challenge.lean lines 159–164. Its squared norm is m. At m = 0 the sum is empty, at m = 1 the mode is a zero-energy state, and at m = 2 the coefficients are 1 and −1. Lines 396–404 assert the excited eigenstate and upper gap bound for m ≥ 3."
+      "fidelity": "exact",
+      "notes": "At configuration σ the sum contributes exp(2πix/m) for each x whose single-magnon configuration equals σ. The sum is empty at m = 0."
+    },
+    {
+      "decl": "FrustrationFreeGaps.singleMagnonState",
+      "discipline": "physics",
+      "canonical_reference": "Karbach and Müller, Introduction to the Bethe ansatz I, Computers in Physics 11, 36 (1997), one-magnon sector. Section 3, open-chain gap and threshold optimality in this paper. See also FrustrationFreeGaps.Defs, singleMagnonState.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The Boolean configuration at site y is true exactly when y equals the chosen x in Fin m."
+    },
+    {
+      "decl": "FrustrationFreeGaps.IsFrustrationFree",
+      "discipline": "physics",
+      "canonical_reference": "Gosset and Mozgunov, Local gap threshold for frustration-free spin systems, Journal of Mathematical Physics 57, 091901 (2016). Opening operator definitions in this paper. See also FrustrationFreeGaps.Defs, IsFrustrationFree.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Every h(e) must be an orthogonal projection and one nonzero vector must lie in all their kernels. The matrix index is finite. The family index E has no finiteness requirement."
+    },
+    {
+      "decl": "FrustrationFreeGaps.heisenbergRingHam",
+      "discipline": "physics",
+      "canonical_reference": "Koma and Nachtergaele, The spectral gap of the ferromagnetic XXZ chain, Letters in Mathematical Physics 40, 1–16 (1997) for the isotropic bond. Section 3, open-chain gap and threshold optimality, periodic singlet sum in this paper. See also FrustrationFreeGaps.Defs, heisenbergRingHam.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "For nonzero m this sets q = 1 in the cyclic sum pvbsRingHam m. Its value at m = 1 is zero."
+    },
+    {
+      "decl": "FrustrationFreeGaps.pvbsRingHam",
+      "discipline": "physics",
+      "canonical_reference": "Koma and Nachtergaele, The spectral gap of the ferromagnetic XXZ chain, Letters in Mathematical Physics 40, 1–16 (1997) for the local bond. Section 3, open-chain gap and threshold optimality, periodic sum in this paper. See also FrustrationFreeGaps.Defs, pvbsRingHam.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "For nonzero m and arbitrary real q the sum runs over all ordered bonds from i to its cyclic successor. It counts both orientations at m = 2 and gives zero at m = 1."
     },
     {
       "decl": "FrustrationFreeGaps.weightedConflictMatrix",
       "discipline": "physics",
-      "canonical_reference": "Weighted adjacency kernel with entries c(e,e′) on related pairs and zero elsewhere.",
-      "restrictions": [
-        "The conflict-gap theorems use a finite, irreflexive, symmetric relation and symmetric edge weights in [0,1]."
-      ],
-      "restriction_excerpts": [
-        "[Fintype E] [DecidableEq E]",
-        "(hirrefl : ∀ e : E, ¬ adj e e)",
-        "(hsymm : ∀ e e' : E, adj e e' → adj e' e)",
-        "0 ≤ c e e' ∧ c e e' ≤ 1 ∧ c e e' = c e' e"
-      ],
-      "stated_in": [
-        "theorem"
-      ],
-      "fidelity": "qualified",
-      "notes": "Challenge.lean lines 168–171. The entry formula accepts a decidable relation on possibly infinite labels and arbitrary real weights. Directed entries and nonzero diagonal entries are possible there. Lines 435–446 and 450–461 impose the graph hypotheses only where used."
-    },
-    {
-      "decl": "FrustrationFreeGaps.graphAdjMatrix",
-      "discipline": "physics",
-      "canonical_reference": "Indicator matrix of a binary adjacency relation.",
-      "restrictions": [
-        "The Gram theorem uses a finite, symmetric, loop-free graph with at least one edge."
-      ],
-      "restriction_excerpts": [
-        "[Fintype E] [DecidableEq E]",
-        "(hirrefl : ∀ e : E, ¬ adj e e)",
-        "(hsymm : ∀ e e' : E, adj e e' → adj e' e)",
-        "(hedge : ∃ e₁ e₂ : E, adj e₁ e₂)"
-      ],
-      "stated_in": [
-        "theorem"
-      ],
-      "fidelity": "qualified",
-      "notes": "Challenge.lean lines 173–176. The raw matrix contains exactly zeros and ones, even for a directed or reflexive relation. Lines 504–509 supply the assumptions for the undirected adjacency spectrum."
-    },
-    {
-      "decl": "FrustrationFreeGaps.IsLargestEigenvalue",
-      "discipline": "physics",
-      "canonical_reference": "Variational characterization of the greatest eigenvalue of a finite real symmetric matrix.",
-      "restrictions": [
-        "The real symmetric matrix must attain μ on a nonzero vector and lie below μI."
-      ],
-      "restriction_excerpts": [
-        "symmetric, `μ` is an eigenvalue of `A`, and `μ I - A` is positive semidefinite"
-      ],
+      "canonical_reference": "Chung, Spectral Graph Theory, American Mathematical Society (1997), Chapter 1, weighted graphs. Section 5, conflict graphs and periodic lattices in this paper. See also FrustrationFreeGaps.Defs, weightedConflictMatrix.",
+      "restrictions": [],
       "stated_in": [
         "definition"
       ],
-      "fidelity": "qualified",
-      "notes": "Challenge.lean lines 178–183. No value qualifies for the empty matrix. For a general symmetric matrix the greatest eigenvalue can be negative and need not be the spectral radius. For symmetric nonnegative adjacency the two coincide."
-    },
-    {
-      "decl": "FrustrationFreeGaps.maxDegreePairThreshold",
-      "discipline": "physics",
-      "canonical_reference": "Hunter-Jones and Lemm (2025), Proposition 3.1, maximum-degree pair-gap threshold.",
-      "restrictions": [
-        "The real reciprocal formula is evaluated for every natural kMax, including a zero denominator at one."
-      ],
-      "restriction_excerpts": [
-        "1 - 1 / (2 * (kMax : ℝ) - 2)"
-      ],
-      "stated_in": [
-        "definition"
-      ],
-      "fidelity": "qualified",
-      "notes": "Challenge.lean lines 185–188. The cast precedes subtraction. The values at 0 and 1 are respectively 3/2 and 1 under totalized division. The physical threshold uses kMax ≥ 2. Lines 554, 565 and 578 compare only degrees 3 and 4."
-    },
-    {
-      "decl": "FrustrationFreeGaps.sharesVertex",
-      "discipline": "physics",
-      "canonical_reference": "Simple line-graph adjacency on labelled bonds, defined by intersection of endpoint sets.",
-      "restrictions": [
-        "Conflicts are between distinct labels and disregard endpoint orientation and the number of common vertices."
-      ],
-      "restriction_excerpts": [
-        "e ≠ e' ∧ (src e = src e' ∨ src e = dst e' ∨ dst e = src e' ∨ dst e = dst e')"
-      ],
-      "stated_in": [
-        "definition"
-      ],
-      "fidelity": "qualified",
-      "notes": "Challenge.lean lines 190–193. The relation is intrinsically symmetric and irreflexive. A loop can conflict with another label at its vertex, and distinct parallel bonds conflict once. Lines 538–541 separately rule out loops and parallel bonds in the incident-pair theorem."
-    },
-    {
-      "decl": "FrustrationFreeGaps.CombVertex",
-      "discipline": "physics",
-      "canonical_reference": "Periodic comb with one backbone vertex and one pendant vertex per cell.",
-      "restrictions": [
-        "The finite periodic comb labels spine and leaf by false and true."
-      ],
-      "restriction_excerpts": [
-        "`N`-cell 1D periodic comb / Kondo-necklace lattice (`false` = spine, `true` = leaf)"
-      ],
-      "stated_in": [
-        "definition"
-      ],
-      "fidelity": "qualified",
-      "notes": "Challenge.lean lines 199–200. There are 2N vertices, including none at N = 0. For N ≥ 3 their respective degrees are 3 and 1."
-    },
-    {
-      "decl": "FrustrationFreeGaps.CombBond",
-      "discipline": "physics",
-      "canonical_reference": "Spine and pendant edge families of the periodic comb.",
-      "restrictions": [
-        "Distinct sum-type tags label a spine bond and a leaf bond per periodic cell."
-      ],
-      "restriction_excerpts": [
-        "`N`-cell 1D periodic comb lattice (`Sum.inl` = spine bond, `Sum.inr` = leaf bond)"
-      ],
-      "stated_in": [
-        "definition"
-      ],
-      "fidelity": "qualified",
-      "notes": "Challenge.lean lines 202–203. There are 2N labelled bonds. Periodic wrapping retains the spine loop at N = 1 and both parallel spine labels at N = 2."
-    },
-    {
-      "decl": "FrustrationFreeGaps.combSrc",
-      "discipline": "physics",
-      "canonical_reference": "Choice of origin on each spine or pendant bond of the periodic comb.",
-      "restrictions": [
-        "Both types of bond start on the spine in the labelled cell."
-      ],
-      "restriction_excerpts": [
-        "| Sum.inl i => (i, false)",
-        "| Sum.inr i => (i, false)"
-      ],
-      "stated_in": [
-        "definition"
-      ],
-      "fidelity": "qualified",
-      "notes": "Challenge.lean lines 205–209. A spine vertex supplies two outgoing labels. Its incoming spine bond brings its degree to three for N ≥ 3. Reversing the orientation of an edge preserves incidence."
-    },
-    {
-      "decl": "FrustrationFreeGaps.combDst",
-      "discipline": "physics",
-      "canonical_reference": "Forward periodic spine neighbor and same-cell leaf of a comb.",
-      "restrictions": [
-        "The spine destination advances modulo the nonzero period and the leaf destination stays in the cell."
-      ],
-      "restriction_excerpts": [
-        "def combDst {N : ℕ} [NeZero N]",
-        "| Sum.inl i => (cycStep 1 i, false)",
-        "| Sum.inr i => (i, true)"
-      ],
-      "stated_in": [
-        "definition"
-      ],
-      "fidelity": "qualified",
-      "notes": "Challenge.lean lines 211–215. N = 1 makes the spine bond a loop. N = 2 gives two distinct labels for the same unordered spine pair. Lines 491 and 559 require N ≥ 3."
-    },
-    {
-      "decl": "FrustrationFreeGaps.LiebVertex",
-      "discipline": "physics",
-      "canonical_reference": "Edge-decorated square lattice with one hub and two bridge sites per periodic unit cell.",
-      "restrictions": [
-        "The finite Lieb torus uses label 0 for the hub and labels 1 and 2 for the bridges."
-      ],
-      "restriction_excerpts": [
-        "`Lx × Ly` 2D Lieb lattice torus (`0` = degree-4 site, `1, 2` = degree-2 sites)"
-      ],
-      "stated_in": [
-        "definition"
-      ],
-      "fidelity": "qualified",
-      "notes": "Challenge.lean lines 217–218. The type has 3LxLy elements and is empty for a zero period. In theorem sizes each hub has four distinct neighbors and each bridge has two."
-    },
-    {
-      "decl": "FrustrationFreeGaps.LiebBond",
-      "discipline": "physics",
-      "canonical_reference": "Four hub-to-bridge bonds per unit cell of the periodic Lieb lattice.",
-      "restrictions": [
-        "Four bond labels are retained in every cell of the finite torus."
-      ],
-      "restriction_excerpts": [
-        "`Lx × Ly` 2D Lieb lattice torus (`4` bonds per unit cell)"
-      ],
-      "stated_in": [
-        "definition"
-      ],
-      "fidelity": "qualified",
-      "notes": "Challenge.lean lines 220–221. Labels remain distinct if an extent is one and two endpoints coincide as unordered pairs. Both extents are at least two in lines 465–466 and 571–572."
-    },
-    {
-      "decl": "FrustrationFreeGaps.liebSrc",
-      "discipline": "physics",
-      "canonical_reference": "Hub endpoint on either side of a horizontal or vertical Lieb bridge.",
-      "restrictions": [
-        "The source lies on sublattice 0, with a forward cyclic shift for the second bond of each bridge."
-      ],
-      "restriction_excerpts": [
-        "Source vertex (always in the degree-4 sublattice `0`)",
-        "(cycStep 1 x, y, 0)",
-        "(x, cycStep 1 y, 0)"
-      ],
-      "stated_in": [
-        "definition"
-      ],
-      "fidelity": "qualified",
-      "notes": "Challenge.lean lines 223–231. The four source cells are the base cell, its x-neighbor, the base cell and its y-neighbor. A period of one identifies the corresponding source cells."
+      "fidelity": "exact",
+      "notes": "The real entry at (e,f) is c(e,f) if adj e f holds and zero otherwise. Neither symmetry nor bounds on c are required by this formula."
     },
     {
       "decl": "FrustrationFreeGaps.liebDst",
       "discipline": "physics",
-      "canonical_reference": "Bridge endpoint for the two halves of each decorated square-lattice edge.",
-      "restrictions": [
-        "Destination labels 1 and 2 distinguish the two bridge directions within a cell."
-      ],
-      "restriction_excerpts": [
-        "Destination vertex (always in the degree-2 sublattice `{1, 2}`)",
-        "else if k = 1 then (x, y, 1)",
-        "else (x, y, 2)"
-      ],
+      "canonical_reference": "Weeks and Franz, Topological Insulators on the Lieb and Perovskite Lattices, Physical Review B 82, 085310 (2010), Lieb geometry. Section 5, conflict graphs and periodic lattices, Lieb torus convention in this paper. See also FrustrationFreeGaps.Defs, liebDst.",
+      "restrictions": [],
       "stated_in": [
         "definition"
       ],
-      "fidelity": "qualified",
-      "notes": "Challenge.lean lines 233–240. Bonds 0 and 1 terminate at bridge 1, bonds 2 and 3 at bridge 2. A wrapped direction of length one yields parallel edges from the same hub to that bridge."
+      "fidelity": "exact",
+      "notes": "The destination retains the cell coordinates. Bond tags 0 and 1 select vertex tag 1, while 2 and 3 select vertex tag 2."
     },
     {
-      "decl": "FrustrationFreeGaps.HeavyHexVertex",
+      "decl": "FrustrationFreeGaps.LiebVertex",
       "discipline": "physics",
-      "canonical_reference": "Subdivided honeycomb lattice with two honeycomb vertices and three edge midpoints per periodic cell.",
-      "restrictions": [
-        "The finite torus uses labels 0 and 1 for degree-three sites and 2 through 4 for bridges."
-      ],
-      "restriction_excerpts": [
-        "`Lx × Ly` 2D heavy-hex lattice torus (`0, 1` = degree-3 sites, `2, 3, 4` = degree-2 bridge sites)"
-      ],
+      "canonical_reference": "Weeks and Franz, Topological Insulators on the Lieb and Perovskite Lattices, Physical Review B 82, 085310 (2010), Lieb geometry. Section 5, conflict graphs and periodic lattices, Lieb torus convention in this paper. See also FrustrationFreeGaps.Defs, LiebVertex.",
+      "restrictions": [],
       "stated_in": [
         "definition"
       ],
-      "fidelity": "qualified",
-      "notes": "Challenge.lean lines 242–243. The type has 5LxLy vertices. Each bridge joins opposite honeycomb sublattices, including when a period is one. A zero period leaves the type empty."
+      "fidelity": "exact",
+      "notes": "The product Fin Lx × Fin Ly × Fin 3 indexes each cell by two coordinates and each vertex within it by one of three tags."
     },
     {
-      "decl": "FrustrationFreeGaps.HeavyHexBond",
+      "decl": "FrustrationFreeGaps.LiebBond",
       "discipline": "physics",
-      "canonical_reference": "Six half-edges of three subdivided honeycomb edges per periodic unit cell.",
-      "restrictions": [
-        "The finite torus retains six distinct bond labels per cell."
-      ],
-      "restriction_excerpts": [
-        "`Lx × Ly` 2D heavy-hex lattice torus (`6` bonds per unit cell)"
-      ],
+      "canonical_reference": "Weeks and Franz, Topological Insulators on the Lieb and Perovskite Lattices, Physical Review B 82, 085310 (2010), Lieb geometry. Section 5, conflict graphs and periodic lattices, Lieb torus convention in this paper. See also FrustrationFreeGaps.Defs, LiebBond.",
+      "restrictions": [],
       "stated_in": [
         "definition"
       ],
-      "fidelity": "qualified",
-      "notes": "Challenge.lean lines 245–246. Each pair of successive labels shares a bridge. On the one-by-one torus the six bonds form K₂,₃ with no parallel hub-to-bridge edges."
+      "fidelity": "exact",
+      "notes": "The product Fin Lx × Fin Ly × Fin 4 distinguishes four bond indices in every cell."
     },
     {
-      "decl": "FrustrationFreeGaps.heavyHexSrc",
+      "decl": "FrustrationFreeGaps.liebSrc",
       "discipline": "physics",
-      "canonical_reference": "Honeycomb endpoint of each half-edge in the periodic heavy-hex lattice.",
-      "restrictions": [
-        "The source is on sublattice 0 or 1 and the two intercell offsets wrap in x and y."
-      ],
-      "restriction_excerpts": [
-        "Source vertex (always in the degree-3 honeycomb sublattice `{0, 1}`)",
-        "else if k = 3 then (cycStep 1 x, y, 0)",
-        "else (x, cycStep 1 y, 0)"
-      ],
+      "canonical_reference": "Weeks and Franz, Topological Insulators on the Lieb and Perovskite Lattices, Physical Review B 82, 085310 (2010), Lieb geometry. Section 5, conflict graphs and periodic lattices, Lieb torus convention in this paper. See also FrustrationFreeGaps.Defs, liebSrc.",
+      "restrictions": [],
       "stated_in": [
         "definition"
       ],
-      "fidelity": "qualified",
-      "notes": "Challenge.lean lines 248–259. Each bridge has one source of each sublattice type. Unit periods can identify cells, while the two types still distinguish the endpoints of each underlying honeycomb edge."
+      "fidelity": "exact",
+      "notes": "For nonzero periods all sources have vertex tag 0. Bond tags 0 and 2 keep both coordinates, tag 1 advances x cyclically and tag 3 advances y cyclically."
+    },
+    {
+      "decl": "FrustrationFreeGaps.sharesVertex",
+      "discipline": "physics",
+      "canonical_reference": "Godsil and Royle, Algebraic Graph Theory, Springer (2001), line graphs. Section 5, conflict graphs and periodic lattices in this paper. See also FrustrationFreeGaps.Defs, sharesVertex.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The two bond indices must differ and at least one of the four possible source or destination equalities must hold. The endpoint maps have no simplicity or looplessness condition."
     },
     {
       "decl": "FrustrationFreeGaps.heavyHexDst",
       "discipline": "physics",
-      "canonical_reference": "Bridge endpoint of a subdivided honeycomb edge.",
-      "restrictions": [
-        "Half-edges are paired at local bridge labels 2, 3 and 4."
-      ],
-      "restriction_excerpts": [
-        "if k = 0 || k = 1 then (x, y, 2)",
-        "else if k = 2 || k = 3 then (x, y, 3)",
-        "else (x, y, 4)"
-      ],
+      "canonical_reference": "Chamberland, Zhu, Yoder, Hertzberg and Cross, Topological and subsystem codes on low-degree graphs with flag qubits, Physical Review X 10, 011022 (2020), heavy-hexagon geometry. Section 5, conflict graphs and periodic lattices, heavy-hex torus convention in this paper. See also FrustrationFreeGaps.Defs, heavyHexDst.",
+      "restrictions": [],
       "stated_in": [
         "definition"
       ],
-      "fidelity": "qualified",
-      "notes": "Challenge.lean lines 261–268. Each bridge receives exactly two bonds. Even on a one-cell torus the three bridges remain distinct. Lines 478–479 and 547–548 use extents at least two."
+      "fidelity": "exact",
+      "notes": "All destinations stay within the input cell. Bond tags (0,1), (2,3) and (4,5) end at vertex tags 2, 3 and 4 respectively."
     },
     {
-      "decl": "FrustrationFreeGaps.QuditLatticeState",
+      "decl": "FrustrationFreeGaps.HeavyHexVertex",
       "discipline": "physics",
-      "canonical_reference": "Product-basis label for d-level spins indexed by a set of sites.",
-      "restrictions": [
-        "A configuration chooses one of d computational basis labels at every site."
-      ],
-      "restriction_excerpts": [
-        "Computational basis configurations `(V → Fin d)`"
-      ],
+      "canonical_reference": "Chamberland, Zhu, Yoder, Hertzberg and Cross, Topological and subsystem codes on low-degree graphs with flag qubits, Physical Review X 10, 011022 (2020), heavy-hexagon geometry. Section 5, conflict graphs and periodic lattices, heavy-hex torus convention in this paper. See also FrustrationFreeGaps.Defs, HeavyHexVertex.",
+      "restrictions": [],
       "stated_in": [
         "definition"
       ],
-      "fidelity": "qualified",
-      "notes": "Challenge.lean lines 270–271. The abbreviation accepts arbitrary V. The matrix witnesses use finite V. An empty V gives one configuration even at d = 0, while nonempty V gives none at d = 0 and one at d = 1."
+      "fidelity": "exact",
+      "notes": "Each element has coordinates in Fin Lx and Fin Ly and a vertex tag in Fin 5."
+    },
+    {
+      "decl": "FrustrationFreeGaps.HeavyHexBond",
+      "discipline": "physics",
+      "canonical_reference": "Chamberland, Zhu, Yoder, Hertzberg and Cross, Topological and subsystem codes on low-degree graphs with flag qubits, Physical Review X 10, 011022 (2020), heavy-hexagon geometry. Section 5, conflict graphs and periodic lattices, heavy-hex torus convention in this paper. See also FrustrationFreeGaps.Defs, HeavyHexBond.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Each bond index consists of the two cell coordinates and one of the six tags in Fin 6."
+    },
+    {
+      "decl": "FrustrationFreeGaps.heavyHexSrc",
+      "discipline": "physics",
+      "canonical_reference": "Chamberland, Zhu, Yoder, Hertzberg and Cross, Topological and subsystem codes on low-degree graphs with flag qubits, Physical Review X 10, 011022 (2020), heavy-hexagon geometry. Section 5, conflict graphs and periodic lattices, heavy-hex torus convention in this paper. See also FrustrationFreeGaps.Defs, heavyHexSrc.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "With nonzero periods, tag 0 starts at local vertex 0, and tags 1, 2 and 4 start at local vertex 1. Tags 3 and 5 start at vertex 0 one cyclic step forward in x and y respectively."
+    },
+    {
+      "decl": "FrustrationFreeGaps.combDst",
+      "discipline": "physics",
+      "canonical_reference": "Chepiga and White, Critical properties of a comb lattice, SciPost Physics 9, 013 (2020), backbone and teeth. Section 5, conflict graphs and periodic lattices, periodic comb convention in this paper. See also FrustrationFreeGaps.Defs, combDst.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "With N nonzero, the left summand at i ends at the next cyclic spine vertex and the right summand ends at (i,true)."
+    },
+    {
+      "decl": "FrustrationFreeGaps.CombVertex",
+      "discipline": "physics",
+      "canonical_reference": "Chepiga and White, Critical properties of a comb lattice, SciPost Physics 9, 013 (2020), backbone and teeth. Section 5, conflict graphs and periodic lattices, periodic comb convention in this paper. See also FrustrationFreeGaps.Defs, CombVertex.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Each vertex is a pair consisting of an index in Fin N and a Boolean tag. The tags distinguish spine and leaf."
+    },
+    {
+      "decl": "FrustrationFreeGaps.CombBond",
+      "discipline": "physics",
+      "canonical_reference": "Chepiga and White, Critical properties of a comb lattice, SciPost Physics 9, 013 (2020), backbone and teeth. Section 5, conflict graphs and periodic lattices, periodic comb convention in this paper. See also FrustrationFreeGaps.Defs, CombBond.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The bond indices form the disjoint sum of two copies of Fin N, one for spine bonds and one for leaf bonds."
+    },
+    {
+      "decl": "FrustrationFreeGaps.combSrc",
+      "discipline": "physics",
+      "canonical_reference": "Chepiga and White, Critical properties of a comb lattice, SciPost Physics 9, 013 (2020), backbone and teeth. Section 5, conflict graphs and periodic lattices, periodic comb convention in this paper. See also FrustrationFreeGaps.Defs, combSrc.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "For either summand the source of the bond indexed by i is (i,false)."
+    },
+    {
+      "decl": "FrustrationFreeGaps.graphAdjMatrix",
+      "discipline": "physics",
+      "canonical_reference": "Godsil and Royle, Algebraic Graph Theory, Springer (2001), adjacency matrices. Section 6, graph sharpness in this paper. See also FrustrationFreeGaps.Defs, graphAdjMatrix.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The entry at (e,f) is real one for adj e f and zero otherwise. The input relation need not be symmetric or irreflexive."
+    },
+    {
+      "decl": "FrustrationFreeGaps.IsLargestEigenvalue",
+      "discipline": "physics",
+      "canonical_reference": "Horn and Johnson, Matrix Analysis, Cambridge University Press, Chapters 4 and 7. Section 6, graph sharpness in this paper. See also FrustrationFreeGaps.Defs, IsLargestEigenvalue.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The real matrix A must be Hermitian. A nonzero real vector must satisfy Av = μv, and μI − A must be positive semidefinite."
     },
     {
       "decl": "FrustrationFreeGaps.entangledExcitedBondProj",
       "discipline": "physics",
-      "canonical_reference": "Rank-one projection onto the normalized sum of equal positive-label pairs, extended by the identity on spectators.",
-      "restrictions": [
-        "The two-site entangled interpretation uses distinct sites and d ≥ 3, with support confined to the positive-label subspace."
-      ],
-      "restriction_excerpts": [
-        "For distinct sites and `d ≥ 3`, this matrix is the projector onto the maximally entangled",
-        "vector on the positive-label subspace, tensored with the identity off the bond."
-      ],
+      "canonical_reference": "Defined by this work. Section 7, explicit spin models in this paper. See also FrustrationFreeGaps.Defs, entangledExcitedBondProj.",
+      "restrictions": [],
       "stated_in": [
         "definition"
       ],
-      "fidelity": "qualified",
-      "notes": "Challenge.lean lines 273–282. For d = 0 the endpoints preclude basis indices. For d = 1 the positive branch is unreachable. At d = 2 the distinct-site projector is |11⟩⟨11|. At u = v and d ≥ 2 the formula projects onto the equal superposition of positive labels at one site."
+      "fidelity": "exact",
+      "notes": "An entry is 1/(d − 1) in ℂ if the configurations agree off the endpoints and each separately has equal positive labels at the endpoints. Otherwise it is zero. The endpoints may coincide and d is unrestricted. At d = 1 no label passes the test."
+    },
+    {
+      "decl": "FrustrationFreeGaps.QuditLatticeState",
+      "discipline": "physics",
+      "canonical_reference": "Nielsen and Chuang, Quantum Computation and Quantum Information, Cambridge University Press, §2.1, tensor-product bases. Section 7, explicit spin models in this paper. See also FrustrationFreeGaps.Defs, QuditLatticeState.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "This is the type of all functions from V to Fin d. It assumes neither finiteness of V nor a lower bound on d."
     },
     {
       "decl": "FrustrationFreeGaps.entangledExcitedGraphHam",
       "discipline": "physics",
-      "canonical_reference": "Sum of the specified excited-subspace qudit interactions over a finite labelled bond family.",
-      "restrictions": [
-        "Each labelled bond contributes its endpoint matrix once on a finite site and bond set."
-      ],
-      "restriction_excerpts": [
-        "[Fintype V] [Fintype E] [DecidableEq V]",
-        "∑ e : E, entangledExcitedBondProj d (src e) (dst e)"
-      ],
+      "canonical_reference": "Defined by this work. Section 7, explicit spin models in this paper. See also FrustrationFreeGaps.Defs, entangledExcitedGraphHam.",
+      "restrictions": [],
       "stated_in": [
         "definition"
       ],
-      "fidelity": "qualified",
-      "notes": "Challenge.lean lines 284–289. Parallel labels repeat the summand and loops use the one-site specialization. The empty sum is zero. Lines 534–544 guard the pair gap by d ≥ 3 and simplicity, and lines 546–580 certify specific periodic witnesses at d = 5 or 6."
+      "fidelity": "exact",
+      "notes": "The matrix is the sum over the finite bond index of the matrices at the supplied endpoint pairs. Repetitions contribute with multiplicity. There is no simplicity, looplessness or dimension bound."
+    },
+    {
+      "decl": "FrustrationFreeGaps.maxDegreePairThreshold",
+      "discipline": "physics",
+      "canonical_reference": "Hunter-Jones and Lemm, Two classes of quantum spin systems that are gapped on any bounded-degree graph, arXiv:2509.22438 (2025), Proposition 3.1. Section 5, conflict graphs and periodic lattices, comparison with D(k) in this paper. See also FrustrationFreeGaps.Defs, maxDegreePairThreshold.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "At natural argument kMax the expression is 1 − 1/(2kMax − 2) in ℝ. It accepts every natural number, giving 3/2 at zero and 1 at one by totalized division."
     }
   ],
-  "shipped_source_files": 9
+  "footgun_signoffs": [
+    {
+      "declaration": "FrustrationFreeGaps.comb_conflict_gap_bound",
+      "kind": "division_operator",
+      "justification": "The comb cutoff divides the real numerator 5 − √5 by the nonzero real constant 4."
+    },
+    {
+      "declaration": "FrustrationFreeGaps.comb_conflict_gap_bound",
+      "kind": "junk_value_api",
+      "justification": "The square root in both the coefficient and threshold is Real.sqrt at 5 > 0."
+    },
+    {
+      "declaration": "FrustrationFreeGaps.comb_conflict_gap_bound",
+      "kind": "nat_truncating_sub",
+      "justification": "All differences in 1 − (1 + √5)(1 − γ₂) and in 5 − √5 are real. The former can be negative."
+    },
+    {
+      "declaration": "FrustrationFreeGaps.comb_entangled_d5_gap_certificate",
+      "kind": "division_operator",
+      "justification": "The pair value 3/4 and global value (3 − √5)/4 both use division in ℝ with denominator 4."
+    },
+    {
+      "declaration": "FrustrationFreeGaps.comb_entangled_d5_gap_certificate",
+      "kind": "junk_value_api",
+      "justification": "The d = 5 comb expression has positive radicand 5, with √5 < 3."
+    },
+    {
+      "declaration": "FrustrationFreeGaps.comb_entangled_d5_gap_certificate",
+      "kind": "nat_truncating_sub",
+      "justification": "The numerator 3 − √5 belongs to ℝ, so its positivity is a substantive inequality."
+    },
+    {
+      "declaration": "FrustrationFreeGaps.cycStep",
+      "kind": "modulo_operator",
+      "justification": "NeZero m ensures m > 0. Nat.mod_lt gives a valid Fin m index after the forward shift."
+    },
+    {
+      "declaration": "FrustrationFreeGaps.cyclicDist",
+      "kind": "modulo_operator",
+      "justification": "The inputs i and j in Fin m imply m > 0. Taking residues modulo m recovers both cyclic directions."
+    },
+    {
+      "declaration": "FrustrationFreeGaps.cyclicDist",
+      "kind": "nat_truncating_sub",
+      "justification": "Both differences are natural subtractions. Since i.val and j.val are less than m, adding m to the minuend prevents truncation in either order."
+    },
+    {
+      "declaration": "FrustrationFreeGaps.entangledExcitedBondProj",
+      "kind": "division_operator",
+      "justification": "The matrix entry uses complex division. At d = 1 division by zero is totalized and the positive-label test fails. At d = 0 the endpoints preclude configurations. For d ≥ 2 the denominator is nonzero."
+    },
+    {
+      "declaration": "FrustrationFreeGaps.entangledExcitedBondProj",
+      "kind": "nat_truncating_sub",
+      "justification": "Coercion of d to ℂ precedes subtraction of 1 in the entry. No natural subtraction occurs."
+    },
+    {
+      "declaration": "FrustrationFreeGaps.entangledExcited_incident_hasExactSpectralGap",
+      "kind": "division_operator",
+      "justification": "The assumption d ≥ 3 implies the real denominator d − 1 is at least two in the incident gap."
+    },
+    {
+      "declaration": "FrustrationFreeGaps.entangledExcited_incident_hasExactSpectralGap",
+      "kind": "nat_truncating_sub",
+      "justification": "The dimension is cast to ℝ before subtracting one. The outer difference is real as well."
+    },
+    {
+      "declaration": "FrustrationFreeGaps.fourSiteRationalCoeff",
+      "kind": "division_operator",
+      "justification": "The rational coefficient divides by 6 in ℝ for every ε₄."
+    },
+    {
+      "declaration": "FrustrationFreeGaps.fourSiteRationalCoeff_le_sharp",
+      "kind": "division_operator",
+      "justification": "The upper endpoint 1/4 is a real fraction with denominator 4."
+    },
+    {
+      "declaration": "FrustrationFreeGaps.fourSiteSharpCoeff",
+      "kind": "division_operator",
+      "justification": "The radical coefficient has fixed nonzero real denominator 8."
+    },
+    {
+      "declaration": "FrustrationFreeGaps.fourSiteSharpCoeff",
+      "kind": "junk_value_api",
+      "justification": "The real radicand 16(1 − ε₄)² + 1 is at least one for every input."
+    },
+    {
+      "declaration": "FrustrationFreeGaps.gram_conflict_graph_tightness",
+      "kind": "division_operator",
+      "justification": "Testing μI − A on the sum of the endpoint basis vectors gives 2μ − 2 ≥ 0, independently of c. Thus μ ≥ 1 and the real reciprocal is well defined in the ordinary sense."
+    },
+    {
+      "declaration": "FrustrationFreeGaps.heavyHex_conflict_gap_bound",
+      "kind": "nat_truncating_sub",
+      "justification": "The heavy-hex expression 3γ₂ − 2 is real and retains negative values below 2/3."
+    },
+    {
+      "declaration": "FrustrationFreeGaps.heavyHex_entangled_d5_gap_certificate",
+      "kind": "division_operator",
+      "justification": "The heavy-hex pair comparison and global inequality use real quarters, with positive denominator 4."
+    },
+    {
+      "declaration": "FrustrationFreeGaps.heisenbergRing_spinWave_eigenstate",
+      "kind": "division_operator",
+      "justification": "The angle uses real division by m after casting. The length assumption m ≥ 3 excludes zero."
+    },
+    {
+      "declaration": "FrustrationFreeGaps.heisenbergRing_spinWave_eigenstate",
+      "kind": "nat_truncating_sub",
+      "justification": "The difference 1 − cos(2π/m) is computed in ℝ, with strict positivity asserted in the result."
+    },
+    {
+      "declaration": "FrustrationFreeGaps.heisenbergSpinWaveVec",
+      "kind": "division_operator",
+      "justification": "The phase divides in ℂ by the cast of m. A summand has x in Fin m, forcing m > 0. At zero the entire sum is empty."
+    },
+    {
+      "declaration": "FrustrationFreeGaps.lieb_conflict_gap_bound",
+      "kind": "nat_truncating_sub",
+      "justification": "The Lieb coefficient 4γ₂ − 3 uses real subtraction even for γ₂ below 3/4."
+    },
+    {
+      "declaration": "FrustrationFreeGaps.lieb_entangled_d6_gap_certificate",
+      "kind": "division_operator",
+      "justification": "The fractions 4/5 and 1/5 in the Lieb certificate have nonzero real denominator 5."
+    },
+    {
+      "declaration": "FrustrationFreeGaps.maxDegreePairThreshold",
+      "kind": "division_operator",
+      "justification": "The reciprocal is real and its denominator is at least two for kMax ≥ 2. At kMax = 1 totalized division gives threshold 1. The comparisons evaluate at 3 or 4."
+    },
+    {
+      "declaration": "FrustrationFreeGaps.maxDegreePairThreshold",
+      "kind": "nat_truncating_sub",
+      "justification": "The cast of kMax precedes multiplication and subtraction in ℝ. At zero the denominator is −2 and the threshold is 3/2."
+    },
+    {
+      "declaration": "FrustrationFreeGaps.optimalFourSiteThreshold",
+      "kind": "division_operator",
+      "justification": "The threshold uses a real reciprocal with denominator √2 > 0."
+    },
+    {
+      "declaration": "FrustrationFreeGaps.optimalFourSiteThreshold",
+      "kind": "junk_value_api",
+      "justification": "Real.sqrt is applied to 2, a strictly positive real number."
+    },
+    {
+      "declaration": "FrustrationFreeGaps.optimal_four_site_ring_rational_bound",
+      "kind": "division_operator",
+      "justification": "The rational ring value uses 1/2 in ℝ and the upper comparison divides by 8 in ℝ."
+    },
+    {
+      "declaration": "FrustrationFreeGaps.optimal_four_site_ring_rational_bound",
+      "kind": "junk_value_api",
+      "justification": "The upper comparison takes the real square root of 16(1 − ε₄)² + 1 ≥ 1."
+    },
+    {
+      "declaration": "FrustrationFreeGaps.optimal_four_site_ring_rational_bound",
+      "kind": "nat_truncating_sub",
+      "justification": "Both 1/2 − (1 − ε₄)² and the differences in the radical comparison are real expressions."
+    },
+    {
+      "declaration": "FrustrationFreeGaps.optimal_four_site_ring_sharp_bound",
+      "kind": "division_operator",
+      "justification": "The positive multiplier and the operator inequality share the nonzero real denominator 8."
+    },
+    {
+      "declaration": "FrustrationFreeGaps.optimal_four_site_ring_sharp_bound",
+      "kind": "junk_value_api",
+      "justification": "The radical ring bound uses Real.sqrt of a square times 16 plus one, strictly positive even at ε₄ = 1."
+    },
+    {
+      "declaration": "FrustrationFreeGaps.optimal_four_site_ring_sharp_bound",
+      "kind": "nat_truncating_sub",
+      "justification": "The subtractions from 9 and from 1 in the radical expression are in ℝ. Positivity follows from the parameter interval."
+    },
+    {
+      "declaration": "FrustrationFreeGaps.periodic_ring_decomposition_eq",
+      "kind": "nat_truncating_sub",
+      "justification": "The left side subtracts complex matrices in their additive group, preserving the signed ordered-pair residual."
+    },
+    {
+      "declaration": "FrustrationFreeGaps.periodic_ring_four_wrap_identity",
+      "kind": "nat_truncating_sub",
+      "justification": "This is subtraction of complex matrices, retaining the negative of the two opposite anticommutators at length four."
+    },
+    {
+      "declaration": "FrustrationFreeGaps.pvbsBondProj",
+      "kind": "division_operator",
+      "justification": "For every real q the denominator 1 + q² is at least one. The quotient is real before the complex cast."
+    },
+    {
+      "declaration": "FrustrationFreeGaps.pvbsOpenFour_hasExactSpectralGap",
+      "kind": "division_operator",
+      "justification": "The open gap uses real division by 1 + q² ≥ 1, including over the full range q > 0."
+    },
+    {
+      "declaration": "FrustrationFreeGaps.pvbsOpenFour_hasExactSpectralGap",
+      "kind": "junk_value_api",
+      "justification": "The open gap uses the real square root of the positive constant 2."
+    },
+    {
+      "declaration": "FrustrationFreeGaps.pvbs_seven_eighths_open_four_exact_gap",
+      "kind": "division_operator",
+      "justification": "The deformation 7/8, the term 56√2/113 and comparisons 3/10 and 1/3 all have fixed nonzero real denominators."
+    },
+    {
+      "declaration": "FrustrationFreeGaps.pvbs_seven_eighths_open_four_exact_gap",
+      "kind": "junk_value_api",
+      "justification": "The closed open-chain value uses Real.sqrt 2 on a positive input."
+    },
+    {
+      "declaration": "FrustrationFreeGaps.pvbs_seven_eighths_ring_gap_certificate",
+      "kind": "division_operator",
+      "justification": "The deformation and both periodic bounds use real denominators 8, 25538 and 904, all positive."
+    },
+    {
+      "declaration": "FrustrationFreeGaps.pvbs_seven_eighths_ring_gap_certificate",
+      "kind": "junk_value_api",
+      "justification": "The ring expression uses the positive radicand 12569, which is less than 113²."
+    },
+    {
+      "declaration": "FrustrationFreeGaps.pvbs_seven_eighths_ring_gap_certificate",
+      "kind": "nat_truncating_sub",
+      "justification": "The numerator uses the real difference 113 − √12569. It is positive because 12569 < 113²."
+    },
+    {
+      "declaration": "FrustrationFreeGaps.taperedTripleOp",
+      "kind": "division_operator",
+      "justification": "The coefficients 1/4 and 1/2 are complex scalar fractions with nonzero denominators before matrix scaling."
+    },
+    {
+      "declaration": "FrustrationFreeGaps.two_projector_weighted_posSemidef",
+      "kind": "division_operator",
+      "justification": "The strict assumption t > 0 makes 1/t a real reciprocal of a nonzero input. The result casts this quotient to ℂ."
+    }
+  ],
+  "verdict": "PASS",
+  "blocking_reds": 0,
+  "external_hypotheses": [],
+  "open_problems": []
 }

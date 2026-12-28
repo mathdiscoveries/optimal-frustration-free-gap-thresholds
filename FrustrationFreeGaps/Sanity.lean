@@ -8,8 +8,6 @@ module
 
 public import FrustrationFreeGaps
 
-import Mathlib.Tactic
-
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
 

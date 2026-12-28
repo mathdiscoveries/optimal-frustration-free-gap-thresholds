@@ -8,8 +8,6 @@ module
 public import FrustrationFreeGaps.Defs
 public import FrustrationFreeGaps.RingDecomposition
 
-import Mathlib.Tactic
-
 /-!
 # Theorems 4, 5, and 6: Weighted Two-Projector Identity, Collatz–Wielandt Conflict-Graph Criterion, and Universal Gram Tightness (`FrustrationFreeGaps.TwoProjectorAndGraph`)
 
@@ -240,7 +238,7 @@ theorem collatz_wielandt_conflict_gap {E idx : Type}
     dsimp only at hrev
     rw [h2, hrev]
     module
-  -- Weighted penalty sum over sAdj equals ∑_e ((A_c w)_e / w_e) h_e:
+  -- Half the sum of penTerm over ordered pairs in sAdj equals ∑_e ((A_c w)_e / w_e) h_e.
   let penTerm : E × E → Matrix idx idx ℂ := fun p =>
     (c p.1 p.2 : ℂ) •
       ((((w p.2 / w p.1 : ℝ) : ℂ) • h p.1) + (((w p.1 / w p.2 : ℝ) : ℂ) • h p.2))

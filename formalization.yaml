@@ -49,9 +49,9 @@ sources:
     id: "doi:10.1007/BF01019721"
     type: paper
     location: "https://doi.org/10.1007/BF01019721"
-    relationship: background
+    relationship: independently-proves
     author_endorsement: n/a
-    note: "Knabe (1988), Journal of Statistical Physics 52, 627-638; establishes the unweighted periodic 1D finite-size gap threshold 1/(n-1) (1/3 at n = 4). At n = 3 (Delta_m >= 2*eps_3 - 1 for m > 3), combining Knabe with Koma and Nachtergaele (1997) Proposition 2 (eps_3 = 1 - q/(1+q^2) = 57/113 at q = 7/8) already certifies Delta_m >= 1/113 on the periodic q = 7/8 XXZ ring, serving as a direct antecedent for Theorem 7(1b) / pvbs_seven_eighths_ring_gap_certificate (whose contribution is demonstrating the translation-free four-site criterion on this known gapped family)."
+    note: "Knabe (1988), Journal of Statistical Physics 52, 627-638, as quoted in Gosset and Mozgunov, Theorem 1, gives the periodic finite-size threshold 1/(n-1) for m > n > 2. The original was not read. The independent proof concerns the n = 3 bound, a special case of collatz_wielandt_conflict_gap. For m > 3, index orthogonal projections on a common finite-dimensional complex Hilbert space by the vertices of an m-cycle. Assume nonadjacent projections commute and each adjacent sum has a common operator-gap lower bound eps_3 in [0,1]. Take unit weights and c = 1 - eps_3 on each edge. Each row sums to rho = 2*(1 - eps_3), giving the operator-gap bound 1 - rho = 2*eps_3 - 1. Lean proves the general graph theorem. This cycle specialization is given here. The n = 4 value 1/3 serves as a comparison in optimal_four_site_threshold_lt_gosset_mozgunov. Theorems optimal_four_site_ring_sharp_bound and optimal_four_site_ring_rational_bound use a tapered four-site operator and a local sum-of-squares certificate. At q = 7/8, Knabe's three-site bound Delta_m >= 2*eps_3 - 1 and Koma and Nachtergaele (1997), Proposition 2 (eps_3 = 57/113), already give Delta_m >= 1/113 on the periodic XXZ ring for m > 3. Theorem pvbs_seven_eighths_ring_gap_certificate applies the four-site bounds to this family for m >= 5."
   - title: "Finitely correlated states on quantum spin chains"
     authors:
       - "Mark Fannes"
@@ -100,9 +100,9 @@ sources:
     id: "arXiv:2509.22438"
     type: paper
     location: "https://arxiv.org/abs/2509.22438"
-    relationship: background
+    relationship: adapts
     author_endorsement: n/a
-    note: "Hunter-Jones and Lemm (2025), arXiv:2509.22438; Proposition 3.1 eq. (14) establishes the maximum-degree pairwise gap threshold 1 - 1/(2 k_max - 2) on bounded-degree graphs, while its intermediate per-bond degree step eqs. (15)-(16) yields 1 - (1 - gamma_2)(d_u + d_v - 2) (matching 3*gamma_2 - 2 on heavy-hex and 4*gamma_2 - 3 on Lieb in the physical vertex-incidence setting, distinct from our weighted Collatz-Wielandt comb bound (5 - sqrt(5))/4 and abstract conflict-graph projection theorem)."
+    note: "Hunter-Jones and Lemm (2025), arXiv:2509.22438, Proposition 3.1, eq. (14) gives the pairwise gap threshold 1 - 1/(2 k_max - 2) for maximum degree k_max >= 2. Equations (15)-(16) retain the per-bond coefficient 1 - (1 - gamma_2)(d_u + d_v - 2). For orthogonal bond projections commuting on disjoint bonds with a common operator-gap lower bound gamma_2 in [0,1] on sums of distinct incident pairs, lieb_conflict_gap_bound and heavyHex_conflict_gap_bound recover the bounds 4*gamma_2 - 3 and 3*gamma_2 - 2 on Lieb and heavy-hex tori respectively, with both periods >= 2. Theorems collatz_wielandt_conflict_gap and collatz_wielandt_spectral_gap extend the pairwise method to weighted conflict graphs. Theorem comb_conflict_gap_bound uses nonconstant weights on periodic combs with N >= 3."
   - title: "Product vacua with boundary states"
     authors:
       - "Sven Bachmann"
@@ -124,7 +124,7 @@ sources:
     location: "https://doi.org/10.1007/s10955-015-1260-7"
     relationship: background
     author_endorsement: not-contacted
-    note: "Background prior-work reference (2015) surfaced in bib."
+    note: "Background prior-work reference (2015) surfaced in bib. Published as doi:10.1007/s10955-015-1260-7."
   - title: "Improved local spectral gap thresholds for lattices of finite dimension"
     authors:
       - "Anurag Anshu"
@@ -133,7 +133,7 @@ sources:
     location: "https://doi.org/10.1103/PhysRevB.101.165104"
     relationship: background
     author_endorsement: not-contacted
-    note: "Background prior-work reference (2020) surfaced in bib, litsearch."
+    note: "Background prior-work reference (2020) surfaced in bib, litsearch. Published as doi:10.1103/PhysRevB.101.165104."
   - title: "Renormalization method for proving frustration-free local spin chains are gapped"
     authors:
       - "Ari Mizel"
@@ -263,7 +263,7 @@ sources:
     note: "Background prior-work reference (2015) surfaced in bib."
   - title: "An area law for one-dimensional quantum systems"
     authors:
-      - "M B Hastings"
+      - "Matthew B. Hastings"
     id: "doi:10.1088/1742-5468/2007/08/p08024"
     type: paper
     location: "https://doi.org/10.1088/1742-5468/2007/08/P08024"
@@ -283,11 +283,32 @@ sources:
     relationship: background
     author_endorsement: not-contacted
     note: "Background prior-work reference (2020) surfaced in bib."
+  - title: "Rigorous results on valence-bond ground states in antiferromagnets"
+    authors:
+      - "Ian Affleck"
+      - "Tom Kennedy"
+      - "Elliott H. Lieb"
+      - "Hal Tasaki"
+    id: "doi:10.1103/physrevlett.59.799"
+    type: paper
+    location: "https://doi.org/10.1103/PhysRevLett.59.799"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background prior-work reference (1987) surfaced in bib."
+  - title: "Two theorems on the Hubbard model"
+    authors:
+      - "Elliott H. Lieb"
+    id: "doi:10.1103/physrevlett.62.1201"
+    type: paper
+    location: "https://doi.org/10.1103/PhysRevLett.62.1201"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background prior-work reference (1989) surfaced in bib."
 
 related_formalizations: []
 
 status:
-  scope: "Lean 4 + Mathlib formalization across 11 .lean source files in the package (9 in the FrustrationFreeGaps library plus Challenge.lean and Solution.lean), exposing 28 compared operator/spectral/witness theorems (15 main and 13 supporting) across Challenge.lean / Solution.lean / comparator.json (4 closed scalar threshold-comparison checks remain proved as internal library helper lemmas and are excluded from the compared count), 132 type-checked public library declarations in FrustrationFreeGaps/Verify.lean (124 with #print axioms reports; the other 8 are type abbreviations), and 106 public Sanity theorems plus 1 private helper (zero sorry in Solution.lean and the proved library while Challenge.lean intentionally holds 28 sorry specification stubs, zero native_decide, standard axioms only; packaged for the Palomar Registry). Proves all 7 of 7 named theorems (100%) in pure-kernel Lean 4 with zero external compute certificates."
+  scope: "Lean 4 + Mathlib formalization across 11 .lean source files in the package (9 in the FrustrationFreeGaps library plus Challenge.lean and Solution.lean), exposing 28 compared operator/spectral/witness theorems (15 main and 13 supporting) across Challenge.lean / Solution.lean / comparator.json (4 closed scalar threshold-comparison checks remain proved as internal library helper lemmas and are excluded from the compared count), 132 type-checked public library declarations in FrustrationFreeGaps/Verify.lean (124 with #print axioms reports; the other 8 are type abbreviations), and 106 public Sanity theorems plus 1 private helper (zero sorry in Solution.lean and the proved library while Challenge.lean intentionally holds 28 sorry specification stubs, zero native_decide, standard axioms only; packaged for the Palomar Registry). Proves all 7 of 7 named theorems (100%) in pure-kernel Lean 4 with zero external compute certificates. Definition tests credited by the audit (FrustrationFreeGaps/receipt.json): 35 affirmative and 35 negative; 16 more in Sanity.lean are not counted there."
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Quot.sound", "Classical.choice"]
