@@ -291,7 +291,7 @@
       "path": "formalization.yaml",
       "source_sha256": "cc8130611f65d26d8e7f0b525ddb97f53fd65b3a01bdc70fafd9a38f3196fcc8",
       "source_lines": 397,
-      "reader_sha256": "59bd81127fe2cca9abe906a0690cb3b6966d67c0583aeea927c3ca77dc9d9609",
+      "reader_sha256": "daf57fc2e174d614a1980d952ce55ed6855814cf333898ade79ff065eb63af4d",
       "reader_lines": 397,
       "summary": "standalone reader metadata export; claim counts taken from the audit receipt"
     }
