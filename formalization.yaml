@@ -2,7 +2,7 @@
 version: "v0.4"
 
 project:
-  name: "Optimal Four-Site Spectral Gap Threshold for Frustration-Free Spin Rings and Non-Regular Lattice Bounds"
+  name: "Optimal Four-Site Frustration-Free Gap Threshold & Lattice Bounds"
   description: >-
     For frustration-free projection Hamiltonians, Lean 4 and Mathlib prove 28 compared theorems across seven analytical results with zero external compute certificates: a translation-free four-site periodic ring decomposition for m >= 5 (positive semidefinite when projections commute at cyclic distance >= 2), exact equality at m = 5, and a four-qubit wrap-around counterexample; the optimal four-site local gap threshold 1 - 1/sqrt(2) via a four-term rational sum-of-squares congruence on (1 - 1/sqrt(2), 1) (plus a three-term identity at eps_4 = 1) lowering Gosset and Mozgunov's 3/10 threshold without translation invariance; open q > 0 ferromagnetic q-XXZ kink gaps (rank-one two-site interactions) and periodic spin-wave tightness of 1 - 1/sqrt(2); a weighted two-projector one-square positivity inequality extending an assumed pair-gap bound (c in [0, 1]) to arbitrary positive weights t > 0; Collatz-Wielandt and spectral-radius conflict-graph gap bounds and rank-one Gram tightness on finite graphs (adapting Kassabov (2011) and Feshchenko (2020)), improving maximum-degree thresholds on Lieb, heavy-hex, and periodic comb lattices; and gap certificates for q = 7/8 ferromagnetic XXZ kink rings and excited qudit witnesses. Companion archive: https://mathdiscoveries.org/results/optimal-frustration-free-gap-thresholds
   authors:
@@ -16,7 +16,7 @@ classification:
   msc2020: ["82B10", "81V70", "47A63", "81Q10", "05C50"]
 
 sources:
-  - title: "Optimal Four-Site Spectral Gap Threshold for Frustration-Free Spin Rings and Non-Regular Lattice Bounds"
+  - title: "Optimal Four-Site Frustration-Free Gap Threshold & Lattice Bounds"
     authors:
       - "Tyler B. Hughes"
     id: "https://doi.org/10.5281/zenodo.24825280"
@@ -102,7 +102,7 @@ sources:
     location: "https://arxiv.org/abs/2509.22438"
     relationship: adapts
     author_endorsement: n/a
-    note: "Hunter-Jones and Lemm (2025), arXiv:2509.22438, Proposition 3.1, eq. (14) gives the pairwise gap threshold 1 - 1/(2 k_max - 2) for maximum degree k_max >= 2. Equations (15)-(16) retain the per-bond coefficient 1 - (1 - gamma_2)(d_u + d_v - 2). For orthogonal bond projections commuting on disjoint bonds with a common operator-gap lower bound gamma_2 in [0,1] on sums of distinct incident pairs, lieb_conflict_gap_bound and heavyHex_conflict_gap_bound recover the bounds 4*gamma_2 - 3 and 3*gamma_2 - 2 on Lieb and heavy-hex tori respectively, with both periods >= 2. Theorems collatz_wielandt_conflict_gap and collatz_wielandt_spectral_gap extend the pairwise method to weighted conflict graphs. Theorem comb_conflict_gap_bound uses nonconstant weights on periodic combs with N >= 3."
+    note: "Hunter-Jones and Lemm (2025), arXiv:2509.22438, Proposition 3.1, eq. (14) gives the pairwise gap threshold 1 - 1/(2 k_max - 2) for maximum degree k_max >= 2. Averaging the two endpoint coefficients in (15) restores the factor 1/2 from (2) for the directed sum. The resulting coefficient per undirected bond is 1 - (1 - gamma_2)(d_u + d_v - 2). Equation (16) uses the maximum degree. For orthogonal bond projections commuting on disjoint bonds with a common operator-gap lower bound gamma_2 in [0,1] on sums of distinct incident pairs, lieb_conflict_gap_bound and heavyHex_conflict_gap_bound recover the bounds 4*gamma_2 - 3 and 3*gamma_2 - 2 on Lieb and heavy-hex tori respectively, with both periods >= 2. Theorems collatz_wielandt_conflict_gap and collatz_wielandt_spectral_gap extend the pairwise method to weighted conflict graphs. Theorem comb_conflict_gap_bound uses nonconstant weights on periodic combs with N >= 3."
   - title: "Product vacua with boundary states"
     authors:
       - "Sven Bachmann"

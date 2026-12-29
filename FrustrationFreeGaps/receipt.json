@@ -1,8 +1,7 @@
 {
   "status": "PASS",
   "verify_file": "FrustrationFreeGaps/Verify.lean",
-  "declarations_verified": 124,
-  "axioms_stdout_sha256": "38cd8d65962f89d3ff863126ff092d9f3ff928d52accc935dd31c4d6571b3d0c",
+  "print_axioms_statements": 124,
   "kernel_bound": true,
   "spec_footguns": [
     {
@@ -673,6 +672,919 @@
     },
     "errors": []
   },
+  "target": "FrustrationFreeGaps",
+  "spec_file": "Challenge.lean",
+  "sanity_file": "FrustrationFreeGaps/Sanity.lean",
+  "source_files": 9,
+  "sources_sha256": "5ab750fdc6bcd120211603e13d3558a85820a4adb9808416d2146cbb296e9917",
+  "per_file_sha256": {
+    "FrustrationFreeGaps.lean": "4ddc6fb0eac747bacfda04faaa9ffeef5dd43bfb08f1cd8543ec7072afda2fab",
+    "FrustrationFreeGaps/Defs.lean": "e1125da42b8b3ebc6f82af363cc7b570e8c272e31ca3173a2c94100a8b412d1d",
+    "FrustrationFreeGaps/FourSiteOptimal.lean": "e8afcc1256a2be29b2f8d08e4f092b00557b0f2a7310c06c2174c08fa1322384",
+    "FrustrationFreeGaps/HeisenbergTightness.lean": "c025cdc90cdaf8761f792ea1f3f341151ea943e97aecf7af79fba24bb0c1a329",
+    "FrustrationFreeGaps/PhysicalModels.lean": "ad0ab8ffb9d732e9b4b46db869631b81a9e582964b6544bf4064ea2132f849b2",
+    "FrustrationFreeGaps/RingDecomposition.lean": "f11a47eebfaec4402e3ffdd06f740cd4c75dd9ddb13a6e8dad70af429b30e64d",
+    "FrustrationFreeGaps/Sanity.lean": "c3081315d488f821dca1aedc912818332672c60564e421712730f34aa7bdff4c",
+    "FrustrationFreeGaps/TwoProjectorAndGraph.lean": "e940d38becdc74914c2191ae89f2fe60c408c61848db0c40142cd9996a30693a",
+    "FrustrationFreeGaps/Verify.lean": "61b19e7eb00bf28f1057f266efb9b2f16c7f4e52e8ab6f1dc2227e74ea04fb52"
+  },
+  "inputs_sha256": {
+    "FrustrationFreeGaps/Verify.lean": "61b19e7eb00bf28f1057f266efb9b2f16c7f4e52e8ab6f1dc2227e74ea04fb52",
+    "FrustrationFreeGaps.lean": "4ddc6fb0eac747bacfda04faaa9ffeef5dd43bfb08f1cd8543ec7072afda2fab",
+    "FrustrationFreeGaps/Defs.lean": "e1125da42b8b3ebc6f82af363cc7b570e8c272e31ca3173a2c94100a8b412d1d",
+    "FrustrationFreeGaps/FourSiteOptimal.lean": "e8afcc1256a2be29b2f8d08e4f092b00557b0f2a7310c06c2174c08fa1322384",
+    "FrustrationFreeGaps/HeisenbergTightness.lean": "c025cdc90cdaf8761f792ea1f3f341151ea943e97aecf7af79fba24bb0c1a329",
+    "FrustrationFreeGaps/PhysicalModels.lean": "ad0ab8ffb9d732e9b4b46db869631b81a9e582964b6544bf4064ea2132f849b2",
+    "FrustrationFreeGaps/RingDecomposition.lean": "f11a47eebfaec4402e3ffdd06f740cd4c75dd9ddb13a6e8dad70af429b30e64d",
+    "FrustrationFreeGaps/TwoProjectorAndGraph.lean": "e940d38becdc74914c2191ae89f2fe60c408c61848db0c40142cd9996a30693a",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lake-manifest.json": "37a033f45f4230e9c6d04d573f0a8fd6e2c611cf9d849faa3179e5db32e3a1be"
+  },
+  "per_file_code_signatures": {
+    "FrustrationFreeGaps.lean": {
+      "code_sha256": "7cb2a599b53f87aceb7b09573af2a0d485f47afc2e0ad26aa2b0f1d2bfb94e2e",
+      "code_lines": 7,
+      "doc_slots": [],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "FrustrationFreeGaps/Defs.lean": {
+      "code_sha256": "cf32cb6c68c80796fba1ea275fbcd49382c282e06e4ca330055ca4401aa618eb",
+      "code_lines": 163,
+      "doc_slots": [
+        [
+          7,
+          false,
+          "mod_doc"
+        ],
+        [
+          11,
+          false,
+          "mod_doc"
+        ],
+        [
+          11,
+          false,
+          "decl_doc"
+        ],
+        [
+          13,
+          false,
+          "decl_doc"
+        ],
+        [
+          16,
+          false,
+          "decl_doc"
+        ],
+        [
+          19,
+          false,
+          "decl_doc"
+        ],
+        [
+          22,
+          false,
+          "decl_doc"
+        ],
+        [
+          25,
+          false,
+          "decl_doc"
+        ],
+        [
+          32,
+          false,
+          "mod_doc"
+        ],
+        [
+          32,
+          false,
+          "decl_doc"
+        ],
+        [
+          34,
+          false,
+          "decl_doc"
+        ],
+        [
+          36,
+          false,
+          "decl_doc"
+        ],
+        [
+          41,
+          false,
+          "decl_doc"
+        ],
+        [
+          44,
+          false,
+          "decl_doc"
+        ],
+        [
+          46,
+          false,
+          "decl_doc"
+        ],
+        [
+          48,
+          false,
+          "decl_doc"
+        ],
+        [
+          50,
+          false,
+          "mod_doc"
+        ],
+        [
+          50,
+          false,
+          "decl_doc"
+        ],
+        [
+          51,
+          false,
+          "decl_doc"
+        ],
+        [
+          53,
+          false,
+          "decl_doc"
+        ],
+        [
+          59,
+          false,
+          "decl_doc"
+        ],
+        [
+          62,
+          false,
+          "decl_doc"
+        ],
+        [
+          65,
+          false,
+          "decl_doc"
+        ],
+        [
+          68,
+          false,
+          "decl_doc"
+        ],
+        [
+          71,
+          false,
+          "decl_doc"
+        ],
+        [
+          74,
+          false,
+          "decl_doc"
+        ],
+        [
+          76,
+          false,
+          "decl_doc"
+        ],
+        [
+          81,
+          false,
+          "mod_doc"
+        ],
+        [
+          81,
+          false,
+          "decl_doc"
+        ],
+        [
+          84,
+          false,
+          "decl_doc"
+        ],
+        [
+          87,
+          false,
+          "decl_doc"
+        ],
+        [
+          91,
+          false,
+          "decl_doc"
+        ],
+        [
+          93,
+          false,
+          "decl_doc"
+        ],
+        [
+          98,
+          false,
+          "decl_doc"
+        ],
+        [
+          99,
+          false,
+          "decl_doc"
+        ],
+        [
+          100,
+          false,
+          "decl_doc"
+        ],
+        [
+          104,
+          false,
+          "decl_doc"
+        ],
+        [
+          108,
+          false,
+          "decl_doc"
+        ],
+        [
+          112,
+          false,
+          "decl_doc"
+        ],
+        [
+          113,
+          false,
+          "decl_doc"
+        ],
+        [
+          114,
+          false,
+          "decl_doc"
+        ],
+        [
+          122,
+          false,
+          "decl_doc"
+        ],
+        [
+          129,
+          false,
+          "decl_doc"
+        ],
+        [
+          130,
+          false,
+          "decl_doc"
+        ],
+        [
+          131,
+          false,
+          "decl_doc"
+        ],
+        [
+          142,
+          false,
+          "decl_doc"
+        ],
+        [
+          149,
+          false,
+          "decl_doc"
+        ],
+        [
+          150,
+          false,
+          "decl_doc"
+        ],
+        [
+          158,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "FrustrationFreeGaps/FourSiteOptimal.lean": {
+      "code_sha256": "dbc0a69d5840354d344deb5a7d8c3b7aa8849a5bc662e647a6e27827e25e5a97",
+      "code_lines": 559,
+      "doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          7,
+          false,
+          "mod_doc"
+        ],
+        [
+          7,
+          false,
+          "decl_doc"
+        ],
+        [
+          33,
+          false,
+          "decl_doc"
+        ],
+        [
+          135,
+          false,
+          "mod_doc"
+        ],
+        [
+          135,
+          false,
+          "decl_doc"
+        ],
+        [
+          183,
+          false,
+          "decl_doc"
+        ],
+        [
+          488,
+          false,
+          "decl_doc"
+        ],
+        [
+          501,
+          false,
+          "mod_doc"
+        ],
+        [
+          501,
+          false,
+          "decl_doc"
+        ],
+        [
+          537,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "FrustrationFreeGaps/HeisenbergTightness.lean": {
+      "code_sha256": "fd119207ddf6dc3904549dfeee8f0f4c5c76d4e0260dbc044111d77f062a27c0",
+      "code_lines": 1420,
+      "doc_slots": [
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          8,
+          false,
+          "mod_doc"
+        ],
+        [
+          8,
+          false,
+          "decl_doc"
+        ],
+        [
+          14,
+          false,
+          "decl_doc"
+        ],
+        [
+          76,
+          false,
+          "decl_doc"
+        ],
+        [
+          95,
+          false,
+          "decl_doc"
+        ],
+        [
+          112,
+          false,
+          "decl_doc"
+        ],
+        [
+          130,
+          false,
+          "decl_doc"
+        ],
+        [
+          165,
+          false,
+          "decl_doc"
+        ],
+        [
+          229,
+          false,
+          "decl_doc"
+        ],
+        [
+          248,
+          false,
+          "decl_doc"
+        ],
+        [
+          264,
+          false,
+          "decl_doc"
+        ],
+        [
+          284,
+          false,
+          "mod_doc"
+        ],
+        [
+          481,
+          false,
+          "decl_doc"
+        ],
+        [
+          828,
+          false,
+          "mod_doc"
+        ],
+        [
+          828,
+          false,
+          "decl_doc"
+        ],
+        [
+          920,
+          false,
+          "decl_doc"
+        ],
+        [
+          952,
+          false,
+          "decl_doc"
+        ],
+        [
+          1236,
+          false,
+          "decl_doc"
+        ],
+        [
+          1387,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "FrustrationFreeGaps/PhysicalModels.lean": {
+      "code_sha256": "6ab72462dc40c542d51cfe4c3b7ed8f93378ab0f050d5d27b1c93fe36118bbbc",
+      "code_lines": 1159,
+      "doc_slots": [
+        [
+          6,
+          false,
+          "mod_doc"
+        ],
+        [
+          10,
+          false,
+          "mod_doc"
+        ],
+        [
+          10,
+          false,
+          "decl_doc"
+        ],
+        [
+          35,
+          false,
+          "decl_doc"
+        ],
+        [
+          86,
+          false,
+          "mod_doc"
+        ],
+        [
+          86,
+          false,
+          "decl_doc"
+        ],
+        [
+          101,
+          false,
+          "decl_doc"
+        ],
+        [
+          195,
+          false,
+          "decl_doc"
+        ],
+        [
+          256,
+          false,
+          "decl_doc"
+        ],
+        [
+          388,
+          false,
+          "decl_doc"
+        ],
+        [
+          407,
+          false,
+          "mod_doc"
+        ],
+        [
+          407,
+          false,
+          "decl_doc"
+        ],
+        [
+          945,
+          false,
+          "decl_doc"
+        ],
+        [
+          970,
+          false,
+          "decl_doc"
+        ],
+        [
+          981,
+          false,
+          "mod_doc"
+        ],
+        [
+          981,
+          false,
+          "decl_doc"
+        ],
+        [
+          1023,
+          false,
+          "decl_doc"
+        ],
+        [
+          1091,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "FrustrationFreeGaps/RingDecomposition.lean": {
+      "code_sha256": "4bce5a531ad9850806e4e7b8394805f73450214f2e7a4b8c876f07214d61e5c8",
+      "code_lines": 516,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          6,
+          false,
+          "mod_doc"
+        ],
+        [
+          99,
+          false,
+          "decl_doc"
+        ],
+        [
+          124,
+          false,
+          "decl_doc"
+        ],
+        [
+          144,
+          false,
+          "decl_doc"
+        ],
+        [
+          159,
+          false,
+          "mod_doc"
+        ],
+        [
+          345,
+          false,
+          "mod_doc"
+        ],
+        [
+          382,
+          false,
+          "decl_doc"
+        ],
+        [
+          403,
+          false,
+          "decl_doc"
+        ],
+        [
+          467,
+          false,
+          "decl_doc"
+        ],
+        [
+          479,
+          false,
+          "decl_doc"
+        ],
+        [
+          493,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "FrustrationFreeGaps/Sanity.lean": {
+      "code_sha256": "f2c4de2ce5350cb5455d31fbd7c9441e34b9cf40ae3a1eae1d937160604c43d3",
+      "code_lines": 523,
+      "doc_slots": [
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          8,
+          false,
+          "mod_doc"
+        ],
+        [
+          276,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "FrustrationFreeGaps/TwoProjectorAndGraph.lean": {
+      "code_sha256": "b92e7ccc390afcdc7939de3ba2f59029d76289e15723e6be81a5d9a97a4cd9ff",
+      "code_lines": 1494,
+      "doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          7,
+          false,
+          "mod_doc"
+        ],
+        [
+          7,
+          false,
+          "decl_doc"
+        ],
+        [
+          88,
+          false,
+          "decl_doc"
+        ],
+        [
+          104,
+          false,
+          "mod_doc"
+        ],
+        [
+          104,
+          false,
+          "decl_doc"
+        ],
+        [
+          285,
+          false,
+          "decl_doc"
+        ],
+        [
+          327,
+          false,
+          "decl_doc"
+        ],
+        [
+          610,
+          false,
+          "mod_doc"
+        ],
+        [
+          610,
+          false,
+          "decl_doc"
+        ],
+        [
+          614,
+          false,
+          "decl_doc"
+        ],
+        [
+          618,
+          false,
+          "decl_doc"
+        ],
+        [
+          636,
+          false,
+          "decl_doc"
+        ],
+        [
+          668,
+          false,
+          "decl_doc"
+        ],
+        [
+          809,
+          false,
+          "decl_doc"
+        ],
+        [
+          956,
+          false,
+          "decl_doc"
+        ],
+        [
+          1049,
+          false,
+          "decl_doc"
+        ],
+        [
+          1080,
+          false,
+          "decl_doc"
+        ],
+        [
+          1111,
+          false,
+          "decl_doc"
+        ],
+        [
+          1163,
+          false,
+          "mod_doc"
+        ],
+        [
+          1163,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "FrustrationFreeGaps/Verify.lean": {
+      "code_sha256": "7eeca026b5ac503435afa8f15731db987c484bdaaa76904664ace6ffe25b8ac8",
+      "code_lines": 258,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    }
+  },
+  "config_sha256": {
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lake-manifest.json": "37a033f45f4230e9c6d04d573f0a8fd6e2c611cf9d849faa3179e5db32e3a1be",
+    "lakefile.toml": "5d4626bf07a96b1dd03dc2691d6f281afc4091d86b0ff5472ab3b9a45fd039b3"
+  },
+  "allow_native_decide": false,
+  "audit": {
+    "ok": true
+  },
+  "sanity": {
+    "ok": true,
+    "file": "Sanity.lean",
+    "spec_file": "Challenge.lean",
+    "theorems": [
+      "FrustrationFreeGaps.Sanity.heisenbergOpenFourHam_aff",
+      "FrustrationFreeGaps.Sanity.fourSiteRationalCoeff_neg",
+      "FrustrationFreeGaps.Sanity.isFrustrationFree_neg",
+      "FrustrationFreeGaps.Sanity.fourSiteSharpCoeff_aff",
+      "FrustrationFreeGaps.Sanity.heavyHexSrc_neg",
+      "FrustrationFreeGaps.Sanity.two_projector_weighted_posSemidef_nonvacuous",
+      "FrustrationFreeGaps.Sanity.heisenbergRingHam_neg",
+      "FrustrationFreeGaps.Sanity.cyclicDist_aff",
+      "FrustrationFreeGaps.Sanity.heisenbergRingHam_aff",
+      "FrustrationFreeGaps.Sanity.heisenbergBondProj_aff",
+      "FrustrationFreeGaps.Sanity.pvbsBondAmp_neg",
+      "FrustrationFreeGaps.Sanity.torus_two_by_two_nonvacuous",
+      "FrustrationFreeGaps.Sanity.periodic_ring_four_wrap_identity_nonvacuous",
+      "FrustrationFreeGaps.Sanity.fourSiteSharpCoeff_neg",
+      "FrustrationFreeGaps.Sanity.maxDegreePairThreshold_neg",
+      "FrustrationFreeGaps.Sanity.weightedConflictMatrix_neg",
+      "FrustrationFreeGaps.Sanity.pvbsOpenFourHam_aff",
+      "FrustrationFreeGaps.Sanity.liebBond_neg",
+      "FrustrationFreeGaps.Sanity.isLargestEigenvalue_neg",
+      "FrustrationFreeGaps.Sanity.pvbsRingHam_aff",
+      "FrustrationFreeGaps.Sanity.taperedTripleOp_aff",
+      "FrustrationFreeGaps.Sanity.optimalFourSiteThreshold_aff",
+      "FrustrationFreeGaps.Sanity.graphAdjMatrix_aff",
+      "FrustrationFreeGaps.Sanity.heavyHexBond_aff",
+      "FrustrationFreeGaps.Sanity.liebBond_aff",
+      "FrustrationFreeGaps.Sanity.pvbs_seven_eighths_ring_gap_certificate_nonvacuous",
+      "FrustrationFreeGaps.Sanity.hasExactSpectralGap_neg",
+      "FrustrationFreeGaps.Sanity.combDst_neg",
+      "FrustrationFreeGaps.Sanity.entangledExcited_incident_hasExactSpectralGap_nonvacuous",
+      "FrustrationFreeGaps.Sanity.heisenbergBondProj_neg",
+      "FrustrationFreeGaps.Sanity.liebVertex_aff",
+      "FrustrationFreeGaps.Sanity.fourSiteRationalCoeff_le_sharp_nonvacuous",
+      "FrustrationFreeGaps.Sanity.pvbsBondProj_neg",
+      "FrustrationFreeGaps.Sanity.liebSrc_neg",
+      "FrustrationFreeGaps.Sanity.lieb_conflict_gap_bound_nonvacuous",
+      "FrustrationFreeGaps.Sanity.combVertex_neg",
+      "FrustrationFreeGaps.Sanity.comb_conflict_gap_bound_nonvacuous",
+      "FrustrationFreeGaps.Sanity.loewnerGe_aff",
+      "FrustrationFreeGaps.Sanity.loewnerGe_neg",
+      "FrustrationFreeGaps.Sanity.periodic_ring_decomposition_loewnerGe_nonvacuous",
+      "FrustrationFreeGaps.Sanity.entangledExcitedGraphHam_neg",
+      "FrustrationFreeGaps.Sanity.heisenbergSpinWaveVec_aff",
+      "FrustrationFreeGaps.Sanity.heavyHex_conflict_gap_bound_nonvacuous",
+      "FrustrationFreeGaps.Sanity.quditLatticeState_aff",
+      "FrustrationFreeGaps.Sanity.cycStep_aff",
+      "FrustrationFreeGaps.Sanity.heavyHexDst_neg",
+      "FrustrationFreeGaps.Sanity.heavyHexSrc_aff",
+      "FrustrationFreeGaps.Sanity.ring_ge_three_nonvacuous",
+      "FrustrationFreeGaps.Sanity.periodic_ring_decomposition_eq_nonvacuous",
+      "FrustrationFreeGaps.Sanity.collatz_wielandt_spectral_gap_nonvacuous",
+      "FrustrationFreeGaps.Sanity.symmAnticomm_neg",
+      "FrustrationFreeGaps.Sanity.heavyHexDst_aff",
+      "FrustrationFreeGaps.Sanity.periodic_ring_decomposition_five_nonvacuous",
+      "FrustrationFreeGaps.Sanity.weightedConflictMatrix_aff",
+      "FrustrationFreeGaps.Sanity.combVertex_aff",
+      "FrustrationFreeGaps.Sanity.liebDst_aff",
+      "FrustrationFreeGaps.Sanity.taperedTripleOp_neg",
+      "FrustrationFreeGaps.Sanity.collatz_wielandt_conflict_gap_nonvacuous",
+      "FrustrationFreeGaps.Sanity.gram_conflict_graph_tightness_nonvacuous",
+      "FrustrationFreeGaps.Sanity.hasOperatorGap_aff",
+      "FrustrationFreeGaps.Sanity.pvbsBondProj_aff",
+      "FrustrationFreeGaps.Sanity.graphAdjMatrix_neg",
+      "FrustrationFreeGaps.Sanity.pos_real_nonvacuous",
+      "FrustrationFreeGaps.Sanity.combBond_aff",
+      "FrustrationFreeGaps.Sanity.fourSiteRationalCoeff_aff",
+      "FrustrationFreeGaps.Sanity.combSrc_neg",
+      "FrustrationFreeGaps.Sanity.cyclicDist_neg",
+      "FrustrationFreeGaps.Sanity.pvbsRingHam_neg",
+      "FrustrationFreeGaps.Sanity.sharesVertex_neg",
+      "FrustrationFreeGaps.Sanity.pvbsOpenFourHam_neg",
+      "FrustrationFreeGaps.Sanity.heavyHexVertex_aff",
+      "FrustrationFreeGaps.Sanity.isFrustrationFree_aff",
+      "FrustrationFreeGaps.Sanity.combBond_neg",
+      "FrustrationFreeGaps.Sanity.heavyHexVertex_neg",
+      "FrustrationFreeGaps.Sanity.maxDegreePairThreshold_aff",
+      "FrustrationFreeGaps.Sanity.entangledExcitedBondProj_aff",
+      "FrustrationFreeGaps.Sanity.hasExactSpectralGap_aff",
+      "FrustrationFreeGaps.Sanity.liebVertex_neg",
+      "FrustrationFreeGaps.Sanity.pvbsBondAmp_aff",
+      "FrustrationFreeGaps.Sanity.entangledExcitedBondProj_neg",
+      "FrustrationFreeGaps.Sanity.hasOperatorGap_neg",
+      "FrustrationFreeGaps.Sanity.heavyHexBond_neg",
+      "FrustrationFreeGaps.Sanity.combSrc_aff",
+      "FrustrationFreeGaps.Sanity.periodicRingHam_neg",
+      "FrustrationFreeGaps.Sanity.isLargestEigenvalue_aff",
+      "FrustrationFreeGaps.Sanity.isOrthoProj_aff",
+      "FrustrationFreeGaps.Sanity.heisenbergOpenFourHam_neg",
+      "FrustrationFreeGaps.Sanity.optimal_four_site_local_bound_nonvacuous",
+      "FrustrationFreeGaps.Sanity.isOrthoProj_neg",
+      "FrustrationFreeGaps.Sanity.quditLatticeState_neg",
+      "FrustrationFreeGaps.Sanity.heisenbergSpinWaveVec_neg",
+      "FrustrationFreeGaps.Sanity.symmAnticomm_aff",
+      "FrustrationFreeGaps.Sanity.spinChainState_neg",
+      "FrustrationFreeGaps.Sanity.optimalFourSiteThreshold_neg",
+      "FrustrationFreeGaps.Sanity.sharesVertex_aff",
+      "FrustrationFreeGaps.Sanity.cycStep_neg",
+      "FrustrationFreeGaps.Sanity.periodicRingHam_aff",
+      "FrustrationFreeGaps.Sanity.liebDst_neg",
+      "FrustrationFreeGaps.Sanity.liebSrc_aff",
+      "FrustrationFreeGaps.Sanity.two_projector_one_square_identity_nonvacuous",
+      "FrustrationFreeGaps.Sanity.singleMagnonState_neg",
+      "FrustrationFreeGaps.Sanity.singleMagnonState_aff",
+      "FrustrationFreeGaps.Sanity.spinChainState_aff",
+      "FrustrationFreeGaps.Sanity.entangledExcitedGraphHam_aff",
+      "FrustrationFreeGaps.Sanity.optimal_four_site_ring_bound_nonvacuous",
+      "FrustrationFreeGaps.Sanity.combDst_aff"
+    ],
+    "nonvacuous_witnesses": 20,
+    "positive_tests": 35,
+    "negative_tests": 35,
+    "errors": []
+  },
+  "declarations_verified": 124,
+  "axioms_stdout_sha256": "38cd8d65962f89d3ff863126ff092d9f3ff928d52accc935dd31c4d6571b3d0c",
   "kernel_audit": {
     "ok": true,
     "theorem_types": {
@@ -3100,916 +4012,5 @@
         "FrustrationFreeGaps.Sanity.weightedConflictMatrix_neg"
       ]
     }
-  },
-  "target": "FrustrationFreeGaps",
-  "spec_file": "Challenge.lean",
-  "sanity_file": "FrustrationFreeGaps/Sanity.lean",
-  "source_files": 9,
-  "sources_sha256": "5ab750fdc6bcd120211603e13d3558a85820a4adb9808416d2146cbb296e9917",
-  "per_file_sha256": {
-    "FrustrationFreeGaps.lean": "4ddc6fb0eac747bacfda04faaa9ffeef5dd43bfb08f1cd8543ec7072afda2fab",
-    "FrustrationFreeGaps/Defs.lean": "e1125da42b8b3ebc6f82af363cc7b570e8c272e31ca3173a2c94100a8b412d1d",
-    "FrustrationFreeGaps/FourSiteOptimal.lean": "e8afcc1256a2be29b2f8d08e4f092b00557b0f2a7310c06c2174c08fa1322384",
-    "FrustrationFreeGaps/HeisenbergTightness.lean": "c025cdc90cdaf8761f792ea1f3f341151ea943e97aecf7af79fba24bb0c1a329",
-    "FrustrationFreeGaps/PhysicalModels.lean": "ad0ab8ffb9d732e9b4b46db869631b81a9e582964b6544bf4064ea2132f849b2",
-    "FrustrationFreeGaps/RingDecomposition.lean": "f11a47eebfaec4402e3ffdd06f740cd4c75dd9ddb13a6e8dad70af429b30e64d",
-    "FrustrationFreeGaps/Sanity.lean": "c3081315d488f821dca1aedc912818332672c60564e421712730f34aa7bdff4c",
-    "FrustrationFreeGaps/TwoProjectorAndGraph.lean": "e940d38becdc74914c2191ae89f2fe60c408c61848db0c40142cd9996a30693a",
-    "FrustrationFreeGaps/Verify.lean": "61b19e7eb00bf28f1057f266efb9b2f16c7f4e52e8ab6f1dc2227e74ea04fb52"
-  },
-  "inputs_sha256": {
-    "FrustrationFreeGaps/Verify.lean": "61b19e7eb00bf28f1057f266efb9b2f16c7f4e52e8ab6f1dc2227e74ea04fb52",
-    "FrustrationFreeGaps.lean": "4ddc6fb0eac747bacfda04faaa9ffeef5dd43bfb08f1cd8543ec7072afda2fab",
-    "FrustrationFreeGaps/Defs.lean": "e1125da42b8b3ebc6f82af363cc7b570e8c272e31ca3173a2c94100a8b412d1d",
-    "FrustrationFreeGaps/FourSiteOptimal.lean": "e8afcc1256a2be29b2f8d08e4f092b00557b0f2a7310c06c2174c08fa1322384",
-    "FrustrationFreeGaps/HeisenbergTightness.lean": "c025cdc90cdaf8761f792ea1f3f341151ea943e97aecf7af79fba24bb0c1a329",
-    "FrustrationFreeGaps/PhysicalModels.lean": "ad0ab8ffb9d732e9b4b46db869631b81a9e582964b6544bf4064ea2132f849b2",
-    "FrustrationFreeGaps/RingDecomposition.lean": "f11a47eebfaec4402e3ffdd06f740cd4c75dd9ddb13a6e8dad70af429b30e64d",
-    "FrustrationFreeGaps/TwoProjectorAndGraph.lean": "e940d38becdc74914c2191ae89f2fe60c408c61848db0c40142cd9996a30693a",
-    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
-    "lake-manifest.json": "37a033f45f4230e9c6d04d573f0a8fd6e2c611cf9d849faa3179e5db32e3a1be"
-  },
-  "per_file_code_signatures": {
-    "FrustrationFreeGaps.lean": {
-      "code_sha256": "7cb2a599b53f87aceb7b09573af2a0d485f47afc2e0ad26aa2b0f1d2bfb94e2e",
-      "code_lines": 7,
-      "doc_slots": [],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "FrustrationFreeGaps/Defs.lean": {
-      "code_sha256": "cf32cb6c68c80796fba1ea275fbcd49382c282e06e4ca330055ca4401aa618eb",
-      "code_lines": 163,
-      "doc_slots": [
-        [
-          7,
-          false,
-          "mod_doc"
-        ],
-        [
-          11,
-          false,
-          "mod_doc"
-        ],
-        [
-          11,
-          false,
-          "decl_doc"
-        ],
-        [
-          13,
-          false,
-          "decl_doc"
-        ],
-        [
-          16,
-          false,
-          "decl_doc"
-        ],
-        [
-          19,
-          false,
-          "decl_doc"
-        ],
-        [
-          22,
-          false,
-          "decl_doc"
-        ],
-        [
-          25,
-          false,
-          "decl_doc"
-        ],
-        [
-          32,
-          false,
-          "mod_doc"
-        ],
-        [
-          32,
-          false,
-          "decl_doc"
-        ],
-        [
-          34,
-          false,
-          "decl_doc"
-        ],
-        [
-          36,
-          false,
-          "decl_doc"
-        ],
-        [
-          41,
-          false,
-          "decl_doc"
-        ],
-        [
-          44,
-          false,
-          "decl_doc"
-        ],
-        [
-          46,
-          false,
-          "decl_doc"
-        ],
-        [
-          48,
-          false,
-          "decl_doc"
-        ],
-        [
-          50,
-          false,
-          "mod_doc"
-        ],
-        [
-          50,
-          false,
-          "decl_doc"
-        ],
-        [
-          51,
-          false,
-          "decl_doc"
-        ],
-        [
-          53,
-          false,
-          "decl_doc"
-        ],
-        [
-          59,
-          false,
-          "decl_doc"
-        ],
-        [
-          62,
-          false,
-          "decl_doc"
-        ],
-        [
-          65,
-          false,
-          "decl_doc"
-        ],
-        [
-          68,
-          false,
-          "decl_doc"
-        ],
-        [
-          71,
-          false,
-          "decl_doc"
-        ],
-        [
-          74,
-          false,
-          "decl_doc"
-        ],
-        [
-          76,
-          false,
-          "decl_doc"
-        ],
-        [
-          81,
-          false,
-          "mod_doc"
-        ],
-        [
-          81,
-          false,
-          "decl_doc"
-        ],
-        [
-          84,
-          false,
-          "decl_doc"
-        ],
-        [
-          87,
-          false,
-          "decl_doc"
-        ],
-        [
-          91,
-          false,
-          "decl_doc"
-        ],
-        [
-          93,
-          false,
-          "decl_doc"
-        ],
-        [
-          98,
-          false,
-          "decl_doc"
-        ],
-        [
-          99,
-          false,
-          "decl_doc"
-        ],
-        [
-          100,
-          false,
-          "decl_doc"
-        ],
-        [
-          104,
-          false,
-          "decl_doc"
-        ],
-        [
-          108,
-          false,
-          "decl_doc"
-        ],
-        [
-          112,
-          false,
-          "decl_doc"
-        ],
-        [
-          113,
-          false,
-          "decl_doc"
-        ],
-        [
-          114,
-          false,
-          "decl_doc"
-        ],
-        [
-          122,
-          false,
-          "decl_doc"
-        ],
-        [
-          129,
-          false,
-          "decl_doc"
-        ],
-        [
-          130,
-          false,
-          "decl_doc"
-        ],
-        [
-          131,
-          false,
-          "decl_doc"
-        ],
-        [
-          142,
-          false,
-          "decl_doc"
-        ],
-        [
-          149,
-          false,
-          "decl_doc"
-        ],
-        [
-          150,
-          false,
-          "decl_doc"
-        ],
-        [
-          158,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "FrustrationFreeGaps/FourSiteOptimal.lean": {
-      "code_sha256": "dbc0a69d5840354d344deb5a7d8c3b7aa8849a5bc662e647a6e27827e25e5a97",
-      "code_lines": 559,
-      "doc_slots": [
-        [
-          3,
-          false,
-          "mod_doc"
-        ],
-        [
-          7,
-          false,
-          "mod_doc"
-        ],
-        [
-          7,
-          false,
-          "decl_doc"
-        ],
-        [
-          33,
-          false,
-          "decl_doc"
-        ],
-        [
-          135,
-          false,
-          "mod_doc"
-        ],
-        [
-          135,
-          false,
-          "decl_doc"
-        ],
-        [
-          183,
-          false,
-          "decl_doc"
-        ],
-        [
-          488,
-          false,
-          "decl_doc"
-        ],
-        [
-          501,
-          false,
-          "mod_doc"
-        ],
-        [
-          501,
-          false,
-          "decl_doc"
-        ],
-        [
-          537,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "FrustrationFreeGaps/HeisenbergTightness.lean": {
-      "code_sha256": "fd119207ddf6dc3904549dfeee8f0f4c5c76d4e0260dbc044111d77f062a27c0",
-      "code_lines": 1420,
-      "doc_slots": [
-        [
-          4,
-          false,
-          "mod_doc"
-        ],
-        [
-          8,
-          false,
-          "mod_doc"
-        ],
-        [
-          8,
-          false,
-          "decl_doc"
-        ],
-        [
-          14,
-          false,
-          "decl_doc"
-        ],
-        [
-          76,
-          false,
-          "decl_doc"
-        ],
-        [
-          95,
-          false,
-          "decl_doc"
-        ],
-        [
-          112,
-          false,
-          "decl_doc"
-        ],
-        [
-          130,
-          false,
-          "decl_doc"
-        ],
-        [
-          165,
-          false,
-          "decl_doc"
-        ],
-        [
-          229,
-          false,
-          "decl_doc"
-        ],
-        [
-          248,
-          false,
-          "decl_doc"
-        ],
-        [
-          264,
-          false,
-          "decl_doc"
-        ],
-        [
-          284,
-          false,
-          "mod_doc"
-        ],
-        [
-          481,
-          false,
-          "decl_doc"
-        ],
-        [
-          828,
-          false,
-          "mod_doc"
-        ],
-        [
-          828,
-          false,
-          "decl_doc"
-        ],
-        [
-          920,
-          false,
-          "decl_doc"
-        ],
-        [
-          952,
-          false,
-          "decl_doc"
-        ],
-        [
-          1236,
-          false,
-          "decl_doc"
-        ],
-        [
-          1387,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "FrustrationFreeGaps/PhysicalModels.lean": {
-      "code_sha256": "6ab72462dc40c542d51cfe4c3b7ed8f93378ab0f050d5d27b1c93fe36118bbbc",
-      "code_lines": 1159,
-      "doc_slots": [
-        [
-          6,
-          false,
-          "mod_doc"
-        ],
-        [
-          10,
-          false,
-          "mod_doc"
-        ],
-        [
-          10,
-          false,
-          "decl_doc"
-        ],
-        [
-          35,
-          false,
-          "decl_doc"
-        ],
-        [
-          86,
-          false,
-          "mod_doc"
-        ],
-        [
-          86,
-          false,
-          "decl_doc"
-        ],
-        [
-          101,
-          false,
-          "decl_doc"
-        ],
-        [
-          195,
-          false,
-          "decl_doc"
-        ],
-        [
-          256,
-          false,
-          "decl_doc"
-        ],
-        [
-          388,
-          false,
-          "decl_doc"
-        ],
-        [
-          407,
-          false,
-          "mod_doc"
-        ],
-        [
-          407,
-          false,
-          "decl_doc"
-        ],
-        [
-          945,
-          false,
-          "decl_doc"
-        ],
-        [
-          970,
-          false,
-          "decl_doc"
-        ],
-        [
-          981,
-          false,
-          "mod_doc"
-        ],
-        [
-          981,
-          false,
-          "decl_doc"
-        ],
-        [
-          1023,
-          false,
-          "decl_doc"
-        ],
-        [
-          1091,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "FrustrationFreeGaps/RingDecomposition.lean": {
-      "code_sha256": "4bce5a531ad9850806e4e7b8394805f73450214f2e7a4b8c876f07214d61e5c8",
-      "code_lines": 516,
-      "doc_slots": [
-        [
-          2,
-          false,
-          "mod_doc"
-        ],
-        [
-          6,
-          false,
-          "mod_doc"
-        ],
-        [
-          99,
-          false,
-          "decl_doc"
-        ],
-        [
-          124,
-          false,
-          "decl_doc"
-        ],
-        [
-          144,
-          false,
-          "decl_doc"
-        ],
-        [
-          159,
-          false,
-          "mod_doc"
-        ],
-        [
-          345,
-          false,
-          "mod_doc"
-        ],
-        [
-          382,
-          false,
-          "decl_doc"
-        ],
-        [
-          403,
-          false,
-          "decl_doc"
-        ],
-        [
-          467,
-          false,
-          "decl_doc"
-        ],
-        [
-          479,
-          false,
-          "decl_doc"
-        ],
-        [
-          493,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "FrustrationFreeGaps/Sanity.lean": {
-      "code_sha256": "f2c4de2ce5350cb5455d31fbd7c9441e34b9cf40ae3a1eae1d937160604c43d3",
-      "code_lines": 523,
-      "doc_slots": [
-        [
-          4,
-          false,
-          "mod_doc"
-        ],
-        [
-          8,
-          false,
-          "mod_doc"
-        ],
-        [
-          276,
-          false,
-          "mod_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "FrustrationFreeGaps/TwoProjectorAndGraph.lean": {
-      "code_sha256": "b92e7ccc390afcdc7939de3ba2f59029d76289e15723e6be81a5d9a97a4cd9ff",
-      "code_lines": 1494,
-      "doc_slots": [
-        [
-          3,
-          false,
-          "mod_doc"
-        ],
-        [
-          7,
-          false,
-          "mod_doc"
-        ],
-        [
-          7,
-          false,
-          "decl_doc"
-        ],
-        [
-          88,
-          false,
-          "decl_doc"
-        ],
-        [
-          104,
-          false,
-          "mod_doc"
-        ],
-        [
-          104,
-          false,
-          "decl_doc"
-        ],
-        [
-          285,
-          false,
-          "decl_doc"
-        ],
-        [
-          327,
-          false,
-          "decl_doc"
-        ],
-        [
-          610,
-          false,
-          "mod_doc"
-        ],
-        [
-          610,
-          false,
-          "decl_doc"
-        ],
-        [
-          614,
-          false,
-          "decl_doc"
-        ],
-        [
-          618,
-          false,
-          "decl_doc"
-        ],
-        [
-          636,
-          false,
-          "decl_doc"
-        ],
-        [
-          668,
-          false,
-          "decl_doc"
-        ],
-        [
-          809,
-          false,
-          "decl_doc"
-        ],
-        [
-          956,
-          false,
-          "decl_doc"
-        ],
-        [
-          1049,
-          false,
-          "decl_doc"
-        ],
-        [
-          1080,
-          false,
-          "decl_doc"
-        ],
-        [
-          1111,
-          false,
-          "decl_doc"
-        ],
-        [
-          1163,
-          false,
-          "mod_doc"
-        ],
-        [
-          1163,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "FrustrationFreeGaps/Verify.lean": {
-      "code_sha256": "7eeca026b5ac503435afa8f15731db987c484bdaaa76904664ace6ffe25b8ac8",
-      "code_lines": 258,
-      "doc_slots": [
-        [
-          2,
-          false,
-          "mod_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    }
-  },
-  "config_sha256": {
-    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
-    "lake-manifest.json": "37a033f45f4230e9c6d04d573f0a8fd6e2c611cf9d849faa3179e5db32e3a1be",
-    "lakefile.toml": "5d4626bf07a96b1dd03dc2691d6f281afc4091d86b0ff5472ab3b9a45fd039b3"
-  },
-  "allow_native_decide": false,
-  "audit": {
-    "ok": true
-  },
-  "sanity": {
-    "ok": true,
-    "file": "Sanity.lean",
-    "spec_file": "Challenge.lean",
-    "theorems": [
-      "FrustrationFreeGaps.Sanity.heisenbergOpenFourHam_aff",
-      "FrustrationFreeGaps.Sanity.fourSiteRationalCoeff_neg",
-      "FrustrationFreeGaps.Sanity.isFrustrationFree_neg",
-      "FrustrationFreeGaps.Sanity.fourSiteSharpCoeff_aff",
-      "FrustrationFreeGaps.Sanity.heavyHexSrc_neg",
-      "FrustrationFreeGaps.Sanity.two_projector_weighted_posSemidef_nonvacuous",
-      "FrustrationFreeGaps.Sanity.heisenbergRingHam_neg",
-      "FrustrationFreeGaps.Sanity.cyclicDist_aff",
-      "FrustrationFreeGaps.Sanity.heisenbergRingHam_aff",
-      "FrustrationFreeGaps.Sanity.heisenbergBondProj_aff",
-      "FrustrationFreeGaps.Sanity.pvbsBondAmp_neg",
-      "FrustrationFreeGaps.Sanity.torus_two_by_two_nonvacuous",
-      "FrustrationFreeGaps.Sanity.periodic_ring_four_wrap_identity_nonvacuous",
-      "FrustrationFreeGaps.Sanity.fourSiteSharpCoeff_neg",
-      "FrustrationFreeGaps.Sanity.maxDegreePairThreshold_neg",
-      "FrustrationFreeGaps.Sanity.weightedConflictMatrix_neg",
-      "FrustrationFreeGaps.Sanity.pvbsOpenFourHam_aff",
-      "FrustrationFreeGaps.Sanity.liebBond_neg",
-      "FrustrationFreeGaps.Sanity.isLargestEigenvalue_neg",
-      "FrustrationFreeGaps.Sanity.pvbsRingHam_aff",
-      "FrustrationFreeGaps.Sanity.taperedTripleOp_aff",
-      "FrustrationFreeGaps.Sanity.optimalFourSiteThreshold_aff",
-      "FrustrationFreeGaps.Sanity.graphAdjMatrix_aff",
-      "FrustrationFreeGaps.Sanity.heavyHexBond_aff",
-      "FrustrationFreeGaps.Sanity.liebBond_aff",
-      "FrustrationFreeGaps.Sanity.pvbs_seven_eighths_ring_gap_certificate_nonvacuous",
-      "FrustrationFreeGaps.Sanity.hasExactSpectralGap_neg",
-      "FrustrationFreeGaps.Sanity.combDst_neg",
-      "FrustrationFreeGaps.Sanity.entangledExcited_incident_hasExactSpectralGap_nonvacuous",
-      "FrustrationFreeGaps.Sanity.heisenbergBondProj_neg",
-      "FrustrationFreeGaps.Sanity.liebVertex_aff",
-      "FrustrationFreeGaps.Sanity.fourSiteRationalCoeff_le_sharp_nonvacuous",
-      "FrustrationFreeGaps.Sanity.pvbsBondProj_neg",
-      "FrustrationFreeGaps.Sanity.liebSrc_neg",
-      "FrustrationFreeGaps.Sanity.lieb_conflict_gap_bound_nonvacuous",
-      "FrustrationFreeGaps.Sanity.combVertex_neg",
-      "FrustrationFreeGaps.Sanity.comb_conflict_gap_bound_nonvacuous",
-      "FrustrationFreeGaps.Sanity.loewnerGe_aff",
-      "FrustrationFreeGaps.Sanity.loewnerGe_neg",
-      "FrustrationFreeGaps.Sanity.periodic_ring_decomposition_loewnerGe_nonvacuous",
-      "FrustrationFreeGaps.Sanity.entangledExcitedGraphHam_neg",
-      "FrustrationFreeGaps.Sanity.heisenbergSpinWaveVec_aff",
-      "FrustrationFreeGaps.Sanity.heavyHex_conflict_gap_bound_nonvacuous",
-      "FrustrationFreeGaps.Sanity.quditLatticeState_aff",
-      "FrustrationFreeGaps.Sanity.cycStep_aff",
-      "FrustrationFreeGaps.Sanity.heavyHexDst_neg",
-      "FrustrationFreeGaps.Sanity.heavyHexSrc_aff",
-      "FrustrationFreeGaps.Sanity.ring_ge_three_nonvacuous",
-      "FrustrationFreeGaps.Sanity.periodic_ring_decomposition_eq_nonvacuous",
-      "FrustrationFreeGaps.Sanity.collatz_wielandt_spectral_gap_nonvacuous",
-      "FrustrationFreeGaps.Sanity.symmAnticomm_neg",
-      "FrustrationFreeGaps.Sanity.heavyHexDst_aff",
-      "FrustrationFreeGaps.Sanity.periodic_ring_decomposition_five_nonvacuous",
-      "FrustrationFreeGaps.Sanity.weightedConflictMatrix_aff",
-      "FrustrationFreeGaps.Sanity.combVertex_aff",
-      "FrustrationFreeGaps.Sanity.liebDst_aff",
-      "FrustrationFreeGaps.Sanity.taperedTripleOp_neg",
-      "FrustrationFreeGaps.Sanity.collatz_wielandt_conflict_gap_nonvacuous",
-      "FrustrationFreeGaps.Sanity.gram_conflict_graph_tightness_nonvacuous",
-      "FrustrationFreeGaps.Sanity.hasOperatorGap_aff",
-      "FrustrationFreeGaps.Sanity.pvbsBondProj_aff",
-      "FrustrationFreeGaps.Sanity.graphAdjMatrix_neg",
-      "FrustrationFreeGaps.Sanity.pos_real_nonvacuous",
-      "FrustrationFreeGaps.Sanity.combBond_aff",
-      "FrustrationFreeGaps.Sanity.fourSiteRationalCoeff_aff",
-      "FrustrationFreeGaps.Sanity.combSrc_neg",
-      "FrustrationFreeGaps.Sanity.cyclicDist_neg",
-      "FrustrationFreeGaps.Sanity.pvbsRingHam_neg",
-      "FrustrationFreeGaps.Sanity.sharesVertex_neg",
-      "FrustrationFreeGaps.Sanity.pvbsOpenFourHam_neg",
-      "FrustrationFreeGaps.Sanity.heavyHexVertex_aff",
-      "FrustrationFreeGaps.Sanity.isFrustrationFree_aff",
-      "FrustrationFreeGaps.Sanity.combBond_neg",
-      "FrustrationFreeGaps.Sanity.heavyHexVertex_neg",
-      "FrustrationFreeGaps.Sanity.maxDegreePairThreshold_aff",
-      "FrustrationFreeGaps.Sanity.entangledExcitedBondProj_aff",
-      "FrustrationFreeGaps.Sanity.hasExactSpectralGap_aff",
-      "FrustrationFreeGaps.Sanity.liebVertex_neg",
-      "FrustrationFreeGaps.Sanity.pvbsBondAmp_aff",
-      "FrustrationFreeGaps.Sanity.entangledExcitedBondProj_neg",
-      "FrustrationFreeGaps.Sanity.hasOperatorGap_neg",
-      "FrustrationFreeGaps.Sanity.heavyHexBond_neg",
-      "FrustrationFreeGaps.Sanity.combSrc_aff",
-      "FrustrationFreeGaps.Sanity.periodicRingHam_neg",
-      "FrustrationFreeGaps.Sanity.isLargestEigenvalue_aff",
-      "FrustrationFreeGaps.Sanity.isOrthoProj_aff",
-      "FrustrationFreeGaps.Sanity.heisenbergOpenFourHam_neg",
-      "FrustrationFreeGaps.Sanity.optimal_four_site_local_bound_nonvacuous",
-      "FrustrationFreeGaps.Sanity.isOrthoProj_neg",
-      "FrustrationFreeGaps.Sanity.quditLatticeState_neg",
-      "FrustrationFreeGaps.Sanity.heisenbergSpinWaveVec_neg",
-      "FrustrationFreeGaps.Sanity.symmAnticomm_aff",
-      "FrustrationFreeGaps.Sanity.spinChainState_neg",
-      "FrustrationFreeGaps.Sanity.optimalFourSiteThreshold_neg",
-      "FrustrationFreeGaps.Sanity.sharesVertex_aff",
-      "FrustrationFreeGaps.Sanity.cycStep_neg",
-      "FrustrationFreeGaps.Sanity.periodicRingHam_aff",
-      "FrustrationFreeGaps.Sanity.liebDst_neg",
-      "FrustrationFreeGaps.Sanity.liebSrc_aff",
-      "FrustrationFreeGaps.Sanity.two_projector_one_square_identity_nonvacuous",
-      "FrustrationFreeGaps.Sanity.singleMagnonState_neg",
-      "FrustrationFreeGaps.Sanity.singleMagnonState_aff",
-      "FrustrationFreeGaps.Sanity.spinChainState_aff",
-      "FrustrationFreeGaps.Sanity.entangledExcitedGraphHam_aff",
-      "FrustrationFreeGaps.Sanity.optimal_four_site_ring_bound_nonvacuous",
-      "FrustrationFreeGaps.Sanity.combDst_aff"
-    ],
-    "nonvacuous_witnesses": 20,
-    "positive_tests": 35,
-    "negative_tests": 35,
-    "errors": []
   }
 }
