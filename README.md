@@ -1,4 +1,4 @@
-# Optimal Four-Site Frustration-Free Gap Threshold & Lattice Bounds
+# Sharp four-site gap threshold for frustration-free rings
 
 Lean 4 + Mathlib formalization packaged for the Palomar Registry (`28` compared operator, spectral-gap, and witness theorems across `Challenge.lean` / `Solution.lean` / `comparator.json`: `15` main results and `13` supporting results covering all `7` analytical result groups; `4` closed scalar threshold-comparison checks remain proved as internal library helper lemmas outside `comparator.json`; `132` type-checked public library declarations in `FrustrationFreeGaps/Verify.lean` with `124` `#print axioms` reports and `8` type abbreviations, `106` public theorems plus `1` private helper in `FrustrationFreeGaps/Sanity.lean`, `11` `.lean` files; `Solution.lean` and the proved `FrustrationFreeGaps` library use zero `sorry`, zero `native_decide`, and standard axioms `{propext, Classical.choice, Quot.sound}` only, while `Challenge.lean` intentionally holds `28` `sorry` specification stubs; zero external compute barriers).
 

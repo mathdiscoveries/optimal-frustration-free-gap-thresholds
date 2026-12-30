@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 type: software
 message: "If you use this Lean 4 formalization package, please cite it using the metadata below."
-title: "Optimal Four-Site Frustration-Free Gap Threshold & Lattice Bounds"
+title: "Sharp four-site gap threshold for frustration-free rings"
 authors:
   - family-names: "Hughes"
     given-names: "Tyler B."
